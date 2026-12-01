@@ -1,13 +1,25 @@
+/* ==========================================================
+   Tema Silksong — vermelho carmesim (Hornet) + dourado + creme de seda
+   Substitui src/silksong.css
+   ========================================================== */
+
 :root {
-  --ss-bg-main: #646464;
-  --ss-container: #646464;
-  --ss-muted: #c6bfb6;
-  --ss-accent: #e0e0e0;
-  --ss-highlight: #f28b3a;
-  --ss-rose: #b83a3a;
-  --ss-teal: #49bdb3;
-  --ss-glass: rgba(255, 255, 255, 0.04);
-  --ss-glass-2: rgba(255, 255, 255, 0.02);
+  /* paleta */
+  --ss-bg-main: #130a0e;
+  --ss-bg-glow: #3a1119;
+  --ss-panel: #1d1015;
+  --ss-panel-dark: #110a0d;
+  --ss-muted: #c4b5a8;
+  --ss-accent: #f3e7d3;
+  --ss-crimson: #c1273d;
+  --ss-crimson-deep: #7e1426;
+  --ss-gold: #d8a84a;
+  --ss-line: rgba(216, 168, 74, 0.22);
+  --ss-line-strong: rgba(216, 168, 74, 0.45);
+  --ss-glass: rgba(243, 231, 211, 0.05);
+  --ss-glass-2: rgba(243, 231, 211, 0.03);
+
+  /* mantidos do layout original */
   --app-vertical-offset: 220px;
   --visible-items: 5;
   --area-item-h: 90px;
@@ -15,16 +27,21 @@
 
 body.silksong-theme {
   --bg-dark: var(--ss-bg-main);
-  --panel: var(--ss-container);
+  --panel: var(--ss-panel);
   --muted: var(--ss-muted);
   --accent: var(--ss-accent);
-  --violet: var(--ss-highlight);
+  --violet: var(--ss-crimson);
   --glass: var(--ss-glass);
   --glass-2: var(--ss-glass-2);
-  background: linear-gradient(180deg, var(--bg-dark), #9e4a0adc) !important;
-  color: #efece8;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(193, 39, 61, 0.30), transparent 62%),
+    radial-gradient(700px 480px at 0% 105%, rgba(216, 168, 74, 0.10), transparent 60%),
+    linear-gradient(180deg, #1a0b10 0%, #0d0709 100%) !important;
+  background-attachment: fixed !important;
+  color: #f1e8dc;
 }
 
+/* ---------- cabeçalho ---------- */
 .header {
   grid-column: 1 / -1;
   display: flex;
@@ -35,59 +52,120 @@ body.silksong-theme {
 
 .title {
   font-size: 20px;
-  font-weight: 800
+  font-weight: 800;
 }
 
+.silksong-body .silksong-title {
+  color: var(--ss-accent);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  /* troque por uppercase para voltar ao CAPS LOCK */
+}
+
+/* ---------- botões ---------- */
 .silksong-body .map-btn,
-.silksong-body .silksong-button {
-  background: linear-gradient(90deg, var(--ss-highlight), var(--ss-rose));
-  color: #0a0b0b;
+.silksong-body .silksong-button,
+.silksong-body .search button,
+.silksong-body .secondary-toggle {
+  background: linear-gradient(135deg, var(--ss-crimson), var(--ss-crimson-deep));
+  color: #fff;
+  border: 1px solid rgba(216, 168, 74, 0.35);
   border-radius: 8px;
   padding: 8px 12px;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(126, 20, 38, 0.45);
 }
 
-.silksong-body .map-btn--secondary {
-  background: linear-gradient(90deg, var(--ss-highlight), var(--ss-rose));
-  color: #0a0b0b;
+.silksong-body .map-btn:hover,
+.silksong-body .search button:hover,
+.silksong-body .secondary-toggle:hover {
+  border-color: var(--ss-gold);
+  box-shadow: 0 8px 24px rgba(193, 39, 61, 0.5);
 }
 
-.silksong-body .search button {
-  background: linear-gradient(90deg, var(--ss-highlight), var(--ss-rose));
-  color: #0a0b0b;
+/* botões de Bosses / NPCs / Mapa dentro da área */
+.silksong-body .bosses-btn,
+.silksong-body .npc-btn {
+  background: linear-gradient(135deg, #f3e7d3, #d9c7a8);
+  color: #2a0f17;
+  border: 1px solid rgba(216, 168, 74, 0.5);
 }
 
-/* side / list */
+.silksong-body .area-map-btn {
+  background: transparent;
+  color: var(--ss-accent);
+  border: 1px solid var(--ss-line-strong);
+}
+
+/* ---------- lista lateral ---------- */
 .silksong-body .side {
-  background: linear-gradient(180deg, var(--panel), rgba(8, 10, 12, 0.9));
+  background: linear-gradient(180deg, var(--ss-panel), var(--ss-panel-dark));
   border-radius: 12px;
   padding: 14px;
-  border: 0px solid rgba(255, 255, 255, 0);
-  box-shadow: 0 8px 30px rgba(3, 6, 12, 0.6);
+  border: 1px solid var(--ss-line);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+.silksong-body .side-header .title-left {
+  color: var(--ss-gold);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.silksong-body .search input {
+  background: var(--ss-glass-2);
+  border: 1px solid var(--ss-line);
+  color: var(--ss-accent);
+}
+
+.silksong-body .search input::placeholder {
+  color: rgba(196, 181, 168, 0.6);
+}
+
+.silksong-body .search input:focus {
+  outline: none;
+  border-color: var(--ss-gold);
+  box-shadow: 0 0 0 3px rgba(216, 168, 74, 0.15);
+}
+
+/* sem linha divisória no rodapé da lista */
+.silksong-body .areas-footer {
+  border-top: none;
+}
+
+.silksong-body .area-name {
+  color: var(--ss-accent);
+}
+
+.silksong-body .area-thumb {
+  border: 1px solid var(--ss-line);
 }
 
 .silksong-body .area-item:hover {
-  background: linear-gradient(90deg, rgba(178, 58, 58, 0.06), rgba(242, 139, 58, 0.02));
+  background: linear-gradient(90deg, rgba(193, 39, 61, 0.14), rgba(216, 168, 74, 0.04));
   transform: translateY(-2px);
 }
 
 .silksong-body .area-item.active {
-  background: linear-gradient(90deg, rgba(163, 77, 77, 0.08), rgba(242, 139, 58, 0.02));
-  border-color: rgba(172, 172, 172, 0.151);
-  box-shadow: 0 6px 18px rgba(17, 12, 20, 0.55);
+  background: linear-gradient(90deg, rgba(193, 39, 61, 0.28), rgba(216, 168, 74, 0.06));
+  border-color: var(--ss-line-strong);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
+/* ---------- detalhe da área ---------- */
 .silksong-body .detail {
-  background: linear-gradient(180deg, var(--panel), rgba(8, 10, 12, 0.9));
+  background: linear-gradient(180deg, rgba(29, 16, 21, 0.96), rgba(17, 10, 13, 0.98));
   border-radius: 14px;
   padding: 24px;
-  border: 0px solid rgba(122, 122, 122, 0);
-  box-shadow: 0 14px 60px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--ss-line);
+  box-shadow: 0 14px 60px rgba(0, 0, 0, 0.65);
 }
 
 .silksong-body .detail-title {
   color: var(--ss-accent);
+  font-size: 24px;
+  /* tamanho do título da área (antes 28px) */
+  font-weight: 800;
 }
 
 .silksong-body .detail-desc,
@@ -96,39 +174,80 @@ body.silksong-theme {
   color: var(--ss-muted);
 }
 
-.silksong-body .boss-chip {
-  color: var(--ss-rose);
-  border-color: rgba(255, 255, 255, 0.03);
-}
-
 .silksong-body .detail-img {
-  box-shadow: 0 8px 40px rgba(73, 189, 179, 0.06);
+  background: linear-gradient(180deg, #1f0d13, #2c1119);
+  border: none;
+  box-shadow: 0 8px 40px rgba(193, 39, 61, 0.18);
 }
 
-/* small vignette */
+.silksong-body .boss-chip {
+  color: var(--ss-gold);
+  background: rgba(216, 168, 74, 0.06);
+  border-color: var(--ss-line);
+}
+
+.silksong-body .secondary-card,
+.silksong-body .secondary-card.compact,
+.silksong-body .ability-card {
+  border-color: var(--ss-line);
+}
+
+/* ---------- modais (Boss / NPC / Itens / Habilidades) ---------- */
+body.silksong-theme .boss-modal-overlay {
+  background: rgba(10, 3, 6, 0.75);
+}
+
+body.silksong-theme .boss-modal {
+  background: linear-gradient(180deg, rgba(29, 16, 21, 0.98), rgba(17, 10, 13, 0.99));
+  border: 1px solid var(--ss-line-strong);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(193, 39, 61, 0.15);
+}
+
+body.silksong-theme .boss-modal-title {
+  color: var(--ss-accent);
+}
+
+body.silksong-theme .boss-modal-desc p {
+  color: var(--ss-muted);
+}
+
+body.silksong-theme .boss-modal-close:hover {
+  color: var(--ss-gold);
+}
+
+body.silksong-theme .npc-card,
+body.silksong-theme .items-modal .item-card {
+  background: var(--ss-glass-2);
+  border: 1px solid var(--ss-line);
+}
+
+/* ---------- detalhes finais ---------- */
 .silksong-body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(212, 207, 202, 0.015), rgba(0, 0, 0, 0.06));
-  mix-blend-mode: overlay;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
   z-index: 0;
 }
 
-/* scrollbars (scoped) */
-.silksong-body .areas-list::-webkit-scrollbar {
+/* scrollbars */
+.silksong-body .areas-list::-webkit-scrollbar,
+body.silksong-theme .npc-list::-webkit-scrollbar,
+body.silksong-theme .boss-modal-desc::-webkit-scrollbar {
   width: 8px;
 }
 
-.silksong-body .areas-list::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(173, 45, 45, 0.03), rgba(255, 255, 255, 0.05));
+.silksong-body .areas-list::-webkit-scrollbar-thumb,
+body.silksong-theme .npc-list::-webkit-scrollbar-thumb,
+body.silksong-theme .boss-modal-desc::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--ss-crimson), var(--ss-crimson-deep));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
-/* responsive (scoped) */
+/* ---------- responsivo ---------- */
 @media (max-width: 1400px) {
   .silksong-body .detail-img {
     flex-basis: 60%;
@@ -137,11 +256,6 @@ body.silksong-theme {
 }
 
 @media (max-width: 1100px) {
-  .silksong-body .app {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-
   .silksong-body .side {
     height: auto;
     order: 2;
@@ -169,4 +283,43 @@ body.silksong-theme {
     width: 76px;
     height: 52px;
   }
+}
+
+/* ---------- abas de Ato (Bosses / NPCs / Itens) ---------- */
+body.silksong-theme .act-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+}
+
+body.silksong-theme .act-tab {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--ss-glass);
+  color: var(--ss-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.silksong-theme .act-tab:hover:not(:disabled) {
+  background: rgba(216, 168, 74, 0.14);
+  color: var(--ss-accent);
+}
+
+body.silksong-theme .act-tab.active {
+  background: linear-gradient(135deg, var(--ss-crimson), var(--ss-crimson-deep));
+  color: #fff;
+}
+
+body.silksong-theme .act-tab:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+body.silksong-theme .act-warning {
+  font-size: 12.5px;
+  color: var(--ss-gold);
+  margin: -4px 0 12px;
 }

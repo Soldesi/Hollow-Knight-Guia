@@ -11,14 +11,15 @@
   --app-vertical-offset: 280px;
 }
 
+/* reset box-sizing */
 * {
-  box-sizing: border-box
+  box-sizing: border-box;
 }
 
 html,
 body,
 #root {
-  height: 100%
+  height: 100%;
 }
 
 body {
@@ -30,6 +31,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* App layout */
 .app {
   max-width: 1700px;
   margin: auto;
@@ -41,6 +43,7 @@ body {
   min-height: calc(100vh - var(--app-vertical-offset));
 }
 
+/* Header */
 .header {
   grid-column: 1 / -1;
   display: flex;
@@ -57,9 +60,10 @@ body {
 
 .subtitle {
   font-size: 13px;
-  color: var(--muted)
+  color: var(--muted);
 }
 
+/* Buttons */
 .map-btn {
   background: var(--violet);
   color: #fff;
@@ -79,10 +83,6 @@ body {
   transform: translateY(-2px);
 }
 
-.map-btn:before {
-  transition: all 0.5s ease;
-}
-
 .map-btn:active {
   transform: translateY(1px);
 }
@@ -97,16 +97,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--btn-shadow-subtle);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .icon-btn:hover {
   transform: translateY(-2px);
-}
-
-.icon-btn:before {
-  transition: all 0.5s ease;
 }
 
 .icon-btn:active {
@@ -141,17 +136,9 @@ body {
   transform: translateY(-2px);
 }
 
-.btn-base::before {
-  transition: all 0.5s ease;
-}
-
 .btn-base:active {
   transform: translateY(1px) scale(.995);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-}
-
-.area-map-btn {
-  padding: 10px 10px;
 }
 
 .btn-base:disabled,
@@ -171,6 +158,7 @@ body {
   display: block;
 }
 
+/* secondary toggle */
 .secondary-toggle {
   width: 100%;
   padding: 10px 12px;
@@ -193,10 +181,6 @@ body {
   box-shadow: 0 14px 38px rgba(0, 0, 0, 0.30);
 }
 
-.secondary-toggle::before {
-  transition: all 0.5s ease;
-}
-
 .areas-tip {
   margin-top: 10px;
   color: var(--muted);
@@ -215,6 +199,7 @@ body {
   }
 }
 
+/* NPC / Boss lists */
 .npc-btn {
   background: var(--accent);
   color: #071226;
@@ -253,10 +238,13 @@ body {
   background: rgba(255, 255, 255, 0.02);
   border-radius: 10px;
   padding: 12px;
+  align-items: flex-start;
 }
 
+/* scrollbars */
 .npc-list::-webkit-scrollbar,
-.boss-modal-desc::-webkit-scrollbar {
+.boss-modal-desc::-webkit-scrollbar,
+.areas-list::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
@@ -268,7 +256,8 @@ body {
 }
 
 .npc-list::-webkit-scrollbar-thumb,
-.boss-modal-desc::-webkit-scrollbar-thumb {
+.boss-modal-desc::-webkit-scrollbar-thumb,
+.areas-list::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.05));
   border-radius: 999px;
   border: 2px solid transparent;
@@ -277,11 +266,10 @@ body {
 }
 
 .npc-list::-webkit-scrollbar-thumb:hover {
-  transform: translateX(0);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.09));
 }
 
-/* Firefox não aceita gradient aqui */
+/* firefox */
 .npc-list,
 .boss-modal-desc {
   scrollbar-width: thin;
@@ -300,6 +288,7 @@ body {
   padding-bottom: 10px;
 }
 
+/* NPC images */
 .npc-image-wrap {
   flex: 0 0 140px;
   width: 140px;
@@ -364,6 +353,7 @@ body {
   color: var(--muted);
 }
 
+/* Sidebar (lista de áreas) */
 .side {
   background: linear-gradient(180deg, var(--panel), #0c1220);
   border-radius: 12px;
@@ -375,6 +365,7 @@ body {
   border: 0px solid rgba(255, 255, 255, 0);
 }
 
+/* Side header */
 .side-header {
   display: flex;
   align-items: center;
@@ -418,10 +409,7 @@ body {
   transform: translateY(-2px);
 }
 
-.search button::before {
-  transition: all 0.5s ease;
-}
-
+/* Área item (lista) */
 .area-item {
   display: flex;
   gap: 12px;
@@ -446,22 +434,27 @@ body {
   box-shadow: 0 6px 18px rgba(17, 12, 28, 0.5);
 }
 
+/* >>> FIX: força tamanho consistente das thumbnails da lista de áreas (desktop e mobile) */
 .area-thumb {
   width: 96px;
   height: 64px;
+  min-width: 96px;
+  min-height: 64px;
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.03);
   background: linear-gradient(180deg, #0b2032, #112a3c);
+  display: block;
 }
 
+/* area meta */
 .area-meta {
-  flex: 1
+  flex: 1;
 }
 
 .area-name {
   font-weight: 800;
-  font-size: 15px
+  font-size: 15px;
 }
 
 .area-sub {
@@ -471,6 +464,7 @@ body {
   display: none;
 }
 
+/* Lista de areas com altura controlada */
 .areas-list {
   max-height: calc(var(--area-item-h) * var(--visible-items));
   overflow-y: auto;
@@ -480,17 +474,7 @@ body {
   scroll-behavior: smooth;
 }
 
-.areas-list::-webkit-scrollbar {
-  width: 8px;
-}
-
-.areas-list::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.05));
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
+/* detail panel */
 .detail {
   background: linear-gradient(180deg, rgba(15, 18, 32, 0.92), rgba(7, 9, 18, 0.96));
   border-radius: 14px;
@@ -498,23 +482,22 @@ body {
   border: 0px solid rgba(255, 255, 255, 0);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
   height: calc(100vh - var(--app-vertical-offset));
-  /* Mantive layout flex para compatibilidade com o resto do seu CSS */
   display: flex;
   gap: 28px;
   align-items: flex-start;
   overflow: auto;
 }
 
-/* NOVO: container esquerdo que agrupa imagem + secundárias (substitui a imagem isolada) */
+/* left container grouping image + secondary areas */
 .detail-left {
-  /* mesma largura que a imagem tinha antes (aprox 62%) */
   flex: 0 0 62%;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  min-width: 320px;
 }
 
-/* Ajustei .detail-img para ocupar 100% do container .detail-left */
+/* main image (detail image) */
 .detail-img {
   width: 100%;
   height: auto;
@@ -522,33 +505,49 @@ body {
   border-radius: 12px;
   background: linear-gradient(180deg, #071225, #0b2135);
   box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.45);
-  /* removi o flex antigo para evitar conflito */
+  /* Reserva de espaço e limite de tamanho para evitar quebra do layout */
+  aspect-ratio: 16 / 9;
+  max-height: 720px;
 }
 
-/* Mantive a coluna direita (legenda) */
+/* right column (detail body) */
 .detail-body {
   flex: 1;
   display: flex;
-  flex-direction: column
+  flex-direction: column;
+  min-width: 280px;
 }
 
 .detail-title {
   font-size: 28px;
   font-weight: 900;
   margin-bottom: 8px;
-  color: var(--accent)
+  color: var(--accent);
 }
 
 .detail-desc {
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.6
+  line-height: 1.6;
 }
 
-/* --- Bloco de áreas secundárias (estilos novos) --- */
-.secondary-box {
-  margin-top: 6px;
-  /* deixa a caixa com um pouco de separação visual */
+/* --- Secondary areas block --- */
+.secondaries-row {
+  display: flex;
+  gap: 8px;            /* ajuste para 6/8/12 conforme preferir */
+  align-items: flex-start;
+  flex-wrap: nowrap;   /* mantém as colunas em uma linha */
+}
+
+/* --- Secondary areas block --- */
+
+
+/* título dentro da caixa */
+.secondary-title {
+  margin-bottom: 6px; /* espaço entre título e lista */
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .secondary-box>div:first-child {
@@ -556,47 +555,44 @@ body {
   font-weight: 700;
 }
 
-/* container dos cards */
-.secondary-box .secondary-list {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
+/* container dos cards: padrão desktop = wrap grid-like */
+.secondary-box .secondary-list,
 .secondary-list {
   display: flex;
   gap: 12px;
-  flex-wrap: wrap;
   align-items: flex-start;
+  flex-wrap: wrap;
 }
 
-/* botão/card compacto */
+/* compact card */
 .secondary-card.compact {
   display: flex;
   gap: 12px;
   align-items: center;
   padding: 8px 10px;
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
-  border: 1px solid rgba(255,255,255,0.03);
-  width: 260px;               /* ajuste conforme preferir */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  width: 260px;
   cursor: pointer;
   transition: transform .12s ease, box-shadow .12s ease;
   text-align: left;
 }
 
-/* mini thumb */
+/* mini thumb inside compact */
 .secondary-thumb {
   width: 72px;
   height: 72px;
+  min-width: 72px;
+  min-height: 72px;
   object-fit: cover;
   border-radius: 8px;
   background: linear-gradient(180deg, #061122, #0b1b2b);
   flex-shrink: 0;
-  box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* meta (texto) */
+/* meta text area */
 .secondary-meta {
   display: flex;
   flex-direction: column;
@@ -613,13 +609,12 @@ body {
   overflow: hidden;
 }
 
-/* hover */
 .secondary-card.compact:hover {
   transform: translateY(-6px);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* responsivo: cards ocupam duas colunas em telas pequenas */
+/* responsive fallback for compact cards (intermediate widths) */
 @media (max-width: 1100px) {
   .secondary-card.compact {
     width: 48%;
@@ -628,6 +623,8 @@ body {
   .secondary-thumb {
     width: 64px;
     height: 64px;
+    min-width: 64px;
+    min-height: 64px;
   }
 }
 
@@ -636,7 +633,8 @@ body {
     width: 100%;
   }
 }
-/* card individual */
+
+/* card individual (grid style) */
 .secondary-card {
   transition: transform .12s ease, box-shadow .12s ease;
   border-radius: 10px;
@@ -647,29 +645,32 @@ body {
   gap: 8px;
   padding: 8px;
   width: 220px;
-  /* ajuste conforme preferir */
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
   border: 1px solid rgba(255, 255, 255, 0.03);
   cursor: pointer;
+  align-items: stretch;
 }
 
-/* imagem dentro do card */
+/* >>> FIX: força tamanho consistente da imagem dentro do secondary-card
+   (assim ela não crescerá e quebrará o layout do .detail) */
 .secondary-card img {
   width: 100%;
   height: 110px;
+  /* fix height */
+  max-height: 110px;
   object-fit: cover;
   border-radius: 8px;
   background: linear-gradient(180deg, #061122, #0b1b2b);
   box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+  display: block;
 }
 
-/* título do card */
+/* título / texto curto */
 .secondary-card>div {
   color: var(--accent);
   font-weight: 800;
 }
 
-/* descrição curta */
 .secondary-card .secondary-desc {
   color: var(--muted);
   font-size: 13px;
@@ -678,18 +679,17 @@ body {
   overflow: hidden;
 }
 
-/* hover */
 .secondary-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* --- resto do CSS existente (boss modal / hint / etc) --- */
+/* bosses modal / hint / etc */
 .bosses {
   margin-top: 16px;
   display: flex;
   gap: 12px;
-  flex-wrap: wrap
+  flex-wrap: wrap;
 }
 
 .boss-modal-overlay {
@@ -731,8 +731,10 @@ body {
   align-items: flex-start;
 }
 
+/* Força dimensões da imagem do modal para não desbalancear conteúdo */
 .boss-modal-image-wrap {
   flex: 0 0 48%;
+  min-width: 260px;
 }
 
 .boss-modal-image-wrap img {
@@ -742,6 +744,7 @@ body {
   object-fit: cover;
 }
 
+/* body do modal (texto) */
 .boss-modal-body {
   flex: 1;
   max-height: 70vh;
@@ -762,13 +765,15 @@ body {
   color: var(--muted);
 }
 
+/* boss item and chips */
 .boss-item {
   display: flex;
   gap: 12px;
   align-items: flex-start;
 }
 
-.boss-item .boss-chip {
+.boss-item .boss-chip,
+.boss-chip {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
   padding: 10px 14px;
   border-radius: 12px;
@@ -779,82 +784,625 @@ body {
 }
 
 .boss-chip {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-  padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  font-weight: 800;
+  font-size: 14px;
   color: #efe6cf;
-  font-size: 14px
 }
 
+.ability-card {
+  /* copia o visual de .secondary-card.compact */
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.00));
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  width: 260px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  text-align: left;
+  /* garante que o conteúdo não "explode" */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ability-modal-image-wrap {
+  flex: 0 0 48%;
+  min-width: 260px;
+  margin-right: -20px;
+}
+
+.ability-modal-image-wrap img {
+  width: 220px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+/* apenas para as habilidades — mantém areas secundarias intactas */
+.ability-card .ability-thumb {
+  width: 200px;
+  height: 110px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.00);
+  box-shadow: none;
+}
+
+/* hover igual ao das secondary-cards */
+.ability-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* responsividade — mantém o comportamento das secondary-cards */
+@media (max-width: 1100px) {
+  .ability-card {
+    width: 48%;
+  }
+  .ability-thumb {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ability-card {
+    width: 100%;
+  }
+}
+
+/* mobile touch sizes (opcional: deixa o alvo maior no scroller horizontal) */
+@media (max-width: 1100px) and (max-height: 900px) {
+  .secondary-list,
+  .ability-list { /* caso você queira nomear um container separado */ 
+    gap: 12px;
+  }
+}
+/* hint */
 .hint {
   margin-top: auto;
   color: var(--muted);
-  font-size: 13px
+  font-size: 13px;
 }
 
-@media(max-width:1400px) {
+
+
+/* ==========================
+   Correção de media queries — Modal de ITENS
+   Cole AO FINAL do seu CSS (após overrides já aplicados)
+   ========================== */
+
+/* controle de tamanho da thumb (se já tiver, este valor respeita) */
+:root {
+  --modal-item-thumb-size: 76px; /* ajuste aqui se quiser: 64 / 72 / 80 */
+}
+
+/* força dimensões do painel modal para responsividade */
+.modal-panel.items-modal,
+.boss-modal.items-modal,
+.items-modal {
+  width: min(900px, 96%);
+  max-width: 920px;
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+  display: block;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* conteúdo rolável do modal (texto/lista) */
+.modal-panel.items-modal .modal-content,
+.boss-modal.items-modal .modal-content,
+.items-modal .modal-content {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  padding-right: 8px; /* evita que o texto fique abaixo da scrollbar */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* grid com uma coluna por padrão (mobile) */
+.items-modal .items-grid,
+.modal-panel.items-modal .items-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+/* item-card: MOBILE = coluna (imagem em cima) */
+.items-modal .item-card,
+.modal-panel.items-modal .item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.01);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* info centralizada no mobile */
+.items-modal .item-info,
+.modal-panel.items-modal .item-info {
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* thumbnail (garante consistência) */
+.items-modal .item-image-wrap,
+.modal-panel.items-modal .item-image-wrap {
+  width: var(--modal-item-thumb-size) !important;
+  height: var(--modal-item-thumb-size) !important;
+  min-width: var(--modal-item-thumb-size) !important;
+  min-height: var(--modal-item-thumb-size) !important;
+  flex: 0 0 var(--modal-item-thumb-size) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+}
+
+/* img dentro da thumb */
+.items-modal .item-image-wrap img,
+.modal-panel.items-modal .item-image-wrap img {
+  width: var(--modal-item-thumb-size) !important;
+  height: var(--modal-item-thumb-size) !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+
+
+ /* =============================
+   Modal: impedir que o fundo role
+   ============================= */
+
+/* Evita scroll chaining (quando o scroll do modal "passa" para o body) */
+.boss-modal,
+.items-modal,
+.boss-modal-overlay,
+.boss-modal .boss-modal-body,
+.items-modal .modal-content {
+  overscroll-behavior: contain; /* evita passar o scroll para o ancestor */
+}
+
+/* alternativa mais agressiva (opcional) */
+.boss-modal,
+.items-modal,
+.boss-modal-overlay,
+.boss-modal .boss-modal-body,
+.items-modal .modal-content {
+  -webkit-overflow-scrolling: touch; /* suaviza o scroll no iOS */
+}
+
+/* garante que a área de rolagem do modal não dispare o scroll do body
+   em navegadores que suportam a propriedade */
+.boss-modal .boss-modal-body,
+.items-modal .modal-content {
+  overscroll-behavior-y: contain;
+}
+
+/* segurança extra: quando overlay capturar o toque, não deixar ações passarem */
+.boss-modal-overlay {
+  touch-action: auto;
+}
+/* ----------- A partir de 700px: volta a versão em linha (imagem <-> texto) ----------- */
+@media (min-width: 700px) {
+  /* grid continua 1 coluna (lista), mas cada card vira linha */
+  .items-modal .items-grid,
+  .modal-panel.items-modal .items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .items-modal .item-card,
+  .modal-panel.items-modal .item-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 14px;
+    min-height: calc(var(--modal-item-thumb-size) + 24px);
+  }
+
+  .items-modal .item-info,
+  .modal-panel.items-modal .item-info {
+    text-align: left;
+    padding: 0;
+  }
+
+  .items-modal .item-info h3,
+  .modal-panel.items-modal .item-info h3 {
+    font-size: 16px;
+  }
+
+  /* evita que o texto fique colado na imagem */
+  .items-modal .item-info { padding-right: 8px; }
+}
+
+/* ----------- Larguras maiores: expande o modal um pouco mais ----------- */
+@media (min-width: 1000px) {
+  .modal-panel.items-modal,
+  .boss-modal.items-modal {
+    width: min(1000px, 90%);
+    max-width: 1000px;
+  }
+}
+
+/* ----------- Mobile very small: reduz thumb e padding para caber ----------- */
+@media (max-width: 420px) {
+  :root { --modal-item-thumb-size: 64px; }
+  .modal-panel.items-modal .modal-content { max-height: calc(100vh - 180px); }
+  .items-modal .item-card { padding: 8px; }
+}
+
+/* scrollbar visual (opcional — segue padrão do seu CSS) */
+.modal-panel.items-modal .modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+.modal-panel.items-modal .modal-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.06));
+  border-radius: 999px;
+}
+
+
+/* RESPONSIVE: reduzir colunas conforme largura */
+@media (max-width: 1200px) {
+  .items-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 colunas */
+  }
+  .modal-panel { width: min(1050px, 96%); }
+}
+
+@media (max-width: 1000px) {
+  .items-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 colunas */
+  }
+  .modal-panel { width: min(900px, 96%); }
+}
+
+@media (max-width: 700px) {
+  .items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colunas */
+  }
+  .item-thumb, .item-placeholder { width: 120px; height: 120px; }
+  .item-card { min-height: 170px; padding: 12px; max-width: 220px; }
+}
+
+@media (max-width: 420px) {
+  .items-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)); /* 2 colunas */
+  }
+  .item-thumb, .item-placeholder { width: 220px; height: 120px; }
+  .item-card { min-height: 220px; padding: 12px; max-width: 340px; }
+}
+
+@media (max-width: 1100px) {
+  /* quando a listagem de itens vira layout mobile/empilhado */
+  .items-modal .item-info {
+    text-align: center;
+  }
+  .items-modal .item-info h3 {
+    text-align: center;
+    margin: 0 0 6px 0; /* pequeno espaçamento igual ao dos NPCs */
+    width: 100%;
+    display: block;
+  }
+}
+
+/* reforço para telas bem pequenas */
+@media (max-width: 480px) {
+  .items-modal .item-info h3 {
+    font-size: 16px; /* opcional: ajuste de tamanho se quiser */
+    text-align: center;
+  }
+}
+
+/* ---------- Responsividade/overrides ---------- */
+
+/* medium screens */
+@media (max-width: 1400px) {
   .app {
-    max-width: 1200px
+    max-width: 1200px;
   }
 
   .detail-img {
-    /* se quiser reduzir quando a tela encolher */
-    /* mantendo width:100% acima */
-    max-height: 620px
+    max-height: 620px;
   }
 }
 
-@media(max-width:1100px) {
+/* mobile / tablet improved */
+@media (max-width: 1100px) {
   .app {
     grid-template-columns: 1fr;
-    padding: 16px
+    padding: 16px;
   }
 
+  /* side -> full width, remove fixed height to avoid cut */
   .side {
+    order: 2;
+    width: 100%;
     height: auto;
-    order: 2
+    max-height: none;
+    padding: 16px;
+    margin-top: 8px;
   }
 
+  /* detail -> column */
   .detail {
     order: 1;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     min-height: 480px;
-    gap: 18px
+    gap: 18px;
   }
 
-  /* Em mobile a esquerda vira topo; a legenda vem abaixo */
+  /* Use display:contents to "flatten" .detail-left so we can reorder image, body, secondary */
   .detail-left {
-    width: 100%;
-    order: 1;
-  }
-
-  .detail-body {
-    width: 100%;
-    order: 2;
+    display: contents;
   }
 
   .detail-img {
+    order: 1;
     width: 100%;
     flex-basis: auto;
-    max-height: 420px
+    max-height: 420px;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .detail-body {
+    order: 2;
+    width: 100%;
+    padding: 12px 0;
+  }
+
+  .secondary-box {
+    order: 3;
+    width: 100%;
+    padding-top: 8px;
+  }
+
+  /* turn secondary-list into horizontal scroller on smaller widths */
+  .secondary-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    scroll-padding: 12px;
+  }
+
+  /* mobile card sizes controlled by flex */
+  .secondary-card.compact {
+    flex: 0 0 72%;
+    width: auto;
+    min-width: 220px;
+  }
+
+  .secondary-card {
+    min-width: 220px;
+    flex: 0 0 auto;
+  }
+
+  /* touch targets */
+  .search input {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .search button {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+
+  .areas-list {
+    max-height: calc(var(--area-item-h) * 4);
+  }
+
+  .npc-list,
+  .areas-list {
+    padding-right: 6px;
   }
 
   .detail-title {
-    font-size: 22px
+    font-size: 22px;
   }
 
   .area-thumb {
     width: 76px;
-    height: 52px
+    height: 52px;
+    min-width: 76px;
+    min-height: 52px;
   }
 
-  /* ajuste para os cards secundários em telas pequenas */
-  .secondary-card {
+  .secondary-card.compact {
     width: 48%;
+  }
+
+  .secondary-thumb {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
   }
 }
 
-/* fim do arquivo */
+/* small phones */
+@media (max-width: 480px) {
+  .detail-img {
+    max-height: 260px;
+  }
+
+  .secondary-card.compact {
+    min-width: 180px;
+    flex: 0 0 75%;
+  }
+
+  .secondary-card {
+    min-width: 180px;
+  }
+
+  .side {
+    padding: 12px;
+  }
+
+  .header .title {
+    font-size: 28px;
+  }
+
+  .detail-title {
+    font-size: 20px;
+  }
+
+  /* Boss modal & NPC: empilhar imagem encima do texto em mobile */
+  .boss-modal-content {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .boss-modal-image-wrap {
+    flex: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 0;
+    min-height: 140px;
+  }
+
+  .boss-modal-image-wrap img {
+    width: auto;
+    max-width: 260px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+
+  .boss-modal-body {
+    order: 2;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0 6px 6px 6px;
+  }
+
+  .boss-modal-title {
+    text-align: center;
+  }
+
+  .npc-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .npc-image-wrap,
+  .npc-boss-wrap {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    flex: none;
+  }
+
+  .npc-image-wrap img,
+  .npc-boss-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .npc-info {
+    width: 100%;
+    padding: 0 6px;
+  }
+
+  .npc-info h3 {
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .npc-desc {
+    text-align: center;
+  }
+
+  .boss-modal-image-wrap img {
+    max-width: 200px;
+  }
+
+  .npc-image-wrap,
+  .npc-boss-wrap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .npc-list {
+    max-height: 55vh;
+  }
+}
+
+/* small polish: ensure images don't overflow unexpectedly */
+.detail-img,
+.detail-img img,
+.secondary-card img,
+.area-thumb {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  will-change: transform;
+}
+
+@media (max-width: 1100px) {
+
+  /* deixa o container principal em coluna */
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  /* faz com que os filhos de .detail-left se tornem filhos de .detail
+     (visualmente) — usado apenas aqui, no mobile */
+  .detail-left {
+    display: contents;
+  }
+
+  /* garante ordem desejada */
+  .detail-img { order: 1; width: 100%; max-height: 420px; object-fit: cover; }
+  .detail-body { order: 2; }
+  .secondary-row, .secondary-container { order: 3; width: 100%; margin-top: 0; }
+
+  /* UX mobile: transforma a lista secundária em scroller horizontal */
+  .secondary-list {
+    display: flex !important;
+    gap: 12px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 8px !important;
+    scroll-padding: 12px !important;
+  }
+
+  .secondary-card,
+  .secondary-card.compact,
+  .ability-card {
+    min-width: 180px;
+    flex: 0 0 auto;
+  }
+
+  /* se precisar reduzir o top gap no mobile */
+  .secondary-box { margin-top: 6px !important; }
+}
+/* end of file */

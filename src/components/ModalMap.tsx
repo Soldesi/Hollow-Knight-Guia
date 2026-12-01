@@ -72,7 +72,7 @@ export default function MapModal({ open, src, title, onClose }: Props) {
             }}
           />
         </div>
-      </div>
+      </div> 
     </div>
   );
 }

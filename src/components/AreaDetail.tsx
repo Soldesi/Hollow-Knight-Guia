@@ -1,9 +1,13 @@
 // src/components/AreaDetail.tsx
-import { useEffect, useState } from "react";
-import type { Area } from "../types";
+import { useCallback, useEffect, useState } from "react";
+import type { Area, Ability } from "../types";
+import { getEntryAct, type Act } from "../data/silksongActs";
 import { AREAS } from "../data/areas"; // ajuste o path se necessário
 import BossModal from "./BossModal";
 import NPCModal from "./NPCModal";
+import { placeholderSrc } from "../utils/placeholder";
+import ItemsModal from "./ItensModal";
+import AbilityModal from "./AbilityModal";
 
 type Props = {
   area: Area | null;
@@ -11,6 +15,8 @@ type Props = {
   onNext?: () => void;
   onOpenMap?: (src: string | null, title?: string) => void;
   onOpenArea?: (areaId: string) => void; // quando uma subárea for clicada
+  /** Liga as abas de Ato (1/2/3) nos modais de Bosses, NPCs e Itens (Silksong). */
+  showActs?: boolean;
 };
 
 function renderParagraphs(desc?: string | string[]) {
@@ -31,18 +37,35 @@ function renderParagraphs(desc?: string | string[]) {
     ));
 }
 
-export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea }: Props) {
+export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea, showActs = false }: Props) {
   const [openBossIndex, setOpenBossIndex] = useState<number | null>(null);
 
   // NPC modal state
   const [npcOpen, setNpcOpen] = useState(false);
   const [npcStart, setNpcStart] = useState<number>(0);
 
+  // ITENS modal state
+  const [itemsOpen, setItemsOpen] = useState(false);
+
+  // HABILIDADES / MAGIAS
+  const [abilityOpen, setAbilityOpen] = useState(false);
+  const [abilityStart, setAbilityStart] = useState(0);
+
+  const areaId = area?.id ?? "";
+  const actOf = useCallback(
+    (entry: { name?: string; title?: string; act?: Act }) => getEntryAct(areaId, entry),
+    [areaId],
+  );
+  const getAct = showActs ? actOf : undefined;
+
   useEffect(() => {
     // quando a área muda, feche modais abertos
     setOpenBossIndex(null);
     setNpcOpen(false);
     setNpcStart(0);
+    setItemsOpen(false);
+    setAbilityOpen(false);
+    setAbilityStart(0);
   }, [area?.id]);
 
   if (!area) {
@@ -57,6 +80,10 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
 
   const bosses = area.bosses ?? [];
   const npcs = (area as any).npcs ?? []; // se tipou Area com npcs, remova o any
+  const items = area.items ?? [];
+
+  // Habilidades / magias (se o tipo Area não tiver abilities, usamos any)
+  const abilities: Ability[] = (area as any).abilities ?? [];
 
   // Encontra áreas secundárias cujo parent === area.id
   const secondaryAreas = AREAS.filter((a) => a.parent === area.id);
@@ -72,15 +99,6 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setOpenBossIndex(null);
   }
 
-  function prevBoss() {
-    if (openBossIndex === null) return;
-    if (openBossIndex > 0) setOpenBossIndex(openBossIndex - 1);
-  }
-  function nextBoss() {
-    if (openBossIndex === null) return;
-    if (openBossIndex < bosses.length - 1) setOpenBossIndex(openBossIndex + 1);
-  }
-
   /* ---------- NPC modal handlers ---------- */
   function openNPCAt(index = 0) {
     if (!npcs || npcs.length === 0) return;
@@ -94,6 +112,29 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setNpcStart(0);
   }
 
+  /* ---------- ITEMS handlers ---------- */
+  function openItems() {
+    if (!items || items.length === 0) return;
+    setItemsOpen(true);
+  }
+
+  function closeItems() {
+    setItemsOpen(false);
+  }
+
+  /* ---------- ABILITIES handlers ---------- */
+  function openAbilityAt(index = 0) {
+    if (!abilities || abilities.length === 0) return;
+    const idx = Math.max(0, Math.min(index, abilities.length - 1));
+    setAbilityStart(idx);
+    setAbilityOpen(true);
+  }
+
+  function closeAbility() {
+    setAbilityOpen(false);
+    setAbilityStart(0);
+  }
+
   return (
     <>
       <section className="detail" aria-label={`Detalhes: ${area.name}`}>
@@ -104,48 +145,99 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
             alt={area.name}
             className="detail-img"
             onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = `https://via.placeholder.com/1200x720?text=${encodeURIComponent(
-                area.name
-              )}`;
+              (e.currentTarget as HTMLImageElement).src = placeholderSrc(area.name, 1200, 720);
             }}
           />
 
-          {/* Bloco de áreas secundárias (aparece somente se existirem) */}
-          {secondaryAreas.length > 0 && (
-            <div className="secondary-box" style={{ marginTop: 0 }}>
-  <div style={{ marginBottom: 14, color: "var(--muted)", fontWeight: 700 }}>
-    <strong>Áreas secundárias</strong>
-  </div>
+          {/* Container que agrupa Áreas secundárias e Habilidades lado a lado */}
+          {(secondaryAreas.length > 0 || abilities.length > 0) && (
+            <div
+              className="secondary-row"
+              style={{
+                display: "flex",
+                gap: 12,
+                alignItems: "flex-start",
+                flexWrap: "wrap",
+                marginTop: -8,
+              }}
+            >
+              {/* Envolva as duas caixas em um wrapper com a nova classe */}
+              <div className="secondaries-row">
 
-  <div className="secondary-list" style={{ display: "flex", gap: 12, alignItems: "flex-start", flexWrap: "wrap" }}>
-    {secondaryAreas.map((s) => (
-      <button
-        key={s.id}
-        className="secondary-card compact"
-        onClick={() => {
-          if (onOpenArea) {
-            onOpenArea(s.id);
-          } else {
-            console.warn("onOpenArea não foi passado para AreaDetail — passe (id) => setSelectedId(id) no componente pai");
-          }
-        }}
-        title={s.name}
-      >
-        <img
-          src={s.image}
-          alt={s.name}
-          className="secondary-thumb"
-          onError={(e) =>
-            (e.currentTarget as HTMLImageElement).src = `https://via.placeholder.com/120x120?text=${encodeURIComponent(s.name)}`
-          }
-        />
-        <div className="secondary-meta">
-          <div className="secondary-name">{s.name}</div>
-        </div>
-      </button>
-    ))}
-  </div>
-</div>
+                {/* Áreas secundárias */}
+                {secondaryAreas.length > 0 && (
+                  <div className="secondary-box">
+                    <div className="secondary-title">
+                      <strong>Áreas secundárias</strong>
+                    </div>
+
+                    <div className="secondary-list">
+                      {secondaryAreas.map((s) => (
+                        <button
+                          key={s.id}
+                          className="secondary-card compact"
+                          onClick={() => {
+                            if (onOpenArea) {
+                              onOpenArea(s.id);
+                            } else {
+                              console.warn(
+                                "onOpenArea não foi passado para AreaDetail — passe (id) => setSelectedId(id) no componente pai"
+                              );
+                            }
+                          }}
+                          title={s.name}
+                        >
+                          <img
+                            src={s.image}
+                            alt={s.name}
+                            className="secondary-thumb"
+                            onError={(e) =>
+                              (e.currentTarget as HTMLImageElement).src = placeholderSrc(s.name, 120, 120)
+                            }
+                          />
+                          <div className="secondary-meta">
+                            <div className="secondary-name">{s.name}</div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Habilidades / Magias */}
+                {abilities.length > 0 && (
+                  <div className="secondary-box">
+                    <div className="secondary-title">
+                      <strong>Habilidades / Magias</strong>
+                    </div>
+
+                    <div className="secondary-list">
+                      {abilities.map((ab, i) => (
+                        <button
+                          key={ab.id ?? `${ab.name}-${i}`}
+                          className="secondary-card compact ability-card"
+                          onClick={() => openAbilityAt(i)}
+                          title={ab.name}
+                        >
+                          <img
+                            src={ab.image}
+                            alt={ab.name}
+                            className="secondary-thumb ability-thumb"
+                            onError={(e) =>
+                              (e.currentTarget as HTMLImageElement).src = placeholderSrc(ab.name, 120, 120)
+                            }
+                          />
+                          <div className="secondary-meta">
+                            <div className="secondary-name">{ab.name}</div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+              </div>
+            </div>
           )}
         </div>
 
@@ -182,7 +274,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
             {renderParagraphs(area.description)}
           </div>
 
-          {/* BOTÕES: abrir modal de bosses / npcs / mapa da área */}
+          {/* BOTÕES: abrir modal de bosses / npcs / itens / mapa da área */}
           <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12 }}>
             <button
               onClick={() => openBossAt(0)}
@@ -204,6 +296,16 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
               NPCs
             </button>
 
+            <button
+              onClick={openItems}
+              disabled={items.length === 0}
+              className="btn-base items-btn"
+              aria-disabled={items.length === 0}
+              title="Abrir itens da área"
+            >
+              Itens
+            </button>
+
             {area.map && (
               <button
                 onClick={() => onOpenMap && onOpenMap(area.map ?? null, `${area.name} — mapa`)}
@@ -218,7 +320,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
               >
                 Mapa da Área
                 <img
-                  src="/imagens/Mapas/Icone-mapa.jpg"
+                  src="/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg"
                   alt="Ícone do mapa"
                   style={{ width: "26px", height: "26px" }}
                 />
@@ -227,23 +329,30 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
           </div>
 
           <div className="hint" style={{ marginTop: 18 }}>
-            Clique em <strong>Bosses</strong> para abrir o modal com imagens e informações. Use{" "}
-            <strong>NPCs</strong> para ver personagens e diálogos da área.
+            Clique em <strong>Bosses</strong> para abrir o modal com imagens e informações. Use <strong>NPCs</strong> para ver personagens e diálogos da área. Use <strong>Itens</strong> para ver todos os itens que aparecem aqui.
           </div>
         </div>
       </section>
 
       {/* Modais */}
-      <BossModal
-        open={openBossIndex !== null}
-        bosses={bosses}
-        currentIndex={openBossIndex ?? 0}
-        onClose={closeBossModal}
-        onPrev={prevBoss}
-        onNext={nextBoss}
-      />
 
-      <NPCModal open={npcOpen} npcs={npcs} startIndex={npcStart} onClose={closeNPC} />
+      <BossModal open={openBossIndex !== null} bosses={bosses} startIndex={openBossIndex ?? 0} onClose={closeBossModal} getAct={getAct} />
+
+      <NPCModal open={npcOpen} npcs={npcs} startIndex={npcStart} onClose={closeNPC} getAct={getAct} />
+
+      <ItemsModal
+  open={itemsOpen}
+  items={items}
+  onClose={closeItems}
+  getAct={getAct}
+  onOpenMap={(src, title) => onOpenMap?.(src, title)}
+  // pega vários formatos: "map-itens", "mapItems" ou "map_itens"
+  areaItemsMapSrc={(area as any)["mapItens"] ?? (area as any).mapItems ?? (area as any).map_itens ?? null}
+  areaItemsMapTitle={`${area.name} — mapa dos itens`}
+/>
+
+      {/* Ability modal - importado de ./AbilityModal.tsx */}
+      <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} />
     </>
   );
 }

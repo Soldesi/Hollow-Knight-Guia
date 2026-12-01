@@ -1,0 +1,147 @@
+// src/components/ItemsModal.tsx
+import { type JSX, useEffect } from "react";
+import type { Item, Act } from "../types";
+import { placeholderSrc } from "../utils/placeholder";
+import ActTabs, { useActTabs } from "./ActTabs";
+import { useBodyScrollLock } from "../utils/useBodyScrollLock";
+
+type Props = {
+  open: boolean;
+  items?: Item[];
+  onClose?: () => void;
+  /**
+   * Função chamada quando o usuário clica em "Itens-mapa".
+   * Recebe (src, title).
+   */
+  onOpenMap?: (src: string | null, title?: string) => void;
+
+  /** Mapa exclusivo que mostra os itens (campo map-itens / mapItems / map_itens) */
+  areaItemsMapSrc?: string | null;
+  areaItemsMapTitle?: string;
+  /** Se informado, mostra abas de Ato (usado no Silksong). */
+  getAct?: (item: Item) => Act;
+};
+
+export default function ItemsModal({
+  open,
+  items = [],
+  onClose,
+  onOpenMap,
+  areaItemsMapSrc = null,
+  areaItemsMapTitle = "Mapa dos itens",
+  getAct,
+}: Props): JSX.Element | null {
+  // trava o scroll do body enquanto o modal estiver aberto
+  useBodyScrollLock(open);
+  const tabs = useActTabs(items, getAct, open);
+
+  // handler do Escape
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape" && open) onClose?.();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="boss-modal-overlay items-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Itens da área"
+    >
+      <div className="boss-modal items-modal" role="document">
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+          <h2 className="boss-modal-title" style={{ margin: 0 }}>
+            Itens
+          </h2>
+
+          {/* Botão que abre o mapa (passado pelo componente pai) */}
+          <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
+            <button
+              className="btn-base"
+              onClick={() => onOpenMap?.(areaItemsMapSrc ?? null, areaItemsMapTitle)}
+              title={areaItemsMapSrc ? "Abrir mapa dos itens" : "Mapa dos itens não disponível"}
+              aria-disabled={!areaItemsMapSrc}
+              disabled={!areaItemsMapSrc}
+              style={{ padding: "6px 10px", marginRight: 28, marginTop: -4 }}
+            >
+              Itens-mapa
+            </button>
+
+            <button
+              className="boss-modal-close items-modal-close"
+              onClick={onClose}
+              aria-label="Fechar"
+              style={{ padding: "6px 10px" }}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        {tabs.enabled && <ActTabs act={tabs.act} available={tabs.available} onChange={tabs.setAct} />}
+
+        {/* NOTE: adicionei a classe "modal-content" para aplicar overscroll-behavior via CSS */}
+        <div className="npc-list items-list modal-content">
+          {items.length === 0 ? (
+            <div className="empty" style={{ color: "var(--muted)" }}>
+              Nenhum item registrado para esta área.
+            </div>
+          ) : (
+            tabs.visible.map(({ entry: it }) => {
+              const placeholder = placeholderSrc(it.title ?? "Item", 320, 240);
+              return (
+                <div
+                  key={it.id}
+                  className="npc-card item-card"
+                  style={{ display: "flex", gap: 12, marginBottom: 12 }}
+                >
+                  <div className="npc-image-wrap item-image-wrap" style={{ minWidth: 120 }}>
+                    {it.image ? (
+                      <img
+                        src={it.image}
+                        alt={it.title}
+                        onError={(e) => ((e.currentTarget as HTMLImageElement).src = placeholder)}
+                        style={{ width: 120, height: 90, objectFit: "cover", borderRadius: 6 }}
+                      />
+                    ) : (
+                      <img
+                        src={placeholder}
+                        alt={it.title}
+                        style={{ width: 120, height: 90, objectFit: "cover", borderRadius: 6 }}
+                      />
+                    )}
+                  </div>
+
+                  <div className="npc-info item-info" style={{ flex: 1 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <h3 style={{ margin: 0 }}>{it.title}</h3>
+                    </div>
+
+                    <div className="npc-desc item-desc" style={{ marginTop: 8 }}>
+                      {it.description ? (
+                        (Array.isArray(it.description) ? it.description : String(it.description).split("\n\n")).map(
+                          (p, j) => (
+                            <p key={j} style={{ margin: "0 0 8px 0", lineHeight: 1.5 }}>
+                              {p}
+                            </p>
+                          ),
+                        )
+                      ) : (
+                        <p style={{ color: "var(--muted)", margin: 0 }}>Sem descrição disponível.</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

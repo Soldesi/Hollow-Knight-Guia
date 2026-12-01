@@ -1,34 +1,68 @@
-import { type JSX } from "react";
+// src/components/BossModal.tsx
+import { useEffect, useRef } from "react";
+import type { JSX } from "react";
 import type { Boss } from "../types";
+import { placeholderSrc } from "../utils/placeholder";
+import { useBodyScrollLock } from "../utils/useBodyScrollLock";
+import ActTabs, { useActTabs } from "./ActTabs";
+import type { Act } from "../types";
 
 type Props = {
   open: boolean;
   bosses?: Array<string | Boss>;
-  currentIndex?: number;    // ADICIONADO: índice inicial opcional
+  startIndex?: number;
   onClose: () => void;
-  onPrev?: () => void;
-  onNext?: () => void;
+  /** Se informado, mostra abas de Ato (usado no Silksong). */
+  getAct?: (boss: Boss) => Act;
 };
 
 export default function BossModal({
   open,
   bosses = [],
-  currentIndex = 0,
+  startIndex = 0,
   onClose,
-  onPrev,
-  onNext,
+  getAct,
 }: Props): JSX.Element | null {
-  if (!open || bosses.length === 0) return null;
+  // hooks sempre no topo (sempre executados, em mesma ordem)
+  useBodyScrollLock(open);
 
-  const safeIndex = Math.max(0, Math.min(currentIndex, bosses.length - 1));
-  const raw = bosses[safeIndex];
-  const boss: { name: string; description?: string | string[]; image?: string | null } =
-    typeof raw === "string" ? { name: raw } : raw;
+  // normaliza bosses (sem hooks)
+  const normalized: Boss[] = bosses.map((raw) => (typeof raw === "string" ? { name: raw } : raw));
+  const tabs = useActTabs(normalized, getAct, open);
+  const safeIndex = Math.max(0, Math.min(startIndex, Math.max(0, normalized.length - 1)));
 
-  // normaliza description para renderizar parágrafos
-  const descriptionParagraphs = boss.description
-    ? (Array.isArray(boss.description) ? boss.description : String(boss.description).split("\n\n"))
-    : [];
+  // ref dos cards (sempre criado)
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  if (cardRefs.current.length !== normalized.length) {
+    cardRefs.current = new Array(normalized.length).fill(null);
+  }
+
+  // Escape handler (hook sempre definido)
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape" && open) onClose();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  // scrollIntoView — também um useEffect (sempre declarado)
+  useEffect(() => {
+    if (!open || tabs.enabled) return; // com abas, a lista começa no topo
+    const target = cardRefs.current[safeIndex];
+    if (!target) return;
+    const t = setTimeout(() => {
+      try {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch {
+        target.scrollIntoView(true);
+      }
+    }, 50);
+    return () => clearTimeout(t);
+  }, [open, safeIndex, normalized.length, tabs.enabled]);
+
+  // só retorna null *após* declarar todos os hooks
+  if (!open) return null;
 
   return (
     <div className="boss-modal-overlay" role="dialog" aria-modal="true" aria-label="Informações dos Bosses">
@@ -37,38 +71,55 @@ export default function BossModal({
 
         <h2 className="boss-modal-title npc-modal-title" style={{ marginBottom: "1rem" }}>Bosses</h2>
 
-        <div className="boss-controls" style={{ display: "flex", gap: 8, marginBottom: 12 }}>
-          {onPrev && <button onClick={onPrev} aria-label="Boss anterior">◀</button>}
-          <div style={{ flex: 1, textAlign: "center", alignSelf: "center" }}>
-            {safeIndex + 1} / {bosses.length}
-          </div>
-          {onNext && <button onClick={onNext} aria-label="Próximo boss">▶</button>}
-        </div>
+        {tabs.enabled && <ActTabs act={tabs.act} available={tabs.available} onChange={tabs.setAct} />}
 
-        <div className="npc-list">
-          <div className="npc-card">
-            <div className="npc-boss-wrap">
-              <img
-                src={boss.image ?? `/imagens/bosses/${encodeURIComponent(boss.name)}.jpg`}
-                alt={boss.name}
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src =
-                    `https://via.placeholder.com/960x640?text=${encodeURIComponent(boss.name)}`;
-                }}
-              />
-            </div>
+        <div className="npc-list modal-content" style={{ overflowY: "auto" }}>
+          {tabs.visible.map(({ entry: boss, index: i }) => {
+            const descriptionParagraphs = boss.description
+              ? (Array.isArray(boss.description) ? boss.description : String(boss.description).split("\n\n"))
+              : [];
 
-            <div className="npc-info">
-              <h3>{boss.name}</h3>
-              <div className="npc-desc">
-                {descriptionParagraphs.length > 0 ? (
-                  descriptionParagraphs.map((p, j) => <p key={j}>{p}</p>)
-                ) : (
-                  <p style={{ color: "var(--muted)" }}>(Descrição não disponível)</p>
-                )}
+            return (
+              <div
+                key={i}
+                ref={(el) => { cardRefs.current[i] = el; }}
+                className={`npc-card ${!tabs.enabled && i === safeIndex ? "npc-card-active" : ""}`}
+              >
+                <div className="npc-image-wrap">
+                  {boss.image ? (
+                    <img
+                      src={boss.image}
+                      alt={boss.name ?? "Boss"}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src =
+                          placeholderSrc(boss.name ?? "Boss", 960, 640);
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={`/imagens/bosses/${encodeURIComponent(boss.name ?? "boss")}.jpg`}
+                      alt={boss.name ?? "Boss"}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src =
+                          placeholderSrc(boss.name ?? "Boss", 960, 640);
+                      }}
+                    />
+                  )}
+                </div>
+
+                <div className="npc-info">
+                  <h3>{boss.name}</h3>
+                  <div className="npc-desc">
+                    {descriptionParagraphs.length > 0 ? (
+                      descriptionParagraphs.map((p, j) => <p key={j}>{p}</p>)
+                    ) : (
+                      <p style={{ color: "var(--muted)" }}>(Descrição não disponível)</p>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>

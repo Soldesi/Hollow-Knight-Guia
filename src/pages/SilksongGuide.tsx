@@ -39,7 +39,13 @@ export default function SilksongGuide(): JSX.Element {
       }
 
       const descMatch = descText.includes(q);
-      return nameMatch || descMatch;
+
+      const extraText = [...(a.bosses ?? []), ...(a.npcs ?? [])]
+        .map((b) => b.name)
+        .join(" ")
+        .toLowerCase();
+
+      return nameMatch || descMatch || extraText.includes(q);
     });
   }, [query]);
 
@@ -94,11 +100,11 @@ export default function SilksongGuide(): JSX.Element {
         setQuery={setQuery}
         selectedId={selectedId}
         onSelect={onSelect}
-        onOpenMap={openMap} onToggleSecondary={function (): void {
-          throw new Error("Function not implemented.");
-        } } isSecondary={false}      />
+        onOpenMap={openMap}
+        generalMap={null}
+      />
 
-      <AreaDetail area={selected} onPrev={goPrev} onNext={goNext} onOpenMap={openMap} />
+      <AreaDetail area={selected} onPrev={goPrev} onNext={goNext} onOpenMap={openMap} showActs />
 
       <MapModal open={mapOpen} src={mapSrc} title={mapTitle} onClose={closeMap} />
     </div>
