@@ -1,13 +1,15 @@
 // src/components/AreaDetail.tsx
 import { useCallback, useEffect, useState } from "react";
 import type { Area, Ability } from "../types";
-import { getEntryAct, type Act } from "../data/silksongActs";
-import { AREAS } from "../data/areas"; // ajuste o path se necessário
+import { getAreaAct, getEntryAct, type Act } from "../data/silksongActs";
+import { SILKSONG_AREAS } from "../data/silksongAreas";
 import BossModal from "./BossModal";
 import NPCModal from "./NPCModal";
 import { placeholderSrc } from "../utils/placeholder";
 import ItemsModal from "./ItensModal";
 import AbilityModal from "./AbilityModal";
+import ActNotes, { type ActNote } from "./ActNotes";
+import "./act-notes.css";
 
 type Props = {
   area: Area | null;
@@ -57,6 +59,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     [areaId],
   );
   const getAct = showActs ? actOf : undefined;
+  const baseAct = showActs ? getAreaAct(areaId) : undefined;
 
   useEffect(() => {
     // quando a área muda, feche modais abertos
@@ -86,7 +89,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   const abilities: Ability[] = (area as any).abilities ?? [];
 
   // Encontra áreas secundárias cujo parent === area.id
-  const secondaryAreas = AREAS.filter((a) => a.parent === area.id);
+  const secondaryAreas = SILKSONG_AREAS.filter((a) => a.secondary === true && a.parent === area.id);
 
   /* ---------- Boss modal handlers ---------- */
   function openBossAt(index: number) {
@@ -274,6 +277,12 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
             {renderParagraphs(area.description)}
           </div>
 
+          {/* Botões "Ato N": texto extra de como o local muda em atos posteriores */}
+          <ActNotes
+            key={area.id}
+            notes={(area as { actNotes?: ActNote[] }).actNotes}
+          />
+
           {/* BOTÕES: abrir modal de bosses / npcs / itens / mapa da área */}
           <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12 }}>
             <button
@@ -336,20 +345,21 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
 
       {/* Modais */}
 
-      <BossModal open={openBossIndex !== null} bosses={bosses} startIndex={openBossIndex ?? 0} onClose={closeBossModal} getAct={getAct} />
+      <BossModal open={openBossIndex !== null} bosses={bosses} startIndex={openBossIndex ?? 0} onClose={closeBossModal} getAct={getAct} baseAct={baseAct} />
 
-      <NPCModal open={npcOpen} npcs={npcs} startIndex={npcStart} onClose={closeNPC} getAct={getAct} />
+      <NPCModal open={npcOpen} npcs={npcs} startIndex={npcStart} onClose={closeNPC} getAct={getAct} baseAct={baseAct} />
 
       <ItemsModal
-  open={itemsOpen}
-  items={items}
-  onClose={closeItems}
-  getAct={getAct}
-  onOpenMap={(src, title) => onOpenMap?.(src, title)}
-  // pega vários formatos: "map-itens", "mapItems" ou "map_itens"
-  areaItemsMapSrc={(area as any)["mapItens"] ?? (area as any).mapItems ?? (area as any).map_itens ?? null}
-  areaItemsMapTitle={`${area.name} — mapa dos itens`}
-/>
+        open={itemsOpen}
+        items={items}
+        onClose={closeItems}
+        getAct={getAct}
+        baseAct={baseAct}
+        onOpenMap={(src, title) => onOpenMap?.(src, title)}
+        // pega vários formatos: "map-itens", "mapItems" ou "map_itens"
+        areaItemsMapSrc={(area as any)["mapItens"] ?? (area as any).mapItems ?? (area as any).map_itens ?? null}
+        areaItemsMapTitle={`${area.name} — mapa dos itens`}
+      />
 
       {/* Ability modal - importado de ./AbilityModal.tsx */}
       <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} />

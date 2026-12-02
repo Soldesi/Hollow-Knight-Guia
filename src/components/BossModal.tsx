@@ -14,6 +14,8 @@ type Props = {
   onClose: () => void;
   /** Se informado, mostra abas de Ato (usado no Silksong). */
   getAct?: (boss: Boss) => Act;
+  /** Ato em que a área é acessada (abas anteriores somem; atos seguintes pedem confirmação). */
+  baseAct?: Act;
 };
 
 export default function BossModal({
@@ -22,13 +24,14 @@ export default function BossModal({
   startIndex = 0,
   onClose,
   getAct,
+  baseAct,
 }: Props): JSX.Element | null {
   // hooks sempre no topo (sempre executados, em mesma ordem)
   useBodyScrollLock(open);
 
   // normaliza bosses (sem hooks)
   const normalized: Boss[] = bosses.map((raw) => (typeof raw === "string" ? { name: raw } : raw));
-  const tabs = useActTabs(normalized, getAct, open);
+  const tabs = useActTabs(normalized, getAct, open, baseAct);
   const safeIndex = Math.max(0, Math.min(startIndex, Math.max(0, normalized.length - 1)));
 
   // ref dos cards (sempre criado)
@@ -71,9 +74,12 @@ export default function BossModal({
 
         <h2 className="boss-modal-title npc-modal-title" style={{ marginBottom: "1rem" }}>Bosses</h2>
 
-        {tabs.enabled && <ActTabs act={tabs.act} available={tabs.available} onChange={tabs.setAct} />}
+        {tabs.enabled && <ActTabs ui={tabs} />}
 
         <div className="npc-list modal-content" style={{ overflowY: "auto" }}>
+          {tabs.enabled && tabs.visible.length === 0 && (
+            <div className="act-empty">Nada para mostrar neste ato.</div>
+          )}
           {tabs.visible.map(({ entry: boss, index: i }) => {
             const descriptionParagraphs = boss.description
               ? (Array.isArray(boss.description) ? boss.description : String(boss.description).split("\n\n"))

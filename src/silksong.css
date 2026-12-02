@@ -58,8 +58,7 @@ body.silksong-theme {
 .silksong-body .silksong-title {
   color: var(--ss-accent);
   letter-spacing: 0.02em;
-  text-transform: none;
-  /* troque por uppercase para voltar ao CAPS LOCK */
+  text-transform: none; /* troque por uppercase para voltar ao CAPS LOCK */
 }
 
 /* ---------- botões ---------- */
@@ -163,8 +162,7 @@ body.silksong-theme {
 
 .silksong-body .detail-title {
   color: var(--ss-accent);
-  font-size: 24px;
-  /* tamanho do título da área (antes 28px) */
+  font-size: 24px; /* tamanho do título da área (antes 28px) */
   font-weight: 800;
 }
 
@@ -318,8 +316,70 @@ body.silksong-theme .act-tab:disabled {
   cursor: not-allowed;
 }
 
-body.silksong-theme .act-warning {
-  font-size: 12.5px;
+body.silksong-theme .act-empty {
+  color: var(--ss-muted);
+  padding: 16px 4px;
+}
+
+/* ---------- pop-up de aviso de spoiler ---------- */
+body.silksong-theme .spoiler-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 3, 6, 0.8);
+}
+
+body.silksong-theme .spoiler-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid var(--ss-line-strong);
+  background: linear-gradient(180deg, #1d1015, #110a0d);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.75);
+  color: var(--ss-accent);
+}
+
+body.silksong-theme .spoiler-box h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
   color: var(--ss-gold);
-  margin: -4px 0 12px;
+}
+
+body.silksong-theme .spoiler-box p {
+  margin: 0 0 18px;
+  line-height: 1.5;
+  color: var(--ss-muted);
+}
+
+body.silksong-theme .spoiler-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+body.silksong-theme .spoiler-actions button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.silksong-theme .spoiler-cancel {
+  background: var(--ss-glass);
+  color: var(--ss-accent);
+}
+
+body.silksong-theme .spoiler-cancel:hover {
+  background: rgba(216, 168, 74, 0.14);
+}
+
+body.silksong-theme .spoiler-confirm {
+  background: linear-gradient(135deg, var(--ss-crimson), var(--ss-crimson-deep));
+  color: #fff;
 }

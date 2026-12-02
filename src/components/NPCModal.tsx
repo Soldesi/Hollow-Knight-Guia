@@ -14,6 +14,8 @@ type Props = {
   onClose: () => void;
   /** Se informado, mostra abas de Ato (usado no Silksong). */
   getAct?: (npc: NPC) => Act;
+  /** Ato em que a área é acessada (abas anteriores somem; atos seguintes pedem confirmação). */
+  baseAct?: Act;
 };
 
 export default function NPCModal({
@@ -22,10 +24,11 @@ export default function NPCModal({
   startIndex = 0,
   onClose,
   getAct,
+  baseAct,
 }: Props): JSX.Element | null {
   // trava body enquanto modal aberto
   useBodyScrollLock(open);
-  const tabs = useActTabs(npcs, getAct, open);
+  const tabs = useActTabs(npcs, getAct, open, baseAct);
 
   // Escape
   useEffect(() => {
@@ -51,10 +54,13 @@ export default function NPCModal({
           NPCs
         </h2>
 
-        {tabs.enabled && <ActTabs act={tabs.act} available={tabs.available} onChange={tabs.setAct} />}
+        {tabs.enabled && <ActTabs ui={tabs} />}
 
         {/* lista rolável */}
         <div className="npc-list modal-content">
+          {tabs.enabled && tabs.visible.length === 0 && (
+            <div className="act-empty">Nada para mostrar neste ato.</div>
+          )}
           {tabs.visible.map(({ entry: npc, index: i }) => (
             <div key={i} className={`npc-card ${!tabs.enabled && i === safeIndex ? "npc-card-active" : ""}`}>
               <div className="npc-image-wrap">

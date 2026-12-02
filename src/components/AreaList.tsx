@@ -1,8 +1,12 @@
 // src/components/AreaList.tsx
-
 import { useMemo } from "react";
 import type { Area } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
+
+type AreaWithHierarchy = Area & {
+  secondary?: boolean;
+  parent?: string;
+};
 
 type Props = {
   areas: Area[];
@@ -37,55 +41,58 @@ export default function AreaList({
 }: Props) {
   const normalizedQuery = query.trim();
 
+  // O botão alterna entre as regiões principais e as áreas secundárias.
+  // Não depende de o componente pai já ter filtrado o array.
+  const visibleAreas = useMemo(() => {
+    return (areas as AreaWithHierarchy[]).filter((area) =>
+      isSecondary ? area.secondary === true : area.secondary !== true,
+    );
+  }, [areas, isSecondary]);
+
   const filteredAndOrdered = useMemo(() => {
-    if (!normalizedQuery) {
-      // sem query: retorna na ordem original
-      return areas;
-    }
+    if (!normalizedQuery) return visibleAreas;
 
     const q = normalizeStr(normalizedQuery);
-
-    // mantemos a ordem original: percorremos e separamos em dois arrays
     const startsWith: Area[] = [];
     const contains: Area[] = [];
 
-    for (const a of areas) {
-      const na = normalizeStr(a.name);
-      if (na.includes(q)) {
-        if (na.startsWith(q)) startsWith.push(a);
-        else contains.push(a);
+    for (const area of visibleAreas) {
+      const normalizedName = normalizeStr(area.name);
+      if (normalizedName.includes(q)) {
+        if (normalizedName.startsWith(q)) startsWith.push(area);
+        else contains.push(area);
       }
     }
 
     return [...startsWith, ...contains];
-  }, [areas, normalizedQuery]);
+  }, [visibleAreas, normalizedQuery]);
 
   return (
     <aside className="side" aria-label="Lista de áreas">
       <div className="side-header">
         <div className="title-left">Áreas</div>
         {generalMap && (
-        <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
-          <button
-            className="map-btn"
-            onClick={() => onOpenMap && onOpenMap(generalMap, "Mapa Geral")}
-            title="Abrir mapa geral"
-          >
-            Mapa Geral
-            <img
-              src="/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg"
-              alt=""
-              style={{ width: "26px", height: "26px" }}
-            />
-          </button>
-        </div>
+          <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
+            <button
+              className="map-btn"
+              onClick={() => onOpenMap?.(generalMap, "Mapa Geral")}
+              title="Abrir mapa geral"
+            >
+              Mapa Geral
+              <img
+                src="/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg"
+                alt=""
+                style={{ width: 26, height: 26 }}
+              />
+            </button>
+          </div>
         )}
       </div>
 
       <div className="search">
         <input
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder="Buscar..."
           aria-label="Pesquisar áreas"
         />
@@ -95,24 +102,24 @@ export default function AreaList({
       </div>
 
       <div className="areas-list" role="list">
-        {filteredAndOrdered.map((a) => (
+        {filteredAndOrdered.map((area) => (
           <div
-            key={a.id}
-            className={`area-item ${selectedId === a.id ? "active" : ""}`}
-            onClick={() => onSelect(a)}
+            key={area.id}
+            className={`area-item ${selectedId === area.id ? "active" : ""}`}
+            onClick={() => onSelect(area)}
             role="listitem"
             style={{ cursor: "pointer" }}
           >
             <img
-              src={a.image}
-              alt={a.name}
+              src={area.image}
+              alt={area.name}
               className="area-thumb"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = placeholderSrc(a.name, 240, 160);
+              onError={(event) => {
+                event.currentTarget.src = placeholderSrc(area.name, 240, 160);
               }}
             />
             <div className="area-meta">
-              <div className="area-name">{a.name}</div>
+              <div className="area-name">{area.name}</div>
             </div>
           </div>
         ))}
@@ -135,7 +142,6 @@ export default function AreaList({
             {isSecondary ? "Mostrar áreas principais" : "Áreas secundárias"}
           </button>
         )}
-
         <div className="areas-tip">Dica: clique em uma área para ver detalhes à direita.</div>
       </div>
     </aside>

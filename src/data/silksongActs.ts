@@ -5,7 +5,8 @@
 //   1) campo `act` dentro do próprio boss/NPC/item em silksongAreas.ts (ex.: act: 3)
 //   2) exceção em ENTRY_ACT, com a chave "id-da-area|Nome exato"
 //   3) ato padrão da área em AREA_ACT
-//   4) Ato 1, se a área não estiver listada
+//   4) ato da área principal (`parent`), se a área for secundária e não estiver em AREA_ACT
+//   5) Ato 1, se nada for encontrado
 //
 // Regra para evitar spoiler: na dúvida, coloque a entrada no ato MAIS TARDIO.
 //
@@ -26,7 +27,10 @@ export const ACTS: { id: Act; label: string }[] = [
 
 /** Ato padrão de cada área (id = o mesmo id usado em silksongAreas.ts). */
 export const AREA_ACT: Record<string, Act> = {
-  // ----- Ato 1: de Fiarlongo até a entrada da Cidadela -----
+  // =====================================================================
+  // ATO 1 — de Fiarlongo até a entrada da Cidadela
+  // =====================================================================
+  // Áreas principais
   "gruta-musgosa": 1,
   "vale-dos-ossos": 1,
   medula: 1,
@@ -44,8 +48,16 @@ export const AREA_ACT: Record<string, Act> = {
   "degraus-devastados": 1,
   "areias-de-karak": 1,
   "grande-portao": 1,
+  // Áreas secundárias
+  "capela-arruinada": 1, // parent: gruta-musgosa
+  "ninho-de-tecela-cindril": 1, // parent: campos-longinquos
+  "orgao-exaustor": 1, // parent: bilebrejo (Fantasma, rota alternativa do Ato 1)
+  necrosseo: 1, // parent: vale-dos-ossos (conteúdo do modo Alma de Aço fica em ENTRY_ACT)
 
-  // ----- Ato 2: Cidadela e áreas ligadas a ela -----
+  // =====================================================================
+  // ATO 2 — Cidadela e áreas ligadas a ela
+  // =====================================================================
+  // Áreas principais
   "camaras-corais": 2, // Salões Harmônicos
   "obras-inferiores": 2, // Claustroforjas
   "camaras-sussurrantes": 2,
@@ -58,11 +70,24 @@ export const AREA_ACT: Record<string, Act> = {
   "canais-pestilentos": 2,
   "bosque-dos-lumes": 2, // exige o Manto de Plumídio (pulo duplo), obtido no Ato 2
   "o-berco": 2,
+  // Áreas secundárias
+  cantoclave: 2, // parent: camaras-corais
+  pulgatopia: 2, // parent: canais-pestilentos (o Festival das Pulgas é Ato 3, ver ENTRY_ACT)
+  "ninho-de-tecela-karn": 2, // parent: covil-dos-vermes (exige a Garra de Seda, obtida no Ato 2)
+  "ninho-de-tecela-murglin": 2, // parent: bilebrejo (reparo da Ferramenta Arruinada)
 
-  // ----- Ato 3: Abismo e final do jogo -----
+  // =====================================================================
+  // ATO 3 — Abismo e final do jogo
+  // =====================================================================
+  // Áreas principais
   "o-abismo": 3,
   verdania: 3,
   "memoria-vermelha": 3,
+  // Áreas secundárias
+  "ninho-de-tecela-absolom": 3, // parent: o-abismo
+  "borda-dos-campos": 3, // parent: campos-longinquos (exige Ascensão de Seda)
+  "torre-de-corais": 3, // parent: areias-de-karak (Rei Coral Khann)
+  voltninho: 3, // parent: areias-de-karak (Voltvyrm)
 };
 
 /** Exceções: entradas que aparecem em um ato diferente do padrão da área. */
@@ -74,35 +99,81 @@ export const ENTRY_ACT: Record<string, Act> = {
   "caminho-dos-pecadores|Chef Desacreditada Lugoli": 2,
   "areias-de-karak|Mosquicórnio Furioso": 2,
   "bilebrejo|Groal, o Magnífico": 2,
-  "bilebrejo|Caçadora": 2, // a Caçadora só é encontrada nos Canais Pestilentos (Ato 2)
 
   // ===== Ato 3 =====
+  // Gruta Musgosa
   "gruta-musgosa|Xamãs Caracóis": 3,
+  // Capela Arruinada (a Musgo-Mãe e a Dama da Capela são do Ato 1)
+  "capela-arruinada|Xamãs Caracóis": 3,
+  "capela-arruinada|Guardião": 3,
+  "capela-arruinada|Senhor Cogumelo": 3,
+  // Campos Longínquos
   "campos-longinquos|Skarrcantora Carmelita": 3,
   "campos-longinquos|Mestre da Corrida Veloz": 3,
   "campos-longinquos|Gurr, o Proscrito": 3,
+  // Campânula
+  "campanula|Eremita do Sino": 3, // desejo Alma e Seda
+  // Pântano Cinzento
   "pantano-cinzento|Pai Corbo": 3,
+  // Degraus Devastados
   "degraus-devastados|Garmond Perdido": 3,
-  "areias-de-karak|Rei Coral Khann": 3,
-  "areias-de-karak|Voltverme": 3,
+  "degraus-devastados|Vidente de Aço Zi": 3, // modo Alma de Aço
+  // Areias de Karak e subáreas
   "areias-de-karak|Vigilante da Borda": 3,
+  "torre-de-corais|Rei Coral Khann": 3,
+  "voltninho|Voltvyrm": 3,
+  "voltninho|Nuu": 3,
+  // Cascomadeira
   "cascomadeira|Nyleth": 3,
-  "cascomadeira|Guardião do Santuário Seth": 3,
-  // Na wiki, Nyleth e Seth ficam no Grande Portão (Ato 3). Se você mover os dois
-  // para a área "grande-portao" no silksongAreas.ts, estas duas linhas já cobrem:
-  "grande-portao|Nyleth": 3,
-  "grande-portao|Guardião do Santuário Seth": 3,
+  // Covil dos Vermes
   "covil-dos-vermes|Zango Plasmificado": 3,
+  // Caminho dos Pecadores (modo Alma de Aço)
+  "caminho-dos-pecadores|Skynx": 3,
+  // Necrósseo (modo Alma de Aço)
+  "necrosseo|Sula": 3,
+  "necrosseo|Sombra da Invocação": 3,
+  // Salões Harmônicos / Cantoclave
   "camaras-corais|Devoradora de Sinos": 3,
+  "camaras-corais|Filhotes da Besta": 3,
+  // Câmaras Sussurrantes
   "camaras-sussurrantes|Trobbio Atormentado": 3,
+  // Monte Plumídio
   "monte-fay|Alfinistra": 3,
   "monte-fay|Senhor Cogumelo": 3,
+  // Canais Pestilentos e Pulgatopia
+  "canais-pestilentos|Runt": 3,
+  "pulgatopia|Mestre das Pulgas Mooshka": 3, // Festival das Pulgas
+  "pulgatopia|Seth": 3,
 };
+
+/** Áreas secundárias herdam o ato da área principal quando não estão em AREA_ACT. */
+const PARENT_AREA: Record<string, string> = {
+  "capela-arruinada": "gruta-musgosa",
+  "ninho-de-tecela-cindril": "campos-longinquos",
+  "ninho-de-tecela-karn": "covil-dos-vermes",
+  "ninho-de-tecela-murglin": "bilebrejo",
+  "ninho-de-tecela-absolom": "o-abismo",
+  "borda-dos-campos": "campos-longinquos",
+  cantoclave: "camaras-corais",
+  "torre-de-corais": "areias-de-karak",
+  "orgao-exaustor": "bilebrejo",
+  voltninho: "areias-de-karak",
+  necrosseo: "vale-dos-ossos",
+  pulgatopia: "canais-pestilentos",
+};
+
+/** Ato em que a área é acessada (usado para esconder abas anteriores e avisos de spoiler). */
+export function getAreaAct(areaId: string): Act {
+  const direct = AREA_ACT[areaId];
+  if (direct) return direct;
+  const parent = PARENT_AREA[areaId];
+  return (parent && AREA_ACT[parent]) || 1;
+}
 
 type ActEntry = { name?: string; title?: string; act?: Act };
 
 export function getEntryAct(areaId: string, entry: ActEntry): Act {
   if (entry.act) return entry.act;
   const label = entry.name ?? entry.title ?? "";
-  return ENTRY_ACT[`${areaId}|${label}`] ?? AREA_ACT[areaId] ?? 1;
+  return ENTRY_ACT[`${areaId}|${label}`] ?? getAreaAct(areaId);
 }

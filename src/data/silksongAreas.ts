@@ -15,7 +15,18 @@ export const SILKSONG_IMAGES = {
 
 type WithImage<T> = T & { image: string };
 
+/** Texto extra de um local que muda conforme o ato (exibido por botão "Ato N"). */
+export type ActNote = {
+  act: 2 | 3;
+  text: string[];
+};
+
 type AreaWithImages = Omit<Area, "bosses" | "npcs"> & {
+  /** Mudanças do local em atos posteriores; revelado apenas ao clicar no botão do ato. */
+  actNotes?: ActNote[];
+  /** Identifica subáreas e a região principal à qual pertencem. */
+  secondary?: boolean;
+  parent?: string;
   bosses: WithImage<NonNullable<Area["bosses"]>[number]>[];
   npcs: WithImage<NonNullable<Area["npcs"]>[number]>[];
   items?: SilksongImageEntry[];
@@ -29,15 +40,33 @@ export type SilksongImageEntry = {
   image: string;
 };
 
+/*
+ * REGRA DE SPOILER (revisão de textos)
+ * - Locais do Ato 1: descrevem apenas conteúdo do Ato 1.
+ * - Locais do Ato 2 (Cidadela): podem citar conteúdo até o Ato 2.
+ * - Locais exclusivos do Ato 3 (Abismo, Memória Vermelha, Verdânia, Ninho de Absolom):
+ *   podem citar conteúdo do Ato 3.
+ * - Entradas (bosses/NPCs) exclusivas de um ato posterior continuam existindo,
+ *   mas devem ser exibidas apenas na aba do seu respectivo ato.
+ */
+
 export const SILKSONG_AREAS: AreaWithImages[] = [
 
   {
     id: "gruta-musgosa",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, uma seção antes fechada da Capela Arruinada passa a abrigar os Xamãs Caracóis, que ensinam a Elegia das Profundezas e orientam Hornet sobre os Corações Antigos.",
+        ],
+      },
+    ],
     name: "Gruta Musgosa",
     image: SILKSONG_IMAGES.area("gruta-musgosa"),
     description: [
       "A Gruta Musgosa é a região em que Hornet desperta após sua queda em Fiarlongo. É uma rede de cavernas úmidas, cobertas por musgo e pequenas poças, que funciona como a primeira área de exploração do jogo. O caminho central leva ao Vale dos Ossos, enquanto passagens laterais escondem santuários e partes antigas do reino.",
-      "A Capela Arruinada fica na parte alta da região e abriga a primeira grande batalha de Hornet. Mais tarde, uma passagem antes fechada permite encontrar os Xamãs Caracóis, que ensinam a Elegia das Profundezas. A região também guarda a área menor chamada Musgália.",
+      "A Capela Arruinada fica na parte alta da região e abriga a primeira grande batalha de Hornet. A região também guarda a área menor chamada Musgália.",
     ],
     bosses: [
       {
@@ -45,30 +74,25 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.boss("musgo-mae"),
         description:
           "A Musgo-Mãe é uma enorme criatura que protege a Capela Arruinada, na Gruta Musgosa.\n\nDurante a batalha, ela mergulha em direção ao chão e atravessa parte da arena; quando é ferida, também golpeia o teto, provocando a queda de pedras e criaturas.",
-      },
+      }
     ],
-    npcs: [
-      {
-        name: "Dama da Capela",
-        image: SILKSONG_IMAGES.npc("dama-da-capela"),
-        description:
-          "A Dama da Capela é uma das primeiras personagens que Hornet encontra após chegar a Fiarlongo.\n\nAo conversar com ela, Hornet recebe orientações sobre a capela e sobre os caminhos que levam às partes mais antigas do reino.",
-      },
-      {
-        name: "Xamãs Caracóis",
-        image: SILKSONG_IMAGES.npc("xamas-caracois"),
-        description:
-          "Os Xamãs Caracóis são membros de uma antiga tradição que conhece os rituais, a seda e as artes ancestrais de Fiarlongo.\n\nEm sua passagem pela Gruta Musgosa, ensinam a Elegia das Profundezas e orientam Hornet sobre os Corações Antigos.",
-      },
-    ],
+    npcs: [],
   },
   {
     id: "vale-dos-ossos",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, o povoado aparece bastante danificado, embora alguns de seus serviços ainda possam ser utilizados.",
+        ],
+      },
+    ],
     name: "Vale dos Ossos",
     image: SILKSONG_IMAGES.area("vale-dos-ossos"),
     description: [
       "O Vale dos Ossos é um pequeno povoado de peregrinos construído sobre uma formação de ossos e carapaças. Seus moradores chegaram a Fiarlongo em busca da Cidadela, mas muitos partiram ou desapareceram durante a jornada.",
-      "O local funciona como um ponto seguro no começo da aventura: há comerciantes, um mural de desejos e acesso à Via Campanária. No terceiro ato, o povoado aparece bastante danificado, embora alguns de seus serviços ainda possam ser utilizados.",
+      "O local funciona como um ponto seguro no começo da aventura: há comerciantes, um mural de desejos e acesso à Via Campanária.",
     ],
     bosses: [],
     npcs: [
@@ -95,22 +119,24 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("flick"),
         description:
           "Flick é o responsável por consertos e construções no Vale dos Ossos. Ele organiza o Mural de Desejos do povoado e pede contribuições para reparar e melhorar as estruturas que ajudam os peregrinos.",
-      },
-      {
-        name: "Sula",
-        image: SILKSONG_IMAGES.npc("sula"),
-        description:
-          "Sula é uma personagem encontrada em Bonegrave exclusivamente no modo Alma de Aço, depois que Hornet investiga os locais indicados pela Vidente de Aço Zi. Ao encontrá-la, Hornet interrompe um ritual ligado ao desejo Uma Vassala Perdida; depois do confronto, pode permitir que Sula fuja em vez de forçá-la a retornar à sua superior.",
-      },
+      }
     ],
   },
   {
     id: "medula",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a região passa a abrigar um acampamento de sobreviventes.",
+        ],
+      },
+    ],
     name: "A Medula",
     image: SILKSONG_IMAGES.area("medula"),
     description: [
       "A Medula é uma região subterrânea formada por ossos e carapaças de criaturas gigantes. Suas antigas estradas foram construídas para conduzir peregrinos em direção à Cidadela, mas hoje estão parcialmente destruídas e tomadas por criaturas hostis.",
-      "É aqui que Hornet encontra Shakra, a cartógrafa, e enfrenta a Besta dos Sinos. Depois de derrotá-la, as Vias Campanárias passam a permitir viagens rápidas entre as estações já ativadas. A região também possui uma cela onde Grindle está preso e, no terceiro ato, recebe um acampamento de sobreviventes.",
+      "É aqui que Hornet encontra Shakra, a cartógrafa, e enfrenta a Besta dos Sinos. Depois de derrotá-la, as Vias Campanárias passam a permitir viagens rápidas entre as estações já ativadas. A região também possui uma cela onde Grindle está preso.",
     ],
     bosses: [
       {
@@ -155,7 +181,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Mestre das Pulgas Mooshka",
         image: SILKSONG_IMAGES.npc("mestre-das-pulgas-mooshka"),
         description:
-          "Mooshka é o líder da Caravana das Pulgas, inicialmente instalada na Medula. Ele pede que Hornet encontre as pulgas perdidas para reunir o grupo. Conforme a caravana avança pelo reino, Mooshka muda de região e, no terceiro ato, organiza o Festival das Pulgas em Pulgatopia.",
+          "Mooshka é o líder da Caravana das Pulgas, inicialmente instalada na Medula. Ele pede que Hornet encontre as pulgas perdidas para reunir o grupo. Conforme a caravana avança pelo reino, Mooshka muda de região.",
       },
       {
         name: "Varga",
@@ -204,11 +230,19 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "docas-profundas",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, o sino de mergulho da região passa a ser a rota de acesso ao Abismo, com a ajuda de Ballow, que conhece bem os mecanismos das docas.",
+        ],
+      },
+    ],
     name: "Docas Profundas",
     image: SILKSONG_IMAGES.area("docas-profundas"),
     description: [
       "As Docas Profundas são uma antiga região industrial construída sobre lagos de lava. Forjas, plataformas e docas suspensas eram usadas para extrair e trabalhar materiais raros vindos das profundezas vulcânicas.",
-      "A área é marcada por trabalhadores afetados pela Assombração e por máquinas ainda em funcionamento. Aqui Hornet encontra a Filha da Forja, aprende o Passo Veloz em um santuário das Tecelãs e enfrenta Tessela pela primeira vez. O sino de mergulho da região também permite chegar ao Abismo no terceiro ato, com a ajuda de Ballow.",
+      "A área é marcada por trabalhadores afetados pela Assombração e por máquinas ainda em funcionamento. Aqui Hornet encontra a Filha da Forja, aprende o Passo Veloz em um santuário das Tecelãs e enfrenta Tessela.",
     ],
     bosses: [
       {
@@ -235,7 +269,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Ballow",
         image: SILKSONG_IMAGES.npc("ballow"),
         description:
-          "Ballow é um jovem trabalhador das Docas Profundas e ajudante da Filha da Forja.\n\nSua experiência com os mecanismos das docas torna-se essencial quando Hornet precisa alcançar o Abismo.",
+          "Ballow é um jovem trabalhador das Docas Profundas e ajudante da Filha da Forja.\n\nConhece bem os mecanismos e as estruturas das docas, e suas conversas ajudam a entender o dia a dia dos trabalhadores da região.",
       },
     ],
   },
@@ -287,21 +321,23 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
           "Mort é um comerciante que mantém um pequeno estabelecimento na Estação de Descanso, nos Campos Longínquos.\n\nEle vende equipamentos e itens que podem melhorar a preparação de Hornet, incluindo acessórios relacionados à capacidade de carregar ferramentas e à memória.",
       },
       {
-        name: "Mestre da Corrida Veloz",
-        image: SILKSONG_IMAGES.npc("mestre-da-corrida-veloz"),
-        description:
-          "O Mestre da Corrida Veloz é um entusiasta de velocidade que desafia Hornet a participar de provas nos Campos Longínquos.\n\nAo aceitar seus desafios, Hornet precisa atravessar percursos no menor tempo possível e demonstrar domínio de saltos, corridas e mudanças de direção.",
-      },
-      {
         name: "Sherma (Descanso do Peregrino)",
         image: SILKSONG_IMAGES.npc("sherma"),
         description:
           "Nos Campos Longínquos, Sherma aparece no Descanso do Peregrino, cantando e oferecendo palavras de conforto aos viajantes que interrompem a caminhada. Essa é uma das paradas de sua peregrinação antes de chegar à Cidadela.",
-      },
+      }
     ],
   },
   {
     id: "pantano-cinzento",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, o reabastecimento do Tônico de Pulgas no caldeirão de Grishkin passa a ser gratuito.",
+        ],
+      },
+    ],
     name: "Pântano Cinzento",
     image: SILKSONG_IMAGES.area("pantano-cinzento"),
     description: [
@@ -351,7 +387,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Grishkin",
         image: SILKSONG_IMAGES.npc("grishkin"),
         description:
-          "Grishkin é integrante da Caravana das Pulgas. Quando a caravana chega ao Pântano Cinzento, ele entrega a Hornet o Tônico de Pulgas e mantém um caldeirão que permite reabastecer a ferramenta. No terceiro ato, o reabastecimento passa a ser gratuito.",
+          "Grishkin é integrante da Caravana das Pulgas. Quando a caravana chega ao Pântano Cinzento, ele entrega a Hornet o Tônico de Pulgas e mantém um caldeirão que permite reabastecer a ferramenta.",
       },
       {
         name: "Yarnaby",
@@ -363,11 +399,20 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "campanula",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a cidade aparece parcialmente destruída, mas algumas construções e serviços continuam acessíveis.",
+          "O Eremita do Sino também se revela ligado à família do Guardião, o que conecta seu papel ao desejo Alma e Seda e a um dos componentes do plano do Guardião.",
+        ],
+      },
+    ],
     name: "Campânula",
     image: SILKSONG_IMAGES.area("campanula"),
     description: [
       "Campânula é uma cidade construída com sinos de vários tamanhos, instalada em torno de um veio de minério sonoro. Suas casas e construções refletem a antiga importância da música e dos sinos para os habitantes de Fiarlongo.",
-      "A cidade possui lojas, casas que Hornet pode decorar e um Mural de Desejos. A Viúva tomou o controle do povoado, e derrotá-la liberta os habitantes e concede o Agulino. No terceiro ato, a cidade aparece parcialmente destruída, mas algumas construções e serviços continuam acessíveis.",
+      "A cidade possui lojas, casas que Hornet pode decorar e um Mural de Desejos. A Viúva tomou o controle do povoado, e derrotá-la liberta os habitantes e concede o Agulino.",
     ],
     bosses: [
       {
@@ -406,7 +451,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Eremita do Sino",
         image: SILKSONG_IMAGES.npc("eremita-do-sino"),
         description:
-          "O Eremita do Sino vive escondido sob Campânula e mantém uma ligação antiga com a família do Guardião. Sua participação está ligada ao desejo Alma e Seda e à obtenção de um dos componentes necessários para o plano do Guardião.",
+          "O Eremita do Sino vive escondido sob Campânula, afastado da vida movimentada da cidade. É um morador discreto, que raramente recebe visitantes, e vale a pena conversar com ele sempre que Hornet passar pela região.",
       },
       {
         name: "Pescador Reed",
@@ -453,12 +498,6 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
     npcs: [
       {
-        name: "Grisradix",
-        image: SILKSONG_IMAGES.npc("grisradix"),
-        description:
-          "Grisradix é uma criatura semelhante a uma raiz que vive em Cascomadeira e preserva rituais antigos ligados à vegetação da região.\n\nEle apresenta a Hornet ritos relacionados ao pólen e às plantas, incluindo o Rito do Pólipo, e pode oferecer itens que ampliam as possibilidades de exploração.",
-      },
-      {
         name: "Tipp (Mensageiro Desaparecido)",
         image: SILKSONG_IMAGES.npc("tipp"),
         description:
@@ -468,6 +507,14 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "degraus-devastados",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, Hornet pode enfrentar aqui o Garmond Perdido, uma versão corrompida e hostil do velho cavaleiro. A Alfinistra, por sua vez, deixa a região e se desloca para o Monte Plumídio, onde oferece um duelo final ligado ao desejo Resolução Fatal.",
+        ],
+      },
+    ],
     name: "Degraus Devastados",
     image: SILKSONG_IMAGES.area("degraus-devastados"),
     description: [
@@ -499,7 +546,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Alfinistra",
         image: SILKSONG_IMAGES.npc("alfinistra"),
         description:
-          "Alfinistra é uma antiga guerreira que vive nos Degraus Devastados e ensina a Hornet uma técnica de combate ligada ao uso do alfinete. Mais tarde, ela se desloca para o Monte Plumídio para oferecer um duelo final, ligado ao desejo Resolução Fatal.",
+          "Alfinistra é uma antiga guerreira que vive nos Degraus Devastados e ensina a Hornet uma técnica de combate ligada ao uso do alfinete.",
       },
       {
         name: "Vidente de Aço Zi",
@@ -517,11 +564,19 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "covil-dos-vermes",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, passagens da região ficam inundadas por Plasmium. O Alquimista Zylotol deixa tarefas que levam Hornet a investigar os efeitos dessa substância, e o confronto com Zango Plasmificado acontece aqui.",
+        ],
+      },
+    ],
     name: "Covil dos Vermes",
     image: SILKSONG_IMAGES.area("covil-dos-vermes"),
     description: [
       "O Covil dos Vermes é uma rede de túneis instáveis e passagens estreitas, escavadas por criaturas subterrâneas. O terreno exige saltos precisos e atenção aos inimigos que se escondem nas paredes e no chão.",
-      "A região conecta áreas da Gruta Musgosa e de Cascomadeira e contém passagens inundadas por Plasmium no terceiro ato. Alquimista Zylotol deixa tarefas que levam Hornet a investigar os efeitos dessa substância.",
+      "A região conecta áreas da Gruta Musgosa e de Cascomadeira e esconde, em seu extremo oeste, o Ninho de Tecelã Karn.",
     ],
     bosses: [
       {
@@ -610,17 +665,11 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
     bosses: [
       {
-        name: "Fantasma",
-        image: SILKSONG_IMAGES.boss("fantasma"),
-        description:
-          "Fantasma é uma criatura melancólica encarregada de lidar com os resíduos sufocantes da Cidadela.\n\nEla combina estocadas rápidas, arremessos do alfinete e uma postura de defesa que pune quem ataca sem observar.",
-      },
-      {
         name: "Groal, o Magnífico",
         image: SILKSONG_IMAGES.boss("groal-o-magnifico"),
         description:
           "Groal, o Magnífico, é uma criatura poderosa que domina Bilefúgio, nas profundezas de Bilebrejo.\n\nGroal cospe projéteis ácidos, suga Hornet em direção à boca e utiliza uma armadilha de espinhos que balança sob a água.",
-      },
+      }
     ],
     npcs: [
     ],
@@ -631,7 +680,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("areias-de-karak"),
     description: [
       "As Areias de Karak são um deserto de coral que ocupa a parte oeste de Fiarlongo. A região já foi atravessada por um rio, mas a água desapareceu e deixou para trás formações ressecadas, tempestades de areia e ruínas da antiga Ordem de Karak.",
-      "A Torre de Corais fica nesta região e guarda uma memória ligada ao Rei Coral Khann. Para chegar até ela, Hornet precisa abrir caminho contra o Mosquicórnio Furioso e obter a ferramenta Cortador de Conchas. As Areias também escondem Voltninho e o encontro com o Vigilante da Borda.",
+      "A Torre de Corais fica nesta região e guarda os restos do Rei Coral Khann. Para chegar até ela, Hornet precisa abrir caminho contra o Mosquicórnio Furioso e obter a ferramenta Cortador de Conchas. As Areias também escondem Voltninho e o encontro com o Vigilante da Borda.",
     ],
     bosses: [
       {
@@ -641,23 +690,11 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
           "O Mosquicórnio Furioso é uma criatura agressiva que guarda a rota para a Torre de Corais, nas Areias de Karak.\n\nEle escava o terreno e atravessa a arena em investidas que podem surgir das paredes, do piso ou do teto.",
       },
       {
-        name: "Voltverme",
-        image: SILKSONG_IMAGES.boss("voltverme"),
-        description:
-          "O Voltverme é uma criatura elétrica que habita o ninho escondido nas Areias de Karak.\n\nEle surge por diferentes aberturas e cria padrões de colunas de raios e círculos eletrificados no chão.",
-      },
-      {
-        name: "Rei Coral Khann",
-        image: SILKSONG_IMAGES.boss("rei-coral-khann"),
-        description:
-          "Khann foi o soberano da antiga Ordem de Karak, um reino de guerreiros que ergueu sua identidade em torno do combate e das formações de coral.\n\nO Rei Coral controla o próprio coral, fazendo pilares e espinhos irromperem do chão e do teto em padrões que mudam durante a luta.",
-      },
-      {
         name: "Vigilante da Borda",
         image: SILKSONG_IMAGES.boss("vigilante-da-borda"),
         description:
           "O Vigilante da Borda é um antigo guerreiro que protege os limites de seu domínio nas Areias de Karak.\n\nEle utiliza uma lâmina enorme em golpes aéreos, sequências de cortes frontais e ataques que começam com recuos para enganar Hornet.",
-      },
+      }
     ],
     npcs: [
     ],
@@ -668,7 +705,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("grande-portao"),
     description: [
       "O Grande Portão é a entrada monumental da Cidadela. Ele separa os caminhos externos de Fiarlongo dos distritos internos e foi construído para controlar a chegada dos peregrinos.",
-      "A entrada principal é protegida pela Última Juíza. Depois de cumprir as condições necessárias e derrotá-la, Hornet consegue atravessar o portão e avançar para a Cidadela. Há também passagens laterais e ligações escondidas com os Salões Harmônicos.",
+      "A entrada principal é protegida pela Última Juíza. Depois de cumprir as condições necessárias e derrotá-la, Hornet consegue atravessar o portão e avançar para a Cidadela.",
     ],
     bosses: [
       {
@@ -689,6 +726,14 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "camaras-corais",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, Hornet pode derrotar a Devoradora de Sinos. Depois disso, a Besta dos Sinos retorna acompanhada de seus filhotes e ensina o Chamado da Besta, que permite voltar à estação de Via Campanária ativada mais recentemente.",
+        ],
+      },
+    ],
     name: "Salões Harmônicos",
     image: SILKSONG_IMAGES.area("saloes-harmonicos"),
     description: [
@@ -705,22 +750,10 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
     npcs: [
       {
-        name: "Jubilana",
-        image: SILKSONG_IMAGES.npc("jubilana"),
+        name: "Sherma (Spa da Cidadela)",
+        image: SILKSONG_IMAGES.npc("sherma"),
         description:
-          "Jubilana é uma antiga peregrina que se tornou comerciante e passou grande parte da vida dentro da Cidadela.\n\nA mercadora aparece em diferentes setores da Cidadela e vende itens em troca de Rosários.",
-      },
-      {
-        name: "Guardião de Songclave",
-        image: SILKSONG_IMAGES.npc("guardiao"),
-        description:
-          "O Guardião é o responsável por organizar Songclave, um abrigo para peregrinos que se estabelece nas Câmaras Corais depois que Hornet toca o sino do Primeiro Santuário. Ele administra o Mural de Desejos e pede recursos para fortalecer o refúgio.",
-      },
-      {
-        name: "Sherma",
-        image: SILKSONG_IMAGES.npc("sherma-2"),
-        description:
-          "Sherma é um peregrino viajante que cruza o caminho de Hornet em diferentes regiões. Em Songclave, sua função se torna especial: ele ajuda os feridos e, no terceiro ato, assume o cuidado dos refugiados depois que o Guardião deixa o abrigo.",
+          "Além de sua presença em Songclave, Sherma também pode ser encontrado no spa das Câmaras Corais. Nessa aparição, ele está descansando da peregrinação antes de se estabelecer entre os habitantes do refúgio.",
       },
       {
         name: "Mergwin, o Leal",
@@ -739,13 +772,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("filhotes-da-besta"),
         description:
           "Depois que Hornet derrota o Devorador de Sinos no terceiro ato, a Besta dos Sinos retorna acompanhada de seus filhotes e ensina a Hornet o Chamado da Besta. Os filhotes podem ser convocados nas Vias Campanárias para levar Hornet de volta à estação ativada mais recentemente.",
-      },
-      {
-        name: "Sherma (Spa da Cidadela)",
-        image: SILKSONG_IMAGES.npc("sherma"),
-        description:
-          "Além de sua presença em Songclave, Sherma também pode ser encontrado no spa das Câmaras Corais. Nessa aparição, ele está descansando da peregrinação antes de se estabelecer entre os habitantes do refúgio.",
-      },
+      }
     ],
   },
   {
@@ -774,6 +801,14 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "camaras-sussurrantes",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, Trobbio retorna em uma versão atormentada, com ataques parecidos com os do primeiro duelo, mas em combinações mais perigosas.",
+        ],
+      },
+    ],
     name: "Câmaras Sussurrantes",
     image: SILKSONG_IMAGES.area("camaras-sussurrantes"),
     description: [
@@ -833,10 +868,10 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
     npcs: [
       {
-        name: "Sherma (Whiteward)",
+        name: "Sherma (Ala Branca)",
         image: SILKSONG_IMAGES.npc("sherma"),
         description:
-          "Durante o desejo Bálsamo para o Desejo Ferido, Sherma desaparece de Songclave e fica escondido em uma sala secreta de Whiteward. Hornet precisa seguir os rastros deixados por ele, encontrar a entrada oculta e derrotar os inimigos que o ameaçam. Depois da batalha, conversar novamente com Sherma conclui o resgate.",
+          "Durante o desejo Bálsamo para o Desejo Ferido, Sherma desaparece de Songclave e fica escondido em uma sala secreta na Ala Branca. Hornet precisa seguir os rastros deixados por ele, encontrar a entrada oculta e derrotar os inimigos que o ameaçam. Depois da batalha, conversar novamente com Sherma conclui o resgate.",
       },
     ],
   },
@@ -925,13 +960,13 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Progenitora",
         image: SILKSONG_IMAGES.boss("progenitora"),
         description:
-          "A Progenitora é uma criatura monstruosa encontrada no Rochedo, dentro de uma área da Cidadela ligada a prisioneiros e experimentos.\n\nEla lança massas pegajosas, salta em direção à heroína e libera moscas explosivas que ocupam o espaço de combate.",
+          "A Progenitora é uma criatura monstruosa encontrada no Rochedo, uma prisão congelada e isolada do restante de Fiarlongo.\n\nEla lança massas pegajosas, salta em direção à heroína e libera moscas explosivas que ocupam o espaço de combate.",
       },
       {
         name: "Primeira Pecadora",
         image: SILKSONG_IMAGES.boss("primeira-pecadora"),
         description:
-          "A Primeira Pecadora é uma figura aprisionada no Rochedo e associada às punições e segredos mais antigos da Cidadela.\n\nEla manipula agulhas e fios a distância, formando padrões que atravessam a arena, além de avançar com cortes e mergulhos rápidos.",
+          "A Primeira Pecadora é uma figura aprisionada no Rochedo e associada às punições e aos segredos mais antigos da prisão.\n\nEla manipula agulhas e fios a distância, formando padrões que atravessam a arena, além de avançar com cortes e mergulhos rápidos.",
       },
     ],
     npcs: [
@@ -945,11 +980,20 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "monte-fay",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a Alfinistra pode ser encontrada no Monte Plumídio em um confronto final, ligado ao desejo Resolução Fatal.",
+          "O Senhor Cogumelo também passa a aparecer na montanha, seguindo uma sequência de encontros por Fiarlongo que termina em uma tarefa especial.",
+        ],
+      },
+    ],
     name: "Monte Plumídio",
     image: SILKSONG_IMAGES.area("monte-fay"),
     description: [
       "O Monte Plumídio é uma montanha gelada, formada por penhascos, cavernas de gelo e passagens expostas ao vento. O frio extremo ameaça Hornet durante a subida, tornando necessário procurar fontes de calor e planejar os saltos com cuidado.",
-      "No cume, Hornet encontra Plumídio e recebe o Manto de Plumídio, que permite realizar um segundo salto no ar e protege contra o frio. O Fabricante de Máscaras também vive na montanha, e a Alfinistra pode ser encontrada ali em um confronto do terceiro ato.",
+      "No cume, Hornet encontra Plumídio e recebe o Manto de Plumídio, que permite realizar um segundo salto no ar e protege contra o frio. O Fabricante de Máscaras também vive na montanha.",
     ],
     bosses: [
       {
@@ -976,12 +1020,20 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         name: "Senhor Cogumelo",
         image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
         description:
-          "O Senhor Cogumelo é uma figura misteriosa que reaparece em Fiarlongo e parece conhecer acontecimentos que ultrapassam a compreensão dos habitantes comuns.\n\nDepois dos acontecimentos envolvendo a Grande Mãe Seda, ele pode ser encontrado em diversos pontos do reino, seguindo uma sequência de aparições que culmina em uma tarefa especial.",
+          "O Senhor Cogumelo é uma figura misteriosa que reaparece em diversos pontos de Fiarlongo. Seus encontros são discretos e fáceis de passar despercebidos, e ele parece saber mais sobre o reino do que deixa transparecer.",
       },
     ],
   },
   {
     id: "canais-pestilentos",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, Runt, uma cria menor da ninhada da Caçadora, pode ser encontrado nos Canais Pestilentos caso o desejo Banquete da Ninhada não tenha sido concluído antes. Ele pede alimentos para crescer e inicia o desejo Banquete do Pequeno.",
+        ],
+      },
+    ],
     name: "Canais Pestilentos",
     image: SILKSONG_IMAGES.area("canais-pestilentos"),
     description: [
@@ -1007,13 +1059,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("runt"),
         description:
           "Runt é uma cria menor da ninhada da Caçadora, encontrada nos Canais Pestilentos durante o terceiro ato caso o desejo Banquete da Ninhada não tenha sido concluído anteriormente. Ele pede alimentos para crescer e inicia o desejo Banquete do Pequeno.",
-      },
-      {
-        name: "Mestre das Pulgas Mooshka (Pulgatopia)",
-        image: SILKSONG_IMAGES.npc("mestre-das-pulgas-mooshka"),
-        description:
-          "No terceiro ato, Mooshka reaparece em Pulgatopia para organizar o Festival das Pulgas. Nesta etapa, sua função é diferente da liderança da caravana: ele desafia Hornet a obter a maior pontuação nos jogos de malabarismo, esquiva e salto, oferecendo Óleo Pálido como recompensa.",
-      },
+      }
     ],
   },
   {
@@ -1036,11 +1082,19 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
   },
   {
     id: "o-berco",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, o Berço aparece devastado, e partes do local ficam bloqueadas por escombros.",
+        ],
+      },
+    ],
     name: "O Berço",
     image: SILKSONG_IMAGES.area("berco"),
     description: [
       "O Berço é o ponto mais alto de Fiarlongo e o local onde a Grande Mãe Seda permanece adormecida. O acesso é liberado ao tocar a Melodia Tríplice no elevador do Mecanismo Vital.",
-      "Ao chegar, Hornet precisa enfrentar Tessela novamente antes de alcançar o cume. No terceiro ato, o Berço aparece devastado, e partes do local ficam bloqueadas por escombros. A região conduz aos acontecimentos decisivos da história.",
+      "Ao chegar, Hornet precisa enfrentar Tessela novamente antes de alcançar o cume. A região conduz aos acontecimentos decisivos da história.",
     ],
     bosses: [
       {
@@ -1057,31 +1111,6 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
       },
     ],
     npcs: [],
-  },
-  {
-    id: "ninho-de-tecela-atla",
-    name: "Ninho de Tecelã Atla",
-    image: SILKSONG_IMAGES.area("ninho-de-tecela-atla"),
-    description: [
-      "O Ninho de Tecelã Atla é um antigo abrigo das Tecelãs, escondido atrás de uma passagem na extremidade leste da Gruta Musgosa. A entrada é protegida por um mecanismo que reage ao Agulino.",
-      "O interior guarda relíquias e técnicas antigas da ordem. Em uma de suas câmaras, Hornet enfrenta duas Musgo-Mães; a vitória permite obter a ferramenta Teceleve e avançar em direção a outros segredos das Tecelãs.",
-    ],
-    bosses: [
-      {
-        name: "Musgo-Mães",
-        image: SILKSONG_IMAGES.boss("musgo-maes"),
-        description:
-          "As Musgo-Mães são duas versões da guardiã da Gruta Musgosa, encontradas juntas no interior do Ninho de Tecelã Atla.\n\nAs duas utilizam mergulhos rasantes e golpes contra o teto, que fazem cair estalactites sobre a arena.",
-      },
-    ],
-    npcs: [
-      {
-        name: "Eva",
-        image: SILKSONG_IMAGES.npc("eva"),
-        description:
-          "Eva é uma criatura artificial criada pelas Tecelãs a partir de runas e materiais de carapaça.\n\nAo interagir com Hornet, Eva revela informações sobre a natureza da protagonista e oferece melhorias relacionadas ao brasão e às técnicas de combate.",
-      },
-    ],
   },
   {
     id: "o-abismo",
@@ -1174,6 +1203,394 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
           "A Dama Branca é uma figura central no passado de Hallownest e uma das personagens cuja história está diretamente ligada à origem de Hornet.\n\nComo as demais figuras dessa memória, sua aparição tem função narrativa e não oferece serviços ou comércio.",
       },
     ],
+  },
+  // Áreas secundárias — mantidas separadas das regiões principais e vinculadas
+  // ao respectivo ID principal por meio de `parent`.
+  {
+    id: "capela-arruinada",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a capela recebe novas aparições. A Dama da Capela passa a ser encontrada dentro da Capela Arruinada, e os Xamãs Caracóis se refugiam em uma seção antes fechada, onde ensinam a Elegia das Profundezas.",
+          "Depois dos acontecimentos de Alma e Seda, o Guardião se reúne à família no local, e o Senhor Cogumelo também pode ser encontrado ali durante sua sequência de aparições por Fiarlongo.",
+        ],
+      },
+    ],
+    name: "Capela Arruinada",
+    image: SILKSONG_IMAGES.area("capela-arruinada"),
+    description: [
+      "A Capela Arruinada é uma antiga igreja coberta de musgo e marcada por símbolos em espiral, localizada na Gruta Musgosa. Seus andares inferiores servem de abrigo para criaturas da região, enquanto um banco oferece um ponto de descanso para Hornet.",
+      "No andar superior, Hornet enfrenta a Musgo-Mãe.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Dama da Capela",
+        image: SILKSONG_IMAGES.npc("dama-da-capela"),
+        description:
+          "A Dama da Capela é a zeladora da Capela Arruinada e a primeira personagem que Hornet encontra em Fiarlongo.\n\nEla aparece inicialmente acima da capela e depois retorna à arena da Musgo-Mãe.",
+      },
+      {
+        name: "Xamãs Caracóis",
+        image: SILKSONG_IMAGES.npc("xamas-caracois"),
+        description:
+          "No Ato 3, os Xamãs Caracóis se refugiam em uma seção antes fechada da Capela Arruinada.\n\nEles ensinam a Elegia das Profundezas, pedem que Hornet reúna os Corações Antigos e conduzem a protagonista a uma memória antiga.",
+      },
+      {
+        name: "Guardião",
+        image: SILKSONG_IMAGES.npc("guardiao"),
+        description:
+          "No Ato 3, depois de deixar Cantoclave, o Guardião se reúne à família na Capela Arruinada. Essa aparição acontece após os acontecimentos de Alma e Seda e marca seu retorno ao refúgio de origem.",
+      },
+      {
+        name: "Senhor Cogumelo",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        description:
+          "No Ato 3, o Senhor Cogumelo pode ser encontrado na Capela Arruinada durante sua sequência de aparições por Fiarlongo. Ele é uma figura misteriosa que reaparece em diferentes pontos do reino e parece conhecer acontecimentos que ultrapassam a compreensão dos habitantes comuns.",
+      }
+    ],
+    secondary: true,
+    parent: "gruta-musgosa",
+  },
+  {
+    id: "necrosseo",
+    name: "Necrósseo",
+    image: SILKSONG_IMAGES.area("necrosseo"),
+    description: [
+      "O Necrósseo é um vasto cemitério situado além da Capela Arruinada, onde foram enterrados peregrinos que morreram durante suas jornadas. É possível chegar até ele pelo Covil dos Vermes, depois de abrir uma porta com Chave Simples, ou pela parte superior da capela usando a Garra Aderente.",
+      "No modo Alma de Aço, Sula pode ser encontrada em uma passagem a oeste da Capela do Peregrino, após avançar no desejo Uma Vassala Perdida. Ao concluir esse encontro, Hornet enfrenta a Sombra da Invocação, chefe exclusivo desse modo.",
+    ],
+    bosses: [
+      {
+        name: "Sombra da Invocação",
+        image: SILKSONG_IMAGES.boss("sombra-da-invocacao"),
+        description:
+          "A Sombra da Invocação é um chefe exclusivo do modo Alma de Aço, criado por Sula ao concluir o desejo Uma Vassala Perdida. A criatura é uma massa de máscaras antigas animadas pelo Vazio e precisa ser derrotada para concluir o encontro com Sula.",
+      }
+    ],
+    npcs: [
+      {
+        name: "Sula",
+        image: SILKSONG_IMAGES.npc("sula"),
+        description:
+          "Sula é uma personagem encontrada em Bonegrave exclusivamente no modo Alma de Aço, depois que Hornet investiga os locais indicados pela Vidente de Aço Zi. Ao encontrá-la, Hornet interrompe um ritual ligado ao desejo Uma Vassala Perdida; depois do confronto, pode permitir que Sula fuja em vez de forçá-la a retornar à sua superior.",
+      }
+    ],
+    secondary: true,
+    parent: "gruta-musgosa",
+  },
+  {
+    id: "ninho-de-tecela-atla",
+    name: "Ninho de Tecelã Atla",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-atla"),
+    description: [
+      "O Ninho de Tecelã Atla é um antigo abrigo das Tecelãs, escondido atrás de uma passagem na extremidade leste da Gruta Musgosa. A entrada é protegida por um mecanismo que reage ao Agulino.",
+      "O interior guarda relíquias e técnicas antigas da ordem. Em uma de suas câmaras, Hornet enfrenta duas Musgo-Mães; a vitória permite obter a ferramenta Teceleve e avançar em direção a outros segredos das Tecelãs.",
+    ],
+    bosses: [
+      {
+        name: "Musgo-Mães",
+        image: SILKSONG_IMAGES.boss("musgo-maes"),
+        description:
+          "As Musgo-Mães são duas versões da guardiã da Gruta Musgosa, encontradas juntas no interior do Ninho de Tecelã Atla.\n\nAs duas utilizam mergulhos rasantes e golpes contra o teto, que fazem cair estalactites sobre a arena.",
+      },
+    ],
+    npcs: [
+      {
+        name: "Eva",
+        image: SILKSONG_IMAGES.npc("eva"),
+        description:
+          "Eva é uma criatura artificial criada pelas Tecelãs a partir de runas e materiais de carapaça.\n\nAo interagir com Hornet, Eva revela informações sobre a natureza da protagonista e oferece melhorias relacionadas ao brasão e às técnicas de combate.",
+      },
+    ],
+    secondary: true,
+    parent: "gruta-musgosa",
+  },
+  {
+    id: "ninho-de-tecela-cindril",
+    name: "Ninho de Tecelã Cindril",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-cindril"),
+    description: [
+      "O Ninho de Tecelã Cindril é um antigo abrigo das Tecelãs escondido no extremo leste dos Campos Longínquos. Sua entrada fica atrás de uma porta que só se abre com o Agulino.",
+      "No interior, Hornet precisa atravessar placas de pressão em sequência, mantendo a velocidade para acionar as luzes do mecanismo. Ao concluir o desafio, encontra uma ferramenta que aumenta a velocidade de corrida em troca de Seda.",
+    ],
+    bosses: [],
+    npcs: [],
+    secondary: true,
+    parent: "campos-longinquos",
+  },
+  {
+    id: "ninho-de-tecela-karn",
+    name: "Ninho de Tecelã Karn",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-karn"),
+    description: [
+      "O Ninho de Tecelã Karn é um antigo santuário das Tecelãs, hoje abandonado e tomado pelas criaturas que infestam o Covil dos Vermes. Ele fica no extremo oeste da região, em uma entrada situada sobre uma plataforma elevada que exige a Garra de Seda para ser alcançada.",
+      "O local apresenta um desafio de plataforma que termina diante de um túmulo das Tecelãs. Ao concluir o percurso, Hornet pode obter uma técnica de seda que dispara um dardo contra os inimigos.",
+    ],
+    bosses: [],
+    npcs: [],
+    secondary: true,
+    parent: "covil-dos-vermes",
+  },
+  {
+    id: "ninho-de-tecela-murglin",
+    name: "Ninho de Tecelã Murglin",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-murglin"),
+    description: [
+      "O Ninho de Tecelã Murglin fica no extremo sudeste do Bilebrejo e pode ser acessado por uma porta que se abre com o Agulino. Diferentemente de outros ninhos, encontra-se em estado de grande deterioração, tomado por Muckmaggots e pela vegetação do pântano.",
+      "No centro do local está uma Ferramenta Arruinada, que pode ser levada para reparo e transformada em uma ferramenta capaz de disparar projéteis de seda.",
+    ],
+    bosses: [],
+    npcs: [],
+    secondary: true,
+    parent: "bilebrejo",
+  },
+  {
+    id: "ninho-de-tecela-absolom",
+    name: "Ninho de Tecelã Absolom",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-absolom"),
+    description: [
+      "O Ninho de Tecelã Absolom é uma instalação das Tecelãs escondida na parte inferior e a leste do Abismo. Para chegar até sua entrada, Hornet precisa atravessar um lago de tentáculos do Vazio e superar um trecho de plataformas; a porta também exige o uso do Agulino.",
+      "Nas profundezas do ninho está o túmulo de uma Tecelã que concede o Impulso de Seda, habilidade necessária para deixar o Abismo. O local também guarda caminhos laterais e registros ligados aos estudos das Tecelãs sobre o Vazio.",
+    ],
+    bosses: [],
+    npcs: [],
+    secondary: true,
+    parent: "o-abismo",
+  },
+  {
+    id: "capela-da-bruxa",
+    name: "Capela da Bruxa",
+    image: SILKSONG_IMAGES.area("capela-da-bruxa"),
+    description: [
+      "A Capela da Bruxa é uma área subterrânea localizada na parte leste de Cascomadeira. Hornet é levada para esse lugar após concluir o desejo Rito do Renascimento, quando Grisradix a captura e a prende entre as raízes da capela.",
+      "Ao escapar, Hornet descobre que foi amaldiçoada pela Flor Retorcida, recebendo uma insígnia amaldiçoada que impede o uso de ferramentas e habilidades de seda. A saída também revela uma passagem anteriormente inacessível que conecta Cascomadeira à Medula."
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Grisradix",
+        image: SILKSONG_IMAGES.npc("grisradix"),
+        description:
+          "Grisradix é uma criatura semelhante a uma raiz que vive em Cascomadeira e preserva rituais antigos ligados à vegetação da região.\n\nEle apresenta a Hornet ritos relacionados ao pólen e às plantas, incluindo o Rito do Pólipo, e pode oferecer itens que ampliam as possibilidades de exploração.",
+      },
+    ],
+    secondary: true,
+    parent: "cascomadeira",
+  },
+  {
+    id: "borda-dos-campos",
+    name: "Borda dos Campos",
+    image: SILKSONG_IMAGES.area("borda-dos-campos"),
+    description: [
+      "A Borda dos Campos é uma sala localizada no extremo leste dos Campos Longínquos, acessível por uma rota que passa pela Marcha dos Caçadores e depende da habilidade Ascensão de Seda.",
+      "É lá que Hornet encontra o Mestre da Corrida Veloz, que oferece três provas e, depois, um desafio final. Vencer a última corrida concede uma lembrança especial.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Mestre da Corrida Veloz",
+        image: SILKSONG_IMAGES.npc("mestre-da-corrida-veloz"),
+        description:
+          "O Mestre da Corrida Veloz espera Hornet na Borda dos Campos, no extremo leste dos Campos Longínquos.\n\nEle propõe três provas de velocidade e, depois de concluí-las, oferece uma última corrida que concede uma lembrança especial.",
+      }
+    ],
+    secondary: true,
+    parent: "campos-longinquos",
+  },
+  {
+    id: "cantoclave",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, o Guardião parte para a Capela Arruinada e Sherma assume a responsabilidade de cuidar dos refugiados que permanecem em Cantoclave.",
+        ],
+      },
+    ],
+    name: "Cantoclave",
+    image: SILKSONG_IMAGES.area("cantoclave"),
+    description: [
+      "Cantoclave é um refúgio para peregrinos situado no canto nordeste dos Salões Harmônicos. O abrigo ganha vida depois que Hornet toca o sino do Primeiro Santuário, passando a receber viajantes que precisam descansar durante a jornada.",
+      "O local é administrado pelo Guardião. Jubilana instala sua loja, Sherma ajuda os feridos e Garmond e Zaza também podem ser encontrados descansando no abrigo.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Jubilana",
+        image: SILKSONG_IMAGES.npc("jubilana"),
+        description:
+          "Jubilana instala sua loja em Cantoclave depois que o refúgio começa a receber peregrinos.\n\nEla vende itens em troca de Rosários e pode deixar o local durante a missão A Mercadora Perdida.",
+      },
+      {
+        name: "Guardião",
+        image: SILKSONG_IMAGES.npc("guardiao"),
+        description:
+          "O Guardião é o responsável por organizar Songclave, um abrigo para peregrinos que se estabelece nas Câmaras Corais depois que Hornet toca o sino do Primeiro Santuário. Ele administra o Mural de Desejos e pede recursos para fortalecer o refúgio.",
+      },
+      {
+        name: "Sherma",
+        image: SILKSONG_IMAGES.npc("sherma-2"),
+        description:
+          "Em Cantoclave, Sherma ajuda os peregrinos feridos e oferece palavras de conforto a quem chega ao abrigo.",
+      },
+      {
+        name: "Garmond e Zaza",
+        image: SILKSONG_IMAGES.npc("garmond-e-zaza"),
+        description:
+          "Garmond e Zaza também descansam em Cantoclave, o refúgio de peregrinos dos Salões Harmônicos. Essa é uma aparição tranquila da dupla, diferente do duelo amistoso que pode ocorrer nas Câmaras Sussurrantes.",
+      }
+    ],
+    secondary: true,
+    parent: "camaras-corais",
+  },
+  {
+    id: "veio-brilhoso",
+    name: "Veio Brilhoso",
+    image: SILKSONG_IMAGES.area("veio-brilhoso"),
+    description: [
+      "O Veio Brilhoso é uma caverna cristalina escondida nas profundezas do Monte Plumídio. Suas paredes e passagens são compostas por cristais de gelo, formando um ambiente brilhante e congelante.",
+      "Para encontrar essa região, Hornet precisa utilizar a habilidade Ascensão de Seda (Silk Soar) em uma rocha flutuante sobre a água, próxima ao grande abismo do Monte Plumídio. Dentro da caverna, é necessário superar um desafio de plataformas, utilizando os inimigos como apoio para alcançar o topo e obter um Fragmento de Máscara."
+    ],
+    bosses: [],
+    npcs: [],
+    secondary: true,
+    parent: "monte-fay",
+  },
+  {
+    id: "torre-de-corais",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, depois de obter a ferramenta que fica diante do trono, Hornet pode usar a Elegia das Profundezas no local para acessar uma memória ligada à torre.",
+        ],
+      },
+    ],
+    name: "Torre de Corais",
+    image: SILKSONG_IMAGES.area("torre-de-corais"),
+    description: [
+      "A Torre de Corais fica na parte oeste das Areias de Karak. Em seu interior, Hornet encontra o corpo ressecado do Rei Khann sentado em um trono, cercado pelos restos de seus guardas.",
+      "O percurso inclui quatro salas seguidas de combate antes do confronto final. Diante do trono há uma ferramenta especial, que recompensa quem chega até o fim.",
+    ],
+    bosses: [
+      {
+        name: "Rei Coral Khann",
+        image: SILKSONG_IMAGES.boss("rei-coral-khann"),
+        description:
+          "Khann foi o soberano da antiga Ordem de Karak, um reino de guerreiros que ergueu sua identidade em torno do combate e das formações de coral.\n\nO Rei Coral controla o próprio coral, fazendo pilares e espinhos irromperem do chão e do teto em padrões que mudam durante a luta.",
+      }
+    ],
+    npcs: [],
+    secondary: true,
+    parent: "areias-de-karak",
+  },
+  {
+    id: "orgao-exaustor",
+    name: "Órgão Exaustor",
+    image: SILKSONG_IMAGES.area("orgao-exaustor"),
+    description: [
+      "O Órgão Exaustor é uma enorme estrutura localizada no extremo oeste do Bilebrejo. A construção expulsa para as regiões ao redor os resíduos produzidos pela Cidadela e só pode ser alcançada passando pela Bruma, durante a rota alternativa do primeiro ato.",
+      "Dentro da estrutura, Hornet enfrenta uma criatura conhecida como Phantom. Ao vencê-la, aprende uma nova técnica de combate e libera um elevador que leva à Cidadela.",
+    ],
+    bosses: [
+      {
+        name: "Fantasma",
+        image: SILKSONG_IMAGES.boss("fantasma"),
+        description:
+          "Fantasma é uma criatura melancólica encarregada de lidar com os resíduos sufocantes da Cidadela.\n\nEla combina estocadas rápidas, arremessos do alfinete e uma postura de defesa que pune quem ataca sem observar.",
+      }
+    ],
+    npcs: [],
+    secondary: true,
+    parent: "bilebrejo",
+  },
+  {
+    id: "voltninho",
+    name: "Voltninho",
+    image: SILKSONG_IMAGES.area("voltninho"),
+    description: [
+      "Voltninho é uma subárea das Areias de Karak formada por túneis revestidos de corais eletrificados. Sua entrada fica no alto de uma ponte, alcançada a partir da estação Via Campanária dos Degraus Devastados depois que o atalho correspondente é aberto.",
+      "No interior dos túneis, Hornet enfrenta Voltvyrm e recebe o Filamento de Volt. Depois de derrotar o chefe, Nuu pode aparecer na arena examinando os restos da criatura.",
+    ],
+    bosses: [
+      {
+        name: "Voltvyrm",
+        image: SILKSONG_IMAGES.boss("voltverme"),
+        description:
+          "Voltvyrm é um ninho de vermes carregados de eletricidade que habita as profundezas de Voltninho.\n\nO chefe ataca com descargas elétricas e zonas de dano que são anunciadas por sinais luminosos antes de atingirem a arena. Ao derrotá-lo, Hornet recebe o Filamento de Volt.",
+      }
+    ],
+    npcs: [
+      {
+        name: "Nuu",
+        image: SILKSONG_IMAGES.npc("nuu"),
+        description:
+          "Depois de derrotar Voltvyrm, Hornet pode retornar à arena de Voltninho e encontrar Nuu examinando os restos da criatura. Essa aparição é posterior ao confronto e não substitui seu encontro habitual na taverna Quase Lar, em Pântano Cinzento.",
+      }
+    ],
+    secondary: true,
+    parent: "areias-de-karak",
+  },
+  {
+    id: "pulgatopia",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, Mooshka organiza o Festival das Pulgas, com jogos de malabarismo, esquiva e salto que desafiam Hornet a obter a maior pontuação, oferecendo Óleo Pálido como recompensa. Varga e Kratt participam dos desafios.",
+          "Seth também pode aparecer após os encontros necessários e a conclusão de Êxtase do Fim, participando do festival com pontuações mais altas que as dos demais.",
+        ],
+      },
+    ],
+    name: "Pulgatopia",
+    image: SILKSONG_IMAGES.area("pulgatopia"),
+    description: [
+      "Pulgatopia é o acampamento definitivo da Caravana das Pulgas, estabelecido junto ao Lago Pálido, nos Canais Pestilentos. A caravana se muda para lá depois que Hornet visita o lago e resgata 22 pulgas.",
+      "O local reúne Mooshka, Varga, Grishkin, Kratt e Vog, que passam a oferecer seus serviços aos viajantes.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Mestre das Pulgas Mooshka",
+        image: SILKSONG_IMAGES.npc("mestre-das-pulgas-mooshka"),
+        description:
+          "No terceiro ato, Mooshka reaparece em Pulgatopia para organizar o Festival das Pulgas. Nesta etapa, sua função é diferente da liderança da caravana: ele desafia Hornet a obter a maior pontuação nos jogos de malabarismo, esquiva e salto, oferecendo Óleo Pálido como recompensa.",
+      },
+      {
+        name: "Varga",
+        image: SILKSONG_IMAGES.npc("varga"),
+        description:
+          "Varga integra a Caravana das Pulgas e pode ser encontrado em Pulgatopia quando o grupo estabelece seu acampamento definitivo junto ao Lago Pálido.",
+      },
+      {
+        name: "Grishkin",
+        image: SILKSONG_IMAGES.npc("grishkin"),
+        description:
+          "Grishkin acompanha a Caravana das Pulgas até Pulgatopia. Ele é responsável pelo Tônico de Pulgas e mantém o serviço de reabastecimento da ferramenta durante a jornada do grupo.",
+      },
+      {
+        name: "Kratt",
+        image: SILKSONG_IMAGES.npc("kratt"),
+        description:
+          "Kratt é um dos integrantes da Caravana das Pulgas e acompanha o grupo até Pulgatopia. Ele mantém o serviço de banho quente.",
+      },
+      {
+        name: "Vog",
+        image: SILKSONG_IMAGES.npc("vog"),
+        description:
+          "Vog é a caçadora de pulgas da caravana. Depois de ser encontrada nos Canais Pestilentos, ela acompanha o grupo até Pulgatopia e pode ajudar Hornet a localizar pulgas que ainda faltam no mapa.",
+      },
+      {
+        name: "Seth",
+        image: SILKSONG_IMAGES.npc("seth-npc"),
+        description:
+          "Depois de ser derrotado no Grande Portão e reencontrado em diferentes pontos de Fiarlongo, Seth pode aparecer em Pulgatopia após a conclusão de Êxtase do Fim. Ele participa do Festival das Pulgas com pontuações mais altas que as dos demais integrantes.",
+      }
+    ],
+    secondary: true,
+    parent: "canais-pestilentos",
   },
 ];
 

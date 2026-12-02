@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import App from "./App";
 import SilksongGuide from "./pages/SilksongGuide";
 import "./index.css";
+import "./mobile-nav.css";
 
 const container = document.getElementById("root")!;
 const root = createRoot(container);

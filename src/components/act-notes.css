@@ -1,0 +1,133 @@
+/* ==========================================================
+   act-notes.css — botões "Ato N" nas descrições dos locais
+   Segue o mesmo visual das abas de Ato (.act-tab), dos cards
+   (.npc-card / .secondary-card) e do aviso de spoiler.
+   Importar depois do silksong.css
+   ========================================================== */
+
+.act-notes {
+    margin-top: 14px;
+}
+
+.act-notes-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.act-notes-label {
+    font-size: 13px;
+    color: var(--ss-muted, var(--muted, #9ea0a8));
+}
+
+.act-notes-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* mesmo estilo das abas de Ato (.act-tab) */
+.act-note-btn {
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--ss-line, rgba(255, 255, 255, 0.06));
+    background: var(--ss-glass, rgba(255, 255, 255, 0.04));
+    color: var(--ss-muted, var(--muted, #9ea0a8));
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.2s ease, color 0.2s ease,
+        border-color 0.2s ease, box-shadow 0.3s ease;
+}
+
+.act-note-btn:hover {
+    background: rgba(216, 168, 74, 0.14);
+    border-color: var(--ss-line-strong, rgba(216, 168, 74, 0.45));
+    color: var(--ss-accent, #f3e7d3);
+    transform: translateY(-2px);
+}
+
+.act-note-btn:active {
+    transform: translateY(1px);
+}
+
+.act-note-btn.active {
+    background: linear-gradient(135deg, var(--ss-crimson, #c1273d), var(--ss-crimson-deep, #7e1426));
+    border-color: rgba(216, 168, 74, 0.35);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(126, 20, 38, 0.45);
+}
+
+.act-note-btn:focus-visible {
+    outline: 2px solid var(--ss-gold, #d8a84a);
+    outline-offset: 2px;
+}
+
+.act-notes-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ss-muted, var(--muted, #9ea0a8));
+    opacity: 0.8;
+}
+
+/* painel no estilo dos cards (npc-card / secondary-card) */
+.act-note-panel {
+    margin-top: 10px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--ss-glass-2, rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--ss-line, rgba(255, 255, 255, 0.06));
+    border-left: 3px solid var(--ss-crimson, #c1273d);
+    animation: act-note-in 0.18s ease-out;
+}
+
+.act-note-title {
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ss-gold, #d8a84a);
+}
+
+.act-note-panel p {
+    margin: 0 0 12px;
+    line-height: 1.6;
+    font-size: 15px;
+    color: var(--ss-muted, var(--muted, #9ea0a8));
+}
+
+.act-note-panel p:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes act-note-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* celular: alvo de toque maior */
+@media (max-width: 1100px) {
+    .act-note-btn {
+        min-height: 44px;
+        padding: 8px 18px;
+    }
+}
+
+@media (hover: none) {
+    .act-note-btn:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .act-note-panel {
+        animation: none;
+    }
+}

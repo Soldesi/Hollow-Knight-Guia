@@ -20,6 +20,8 @@ type Props = {
   areaItemsMapTitle?: string;
   /** Se informado, mostra abas de Ato (usado no Silksong). */
   getAct?: (item: Item) => Act;
+  /** Ato em que a área é acessada (abas anteriores somem; atos seguintes pedem confirmação). */
+  baseAct?: Act;
 };
 
 export default function ItemsModal({
@@ -30,10 +32,11 @@ export default function ItemsModal({
   areaItemsMapSrc = null,
   areaItemsMapTitle = "Mapa dos itens",
   getAct,
+  baseAct,
 }: Props): JSX.Element | null {
   // trava o scroll do body enquanto o modal estiver aberto
   useBodyScrollLock(open);
-  const tabs = useActTabs(items, getAct, open);
+  const tabs = useActTabs(items, getAct, open, baseAct);
 
   // handler do Escape
   useEffect(() => {
@@ -83,7 +86,7 @@ export default function ItemsModal({
           </div>
         </div>
 
-        {tabs.enabled && <ActTabs act={tabs.act} available={tabs.available} onChange={tabs.setAct} />}
+        {tabs.enabled && <ActTabs ui={tabs} />}
 
         {/* NOTE: adicionei a classe "modal-content" para aplicar overscroll-behavior via CSS */}
         <div className="npc-list items-list modal-content">
@@ -91,6 +94,8 @@ export default function ItemsModal({
             <div className="empty" style={{ color: "var(--muted)" }}>
               Nenhum item registrado para esta área.
             </div>
+          ) : tabs.enabled && tabs.visible.length === 0 ? (
+            <div className="act-empty">Nada para mostrar neste ato.</div>
           ) : (
             tabs.visible.map(({ entry: it }) => {
               const placeholder = placeholderSrc(it.title ?? "Item", 320, 240);
