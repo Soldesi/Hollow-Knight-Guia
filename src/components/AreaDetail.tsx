@@ -2,12 +2,17 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Area, Ability } from "../types";
 import { getAreaAct, getEntryAct, type Act } from "../data/silksongActs";
+import { AREA_MAP_ACTS, SILKSONG_MAP_ICON, getActMapSrc } from "../data/silksongMaps";
+import { AREAS } from "../data/areas";
 import { SILKSONG_AREAS } from "../data/silksongAreas";
 import BossModal from "./BossModal";
 import NPCModal from "./NPCModal";
 import { placeholderSrc } from "../utils/placeholder";
 import ItemsModal from "./ItensModal";
 import AbilityModal from "./AbilityModal";
+import MapModal from "./ModalMap";
+import ActTabs from "./ActTabs";
+import { useActChoice } from "./actTabsHooks";
 import ActNotes, { type ActNote } from "./ActNotes";
 import "./act-notes.css";
 
@@ -17,7 +22,7 @@ type Props = {
   onNext?: () => void;
   onOpenMap?: (src: string | null, title?: string) => void;
   onOpenArea?: (areaId: string) => void; // quando uma subárea for clicada
-  /** Liga as abas de Ato (1/2/3) nos modais de Bosses, NPCs e Itens (Silksong). */
+  /** Liga as abas de Ato (1/2/3) nos modais de Bosses, NPCs, Itens e Mapa (Silksong). */
   showActs?: boolean;
 };
 
@@ -53,6 +58,9 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [abilityStart, setAbilityStart] = useState(0);
 
+  // MAPA com abas de Ato (só Silksong, quando a área tem mapas diferentes por ato)
+  const [actMapOpen, setActMapOpen] = useState(false);
+
   const areaId = area?.id ?? "";
   const actOf = useCallback(
     (entry: { name?: string; title?: string; act?: Act }) => getEntryAct(areaId, entry),
@@ -60,6 +68,10 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   );
   const getAct = showActs ? actOf : undefined;
   const baseAct = showActs ? getAreaAct(areaId) : undefined;
+
+  const mapActs = showActs ? AREA_MAP_ACTS[areaId] ?? [] : [];
+  const mapChoice = useActChoice(mapActs, actMapOpen, baseAct ?? 1);
+  const hasActMaps = showActs && mapChoice.enabled;
 
   useEffect(() => {
     // quando a área muda, feche modais abertos
@@ -69,6 +81,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setItemsOpen(false);
     setAbilityOpen(false);
     setAbilityStart(0);
+    setActMapOpen(false);
   }, [area?.id]);
 
   if (!area) {
@@ -88,8 +101,12 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   // Habilidades / magias (se o tipo Area não tiver abilities, usamos any)
   const abilities: Ability[] = (area as any).abilities ?? [];
 
-  // Encontra áreas secundárias cujo parent === area.id
-  const secondaryAreas = SILKSONG_AREAS.filter((a) => a.secondary === true && a.parent === area.id);
+  // Encontra áreas secundárias cujo parent === area.id (nos dados do jogo certo: Silksong ou Hollow Knight)
+  const gameAreas: Area[] = showActs ? SILKSONG_AREAS : AREAS;
+  const secondaryAreas = gameAreas.filter((a) => a.secondary === true && a.parent === area.id);
+
+  // Ícone do botão de mapa: o Silksong tem o seu próprio
+  const mapIcon = showActs ? SILKSONG_MAP_ICON : "/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg";
 
   /* ---------- Boss modal handlers ---------- */
   function openBossAt(index: number) {
@@ -136,6 +153,16 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   function closeAbility() {
     setAbilityOpen(false);
     setAbilityStart(0);
+  }
+
+  /* ---------- MAP handler ---------- */
+  function openAreaMap() {
+    if (hasActMaps) {
+      // mapas diferentes por ato: abre o modal com abas
+      setActMapOpen(true);
+      return;
+    }
+    onOpenMap?.(area?.map ?? null, `${area?.name} — mapa`);
   }
 
   return (
@@ -284,7 +311,10 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
           />
 
           {/* BOTÕES: abrir modal de bosses / npcs / itens / mapa da área */}
-          <div style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12 }}>
+          <div
+            className="area-actions"
+            style={{ marginTop: 16, display: "flex", alignItems: "center", gap: 12 }}
+          >
             <button
               onClick={() => openBossAt(0)}
               disabled={bosses.length === 0}
@@ -317,7 +347,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
 
             {area.map && (
               <button
-                onClick={() => onOpenMap && onOpenMap(area.map ?? null, `${area.name} — mapa`)}
+                onClick={openAreaMap}
                 className="btn-base area-map-btn"
                 style={{
                   marginLeft: "auto",
@@ -329,7 +359,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
               >
                 Mapa da Área
                 <img
-                  src="/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg"
+                  src={mapIcon}
                   alt="Ícone do mapa"
                   style={{ width: "26px", height: "26px" }}
                 />
@@ -363,6 +393,17 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
 
       {/* Ability modal - importado de ./AbilityModal.tsx */}
       <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} />
+
+      {/* Mapa com abas de Ato (Silksong): .../<area>-mapa-ato1.png, -ato3.png ... */}
+      {hasActMaps && area.map && (
+        <MapModal
+          open={actMapOpen}
+          src={getActMapSrc(area.map, mapChoice.act)}
+          title={`${area.name} — mapa (Ato ${mapChoice.act})`}
+          onClose={() => setActMapOpen(false)}
+          header={<ActTabs ui={mapChoice} />}
+        />
+      )}
     </>
   );
 }

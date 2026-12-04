@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import AreaList from "../components/AreaList";
 import AreaDetail from "../components/AreaDetail";
 import MapModal from "../components/ModalMap";
-import { SILKSONG_AREAS } from "../data/silksongAreas";
+import { SILKSONG_AREAS, SILKSONG_IMAGES } from "../data/silksongAreas";
 import type { Area } from "../types";
 import "../silksong.css";
 
@@ -15,7 +15,6 @@ type AreaWithHierarchy = Area & {
 };
 
 export default function SilksongGuide(): JSX.Element {
-  // Adiciona a classe do tema enquanto esta página estiver aberta.
   useEffect(() => {
     document.body.classList.add("silksong-theme");
     return () => {
@@ -42,14 +41,12 @@ export default function SilksongGuide(): JSX.Element {
     primaryAreas[0]?.id ?? null,
   );
 
-  // Mantém a seleção dentro da lista ativa ao alternar entre principais e secundárias.
   useEffect(() => {
     if (!baseAreas.some((area) => area.id === selectedId)) {
       setSelectedId(baseAreas[0]?.id ?? null);
     }
   }, [baseAreas, selectedId]);
 
-  // Pesquisa somente dentro da categoria atualmente selecionada.
   const filtered = useMemo(() => {
     if (!query.trim()) return baseAreas;
 
@@ -75,7 +72,6 @@ export default function SilksongGuide(): JSX.Element {
     });
   }, [baseAreas, query]);
 
-  // Se a pesquisa esconder a área selecionada, seleciona a primeira correspondência.
   useEffect(() => {
     if (!filtered.some((area) => area.id === selectedId)) {
       setSelectedId(filtered[0]?.id ?? null);
@@ -125,7 +121,6 @@ export default function SilksongGuide(): JSX.Element {
     setShowSecondary((current) => !current);
   }
 
-  // Chamado quando o usuário clica em uma subárea dentro dos detalhes.
   function openSecondaryArea(areaId: string) {
     const exists = secondaryAreas.some((area) => area.id === areaId);
     if (!exists) return;
@@ -163,7 +158,7 @@ export default function SilksongGuide(): JSX.Element {
         onOpenMap={openMap}
         onToggleSecondary={toggleSecondary}
         isSecondary={showSecondary}
-        generalMap={null}
+        generalMap={SILKSONG_IMAGES.map("mapa-geral")}
       />
 
       <AreaDetail

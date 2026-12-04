@@ -70,6 +70,10 @@ export const AREA_ACT: Record<string, Act> = {
   "canais-pestilentos": 2,
   "bosque-dos-lumes": 2, // exige o Manto de Plumídio (pulo duplo), obtido no Ato 2
   "o-berco": 2,
+  // ids usados em silksongAreas.ts (os nomes acima "camaras-corais"/"obras-inferiores" não batem com eles)
+  claustroforjas: 2,
+  "saloes-supremos": 2,
+  "veio-brilhoso": 2, // parent: monte-fay
   // Áreas secundárias
   cantoclave: 2, // parent: camaras-corais
   pulgatopia: 2, // parent: canais-pestilentos (o Festival das Pulgas é Ato 3, ver ENTRY_ACT)
@@ -123,8 +127,9 @@ export const ENTRY_ACT: Record<string, Act> = {
   "torre-de-corais|Rei Coral Khann": 3,
   "voltninho|Voltvyrm": 3,
   "voltninho|Nuu": 3,
-  // Cascomadeira
-  "cascomadeira|Nyleth": 3,
+  // Grande Portão
+  "grande-portao|Nyleth": 3,
+  "grande-portao|Seth": 3,
   // Covil dos Vermes
   "covil-dos-vermes|Zango Plasmificado": 3,
   // Caminho dos Pecadores (modo Alma de Aço)

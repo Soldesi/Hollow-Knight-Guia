@@ -4,7 +4,8 @@ import { type JSX } from "react";
 import type { NPC } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
 import { useBodyScrollLock } from "../utils/useBodyScrollLock";
-import ActTabs, { useActTabs } from "./ActTabs";
+import ActTabs from "./ActTabs";
+import { useActTabs } from "./actTabsHooks";
 import type { Act } from "../types";
 
 type Props = {

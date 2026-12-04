@@ -59,6 +59,72 @@ body:has(.spoiler-overlay) {
         scroll-behavior: smooth;
     }
 
+    /* ----- largura fixa na tela: nenhuma área pode "esticar" a página -----
+       Com "1fr" a coluna do grid nunca fica menor que o conteúdo mais largo
+       (ex.: carrossel de áreas secundárias / habilidades), então cada área
+       deixava a página com uma largura diferente. minmax(0, 1fr) + min-width: 0
+       prende tudo à largura da tela e os carrosséis rolam por dentro. */
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app > *,
+    .app .detail > *,
+    .detail-body,
+    .secondary-row,
+    .secondaries-row,
+    .secondary-box,
+    .secondary-list {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* áreas secundárias e habilidades: uma caixa embaixo da outra */
+    .secondaries-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .secondary-box {
+        width: 100%;
+    }
+
+    /* todos os cards do carrossel com o mesmo tamanho, em qualquer área */
+    .app .secondary-list .secondary-card,
+    .app .secondary-list .secondary-card.compact,
+    .app .secondary-list .ability-card {
+        flex: 0 0 min(78%, 280px);
+        width: auto;
+        min-width: 0;
+    }
+
+    /* Bosses / NPCs / Itens dividem a linha igualmente;
+       "Mapa da Área" vai para a linha de baixo, ocupando a largura toda */
+    .area-actions {
+        flex-wrap: wrap;
+    }
+
+    .area-actions .btn-base {
+        flex: 1 1 0;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .area-actions .area-map-btn {
+        flex: 1 0 100%;
+        margin-left: 0 !important;
+        justify-content: center;
+    }
+
+    /* imagem da área sempre com a mesma proporção */
+    .app .detail-img {
+        width: 100%;
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+    }
+
     .app {
         min-height: 100dvh;
         gap: 12px;
@@ -175,12 +241,6 @@ body:has(.spoiler-overlay) {
 
     .secondary-list::-webkit-scrollbar {
         display: none;
-    }
-
-    .app .secondary-list .secondary-card.compact {
-        flex: 0 0 min(78%, 280px);
-        width: auto;
-        scroll-snap-align: start;
     }
 
     .app .secondary-list .secondary-card,

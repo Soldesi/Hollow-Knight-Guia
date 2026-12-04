@@ -41,6 +41,13 @@ body.silksong-theme {
   color: #f1e8dc;
 }
 
+/* ---------- modal do mapa (cores do Silksong; no Hollow Knight continua o roxo) ---------- */
+body.silksong-theme {
+  --map-modal-overlay: rgba(10, 3, 6, 0.8);
+  --map-modal-bg: linear-gradient(180deg, #1d1015, #110a0d);
+  --map-modal-border: 1px solid var(--ss-line-strong);
+}
+
 /* ---------- cabeçalho ---------- */
 .header {
   grid-column: 1 / -1;
@@ -61,11 +68,12 @@ body.silksong-theme {
   text-transform: none; /* troque por uppercase para voltar ao CAPS LOCK */
 }
 
-/* ---------- botões ---------- */
+/* ---------- botões (todos padronizados: fundo carmesim + borda dourada) ---------- */
 .silksong-body .map-btn,
 .silksong-body .silksong-button,
 .silksong-body .search button,
-.silksong-body .secondary-toggle {
+.silksong-body .secondary-toggle,
+.silksong-body .btn-base {
   background: linear-gradient(135deg, var(--ss-crimson), var(--ss-crimson-deep));
   color: #fff;
   border: 1px solid rgba(216, 168, 74, 0.35);
@@ -75,25 +83,29 @@ body.silksong-theme {
   box-shadow: 0 6px 18px rgba(126, 20, 38, 0.45);
 }
 
+/* Bosses / NPCs / Itens / Mapa da Área: mesmo peso de fonte do Hollow Knight (index.css),
+   para os botões terem o mesmo tamanho nos dois jogos */
+.silksong-body .btn-base {
+  font-weight: 800;
+}
+
 .silksong-body .map-btn:hover,
 .silksong-body .search button:hover,
-.silksong-body .secondary-toggle:hover {
+.silksong-body .secondary-toggle:hover,
+.silksong-body .btn-base:hover {
   border-color: var(--ss-gold);
   box-shadow: 0 8px 24px rgba(193, 39, 61, 0.5);
 }
 
-/* botões de Bosses / NPCs / Mapa dentro da área */
-.silksong-body .bosses-btn,
-.silksong-body .npc-btn {
-  background: linear-gradient(135deg, #f3e7d3, #d9c7a8);
-  color: #2a0f17;
-  border: 1px solid rgba(216, 168, 74, 0.5);
-}
-
-.silksong-body .area-map-btn {
+/* botão desativado (ex.: Bosses/NPCs/Itens sem conteúdo na área) */
+.silksong-body .btn-base:disabled,
+.silksong-body .btn-base[aria-disabled="true"] {
   background: transparent;
-  color: var(--ss-accent);
-  border: 1px solid var(--ss-line-strong);
+  color: var(--ss-muted);
+  border-color: var(--ss-line);
+  box-shadow: none;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* ---------- lista lateral ---------- */

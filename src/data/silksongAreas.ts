@@ -1,4 +1,5 @@
 import type { Area } from "../types";
+import { SILKSONG_ITEMS, type SilksongItem } from "./silksongItems";
 
 // Centraliza os caminhos das imagens. Os identificadores devem estar em minúsculas,
 // sem acentos e com hífens no lugar dos espaços.
@@ -10,7 +11,7 @@ export const SILKSONG_IMAGES = {
   npc: (fileName: string) => imagePath("npcs", fileName),
   boss: (fileName: string) => imagePath("bosses", fileName),
   item: (fileName: string) => imagePath("items", fileName),
-  map: (fileName: string) => imagePath("maps", fileName),
+  map: (fileName: string) => imagePath("mapas", fileName),
 };
 
 type WithImage<T> = T & { image: string };
@@ -21,7 +22,9 @@ export type ActNote = {
   text: string[];
 };
 
-type AreaWithImages = Omit<Area, "bosses" | "npcs"> & {
+type AreaWithImages = Omit<Area, "bosses" | "npcs" | "map"> & {
+  /** Caminho do mapa individual da área, quando houver. */
+  map?: string;
   /** Mudanças do local em atos posteriores; revelado apenas ao clicar no botão do ato. */
   actNotes?: ActNote[];
   /** Identifica subáreas e a região principal à qual pertencem. */
@@ -29,7 +32,7 @@ type AreaWithImages = Omit<Area, "bosses" | "npcs"> & {
   parent?: string;
   bosses: WithImage<NonNullable<Area["bosses"]>[number]>[];
   npcs: WithImage<NonNullable<Area["npcs"]>[number]>[];
-  items?: SilksongImageEntry[];
+  items?: SilksongItem[];
   enemies?: SilksongImageEntry[];
 };
 
@@ -50,7 +53,7 @@ export type SilksongImageEntry = {
  *   mas devem ser exibidas apenas na aba do seu respectivo ato.
  */
 
-export const SILKSONG_AREAS: AreaWithImages[] = [
+const SILKSONG_AREAS_BASE: AreaWithImages[] = [
 
   {
     id: "gruta-musgosa",
@@ -119,7 +122,14 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("flick"),
         description:
           "Flick é o responsável por consertos e construções no Vale dos Ossos. Ele organiza o Mural de Desejos do povoado e pede contribuições para reparar e melhorar as estruturas que ajudam os peregrinos.",
-      }
+      },
+      {
+        name: "Senhor Cogumelo - 2 aparição",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
+        description:
+          "A segunda aparição do Senhor Cogumelo fica no Vale dos Ossos, numa plataforma acima da entrada do povoado, na saliência onde Shakra costumava ficar.\n\nToque a Needolin sobre os cogumelos azuis para que ele saia do chão e converse com ele para avançar o desejo.",
+      },
     ],
   },
   {
@@ -325,7 +335,14 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("sherma"),
         description:
           "Nos Campos Longínquos, Sherma aparece no Descanso do Peregrino, cantando e oferecendo palavras de conforto aos viajantes que interrompem a caminhada. Essa é uma das paradas de sua peregrinação antes de chegar à Cidadela.",
-      }
+      },
+      {
+        name: "Senhor Cogumelo - 3 aparição",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
+        description:
+          "A terceira aparição do Senhor Cogumelo fica no extremo leste dos Campos Longínquos, perto do Ninho de Tecelã Cindril.\n\nToque a Needolin sobre os cogumelos azuis para que ele saia do chão e converse com ele para seguir para o próximo ponto.",
+      },
     ],
   },
   {
@@ -394,6 +411,13 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.npc("yarnaby"),
         description:
           "Yarnaby é uma antiga médica de Campânula que vive isolada em seu Sino-Lar no Pântano Cinzento. Quando Hornet está amaldiçoada, Yarnaby oferece a tarefa Operação de Infestação e ajuda a remover o parasita com um procedimento especial.",
+      },
+      {
+        name: "Senhor Cogumelo - 4 aparição",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
+        description:
+          "A quarta aparição do Senhor Cogumelo fica numa passagem secreta no alto do Pântano Cinzento, acima dos moinhos. Para chegar, suba as plataformas à esquerda da taverna Quase Lar, rumo à saída superior que leva ao Bosque dos Lumes.\n\nToque a Needolin sobre os cogumelos azuis para que ele saia do chão e converse com ele para avançar o desejo.",
       },
     ],
   },
@@ -488,12 +512,6 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         image: SILKSONG_IMAGES.boss("irma-lasca"),
         description:
           "A Irmã Lasca é uma guardiã de Cascomadeira que protege uma técnica importante para a exploração de Fiarlongo.\n\nEla ataca a partir do alto, desferindo golpes descendentes e criando barreiras de vinhas espinhosas que limitam as rotas de fuga.",
-      },
-      {
-        name: "Nyleth",
-        image: SILKSONG_IMAGES.boss("nyleth"),
-        description:
-          "Nyleth é uma guardiã associada a um santuário e a uma memória antiga de Fiarlongo.\n\nDurante a batalha, ela se prende às paredes, salta de um lado ao outro e ataca com pétalas, ondas de pólen e esferas espinhosas que surgem de baixo.",
       },
     ],
     npcs: [
@@ -714,6 +732,19 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         description:
           "A Última Juíza é a guardiã que protege o Grande Portão, a entrada monumental da Cidadela.\n\nEla utiliza um turíbulo pesado como arma, golpeando o chão, lançando-o em arcos e girando-o para bloquear ferramentas.",
       },
+      {
+        name: "Nyleth",
+        image: SILKSONG_IMAGES.boss("nyleth"),
+        description:
+          "Nyleth é uma guardiã associada a um santuário e a uma memória antiga de Fiarlongo.\n\nDurante a batalha, ela se prende às paredes, salta de um lado ao outro e ataca com pétalas, ondas de pólen e esferas espinhosas que surgem de baixo.",
+      },
+      {
+        name: "Guardião do Santuário Seth",
+        image: SILKSONG_IMAGES.boss("guardiao-do-santuario-seth"),
+        act: 3,
+        description:
+          "Seth é o guardião de um santuário escondido no Grande Portão.\n\nEle combina golpes de alfinete com um escudo em forma de címbalo, usando sequências de estocadas, giros e arremessos que permitem reposicionar-se rapidamente.",
+      },
     ],
     npcs: [
       {
@@ -725,7 +756,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
   },
   {
-    id: "camaras-corais",
+    id: "saloes-harmonicos",
     actNotes: [
       {
         act: 3,
@@ -776,7 +807,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
   },
   {
-    id: "obras-inferiores",
+    id: "claustroforjas",
     name: "Claustroforjas",
     image: SILKSONG_IMAGES.area("claustroforjas"),
     description: [
@@ -876,7 +907,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     ],
   },
   {
-    id: "saloes-harmonicos",
+    id: "saloes-supremos",
     name: "Salões Supremos",
     image: SILKSONG_IMAGES.area("saloes-supremos"),
     description: [
@@ -976,6 +1007,13 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
         description:
           "O Filhote da Ninhada aparece na arena da Progenitora depois que Hornet derrota a criatura e retorna ao local. Ele é uma cria da Progenitora e conversa sobre crescer e produzir novos ovos.",
       },
+      {
+        name: "Senhor Cogumelo - 5 aparição",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
+        description:
+          "A quinta aparição do Senhor Cogumelo fica no Rochedo, junto à arena da Primeira Pecadora, o chefe secreto da prisão.\n\nToque a Needolin sobre os cogumelos azuis para que ele saia do chão e converse com ele para seguir para o próximo ponto.",
+      },
     ],
   },
   {
@@ -1017,10 +1055,11 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
           "O Fabricante de Máscaras vive em uma cabana isolada no Monte Fay e dedica sua vida à criação de máscaras para os habitantes de Fiarlongo.\n\nEm suas conversas, compartilha conhecimentos sobre a história das máscaras e sobre o passado do reino.",
       },
       {
-        name: "Senhor Cogumelo",
+        name: "Senhor Cogumelo - 6 aparição",
         image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
         description:
-          "O Senhor Cogumelo é uma figura misteriosa que reaparece em diversos pontos de Fiarlongo. Seus encontros são discretos e fáceis de passar despercebidos, e ele parece saber mais sobre o reino do que deixa transparecer.",
+          "A sexta aparição do Senhor Cogumelo fica no cume do Monte Plumídio, onde ele faz companhia a Plumídio, a grande criatura alada do topo.\n\nFalar com ele aqui leva à última parte do trajeto, acima do Berço.",
       },
     ],
   },
@@ -1244,11 +1283,12 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
           "No Ato 3, depois de deixar Cantoclave, o Guardião se reúne à família na Capela Arruinada. Essa aparição acontece após os acontecimentos de Alma e Seda e marca seu retorno ao refúgio de origem.",
       },
       {
-        name: "Senhor Cogumelo",
+        name: "Senhor Cogumelo - 1 aparição",
         image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
         description:
-          "No Ato 3, o Senhor Cogumelo pode ser encontrado na Capela Arruinada durante sua sequência de aparições por Fiarlongo. Ele é uma figura misteriosa que reaparece em diferentes pontos do reino e parece conhecer acontecimentos que ultrapassam a compreensão dos habitantes comuns.",
-      }
+          "O Senhor Cogumelo é uma figura misteriosa que reaparece em diferentes pontos de Fiarlongo durante o Ato 3. Nesta primeira aparição, ele surge numa sala logo abaixo da superfície, no caminho para a Capela Arruinada, entre dois bancos e marcada por cogumelos azuis no chão.\n\nEle só aparece depois que Hornet aceita o desejo Passing of the Age, na tábua de charadas no extremo leste dos Canais Pestilentos. Na maioria dos pontos é preciso tocar a Needolin sobre os cogumelos azuis para que ele saia do chão. Converse com ele para seguir para a próxima aparição.",
+      },
     ],
     secondary: true,
     parent: "gruta-musgosa",
@@ -1451,7 +1491,7 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("veio-brilhoso"),
     description: [
       "O Veio Brilhoso é uma caverna cristalina escondida nas profundezas do Monte Plumídio. Suas paredes e passagens são compostas por cristais de gelo, formando um ambiente brilhante e congelante.",
-      "Para encontrar essa região, Hornet precisa utilizar a habilidade Ascensão de Seda (Silk Soar) em uma rocha flutuante sobre a água, próxima ao grande abismo do Monte Plumídio. Dentro da caverna, é necessário superar um desafio de plataformas, utilizando os inimigos como apoio para alcançar o topo e obter um Fragmento de Máscara."
+      "Para encontrar essa região, Hornet precisa utilizar a habilidade Ascensão de Seda em uma rocha flutuante sobre a água, próxima ao grande abismo do Monte Plumídio. Dentro da caverna, é necessário superar um desafio de plataformas, utilizando os inimigos como apoio para alcançar o topo e obter um Fragmento de Máscara."
     ],
     bosses: [],
     npcs: [],
@@ -1592,6 +1632,92 @@ export const SILKSONG_AREAS: AreaWithImages[] = [
     secondary: true,
     parent: "canais-pestilentos",
   },
+  {
+    id: "aldeia-distante",
+    name: "Aldeia Distante",
+    image: SILKSONG_IMAGES.area("aldeia-distante"),
+    description: [
+      "A Aldeia Distante é uma região secreta na superfície de Pharloom, acima do Berço: uma antiga vila abandonada, com construções em ruínas e vestígios de uma população atraída para as profundezas do reino pelos Tecelões. O local é silencioso e misterioso, e revela um pouco mais sobre o passado de Pharloom.",
+      "Para chegar, Hornet precisa estar no Ato 3 e alcançar o Berço. Perto de onde se obtêm as Unhas Pálidas, ela usa a Ascensão de Seda em uma passagem secreta no alto, que leva às Cavernas da Fronteira. Lá, um longo desafio de plataformas, com escaladas, saltos com a agulha e Clawline, leva até a superfície, onde fica a Aldeia Distante."
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Senhor Cogumelo - 7 aparição",
+        image: SILKSONG_IMAGES.npc("senhor-cogumelo"),
+        act: 3,
+        description:
+          "A última aparição do Senhor Cogumelo fica na Aldeia Distante, acima do pico do Berço, depois do último desafio de plataformas do trajeto.\n\nAo falar com ele aqui, Hornet conclui o desejo Passing of the Age, que rende a conquista de mesmo nome e uma cena secreta depois dos créditos, se o jogo for terminado.",
+      },
+    ],
+    secondary: true,
+    parent: "o-berco",
+  },
 ];
+
+
+/**
+ * Liga cada área ao nome local do arquivo PNG do mapa.
+ * As imagens ficam em public/imagens/silksong/mapas/.
+ *
+ * A Bruma e Memória Vermelha foram deixadas sem mapa próprio.
+ * Subáreas sem mapa individual reutilizam o mapa da região correspondente.
+ */
+const AREA_MAP_FILES: Record<string, string> = {
+  "gruta-musgosa": "gruta-musgosa-mapa",
+  "vale-dos-ossos": "vale-dos-ossos-mapa",
+  "medula": "medula-mapa",
+  "trilha-de-skarr": "trilha-de-skarr-mapa",
+  "docas-profundas": "docas-profundas-mapa",
+  "campos-longinquos": "campos-longinquos-mapa",
+  "pantano-cinzento": "pantano-cinzento-mapa",
+  "campanula": "campanula-mapa",
+  "cascomadeira": "cascomadeira-mapa",
+  "degraus-devastados": "degraus-devastados-mapa",
+  "covil-dos-vermes": "covil-dos-vermes-mapa",
+  "caminho-dos-pecadores": "caminho-dos-pecadores-mapa",
+  "bilebrejo": "bilebrejo-mapa",
+  "areias-de-karak": "areias-de-karak-mapa",
+  "grande-portao": "grande-portao-mapa",
+  "saloes-harmonicos": "saloes-harmonicos-mapa",
+  "claustroforjas": "claustroforjas-mapa",
+  "camaras-sussurrantes": "camaras-sussurrantes-mapa",
+  "ala-branca": "ala-branca-mapa",
+  "saloes-supremos": "saloes-supremos-mapa",
+  "memorium": "memorium-mapa",
+  "mecanismo-vital": "mecanismo-vital-mapa",
+  "o-rochedo": "o-rochedo-mapa",
+  "monte-fay": "monte-plumidio-mapa",
+  "canais-pestilentos": "canais-pestilentos-mapa",
+  "bosque-dos-lumes": "bosque-dos-lumes-mapa",
+  "o-berco": "o-berco-mapa",
+  "o-abismo": "o-abismo-mapa",
+  "verdania": "verdania-mapa",
+  "capela-arruinada": "capela-arruinada-mapa",
+  "necrosseo": "necrosseo-mapa",
+  "ninho-de-tecela-atla": "ninho-de-tecela-atla-mapa",
+  "ninho-de-tecela-cindril": "campos-longinquos-mapa",
+  "ninho-de-tecela-karn": "covil-dos-vermes-mapa",
+  "ninho-de-tecela-murglin": "bilebrejo-mapa",
+  "ninho-de-tecela-absolom": "o-abismo-mapa",
+  "capela-da-bruxa": "capela-da-bruxa-mapa",
+  "borda-dos-campos": "borda-dos-campos-mapa",
+  "cantoclave": "camaras-corais-mapa",
+  "torre-de-corais": "torre-de-corais-mapa",
+  "orgao-exaustor": "orgao-exaustor-mapa",
+  "voltninho": "veio-brilhoso-mapa",
+  "aldeia-distante": "aldeia-distante-mapa",
+};
+
+export const SILKSONG_AREAS: AreaWithImages[] = SILKSONG_AREAS_BASE.map((area) => {
+  const mapFile = AREA_MAP_FILES[area.id];
+  const items = SILKSONG_ITEMS[area.id];
+
+  return {
+    ...area,
+    ...(mapFile ? { map: SILKSONG_IMAGES.map(mapFile) } : {}),
+    ...(items ? { items } : {}),
+  };
+});
 
 export default SILKSONG_AREAS;

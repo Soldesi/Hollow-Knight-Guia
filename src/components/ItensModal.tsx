@@ -2,7 +2,8 @@
 import { type JSX, useEffect } from "react";
 import type { Item, Act } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
-import ActTabs, { useActTabs } from "./ActTabs";
+import ActTabs from "./ActTabs";
+import { useActTabs } from "./actTabsHooks";
 import { useBodyScrollLock } from "../utils/useBodyScrollLock";
 
 type Props = {

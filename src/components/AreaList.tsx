@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import type { Area } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
+import { SILKSONG_MAP_ICON } from "../data/silksongMaps";
 
 type AreaWithHierarchy = Area & {
   secondary?: boolean;
@@ -19,6 +20,8 @@ type Props = {
   isSecondary?: boolean;
   /** Imagem do mapa geral. Use null para esconder o botão (ex.: Silksong). */
   generalMap?: string | null;
+  /** Ícone do botão "Mapa Geral". Se omitido: o do Silksong nas páginas do Silksong, senão o do Hollow Knight. */
+  mapIcon?: string;
 };
 
 function normalizeStr(s: string) {
@@ -38,7 +41,15 @@ export default function AreaList({
   onToggleSecondary,
   isSecondary = false,
   generalMap = "/Hollow-Knight-Guia/imagens/Mapas/Mapa-geral.jpg",
+  mapIcon,
 }: Props) {
+  // detecta a página do Silksong pelas imagens das áreas / do mapa geral
+  const isSilksong =
+    areas.some((a) => a.image?.includes("/imagens/silksong/")) ||
+    Boolean(generalMap?.includes("/imagens/silksong/"));
+  const generalMapIcon =
+    mapIcon ?? (isSilksong ? SILKSONG_MAP_ICON : "/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg");
+
   const normalizedQuery = query.trim();
 
   // O botão alterna entre as regiões principais e as áreas secundárias.
@@ -80,7 +91,7 @@ export default function AreaList({
             >
               Mapa Geral
               <img
-                src="/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg"
+                src={generalMapIcon}
                 alt=""
                 style={{ width: 26, height: 26 }}
               />
