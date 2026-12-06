@@ -5,6 +5,7 @@ export type NPC = {
   name: string;
   description?: string | string[];
   image?: string;
+  images?: string[]; // várias imagens (ex.: Estátuas Mecânicas); substitui `image`
   act?: Act; // opcional: força o ato (1, 2 ou 3) na aba do modal
 };
 
@@ -13,14 +14,42 @@ export type Boss = {
   description?: string | string[];
   image?: string;
   act?: Act;
+  /** Se informado, o card fica escondido atrás de um aviso de spoiler (o texto explica o motivo). */
+  spoiler?: string;
 };
 
 export type Item = {
   id: string;
   title: string;                    // título/descrição curta
   image?: string;                   // url opcional da imagem do item
+  images?: string[];                // várias imagens (ex.: item com 2 formatos); substitui `image`
   description?: string | string[];  // descrição curta ou array de parágrafos
   act?: Act;
+};
+
+export type WishCategory =
+  | "auxilio"
+  | "coleta"
+  | "cacada"
+  | "grande-cacada"
+  | "doacao"
+  | "entrega"
+  | "aprendizado"
+  | "testemunha"
+  | "aco";
+
+/** Desejo (missão secundária) do Silksong. */
+export type Wish = {
+  id: string;
+  title: string;
+  category: WishCategory;
+  act: Act;                         // ato em que o desejo pode ser aceito
+  giver?: string;                   // quem pede / onde é aceito
+  image?: string;                   // opcional: substitui o ícone da categoria
+  description?: string | string[];
+  reward?: string;
+  /** Se informado, o card fica escondido atrás de um aviso de spoiler. */
+  spoiler?: string;
 };
 
 export type Ability = {
@@ -40,6 +69,7 @@ export type Area = {
   bosses?: Boss[];
   npcs?: NPC[];
   items?: Item[];
+  wishes?: Wish[];         // desejos (missões) aceitos na área — Silksong
   abilities?: Ability[];   // novas habilidades / magias da área
   secondary?: boolean;
   parent?: string;

@@ -65,7 +65,8 @@ body.silksong-theme {
 .silksong-body .silksong-title {
   color: var(--ss-accent);
   letter-spacing: 0.02em;
-  text-transform: none; /* troque por uppercase para voltar ao CAPS LOCK */
+  text-transform: none;
+  /* troque por uppercase para voltar ao CAPS LOCK */
 }
 
 /* ---------- botões (todos padronizados: fundo carmesim + borda dourada) ---------- */
@@ -174,7 +175,8 @@ body.silksong-theme {
 
 .silksong-body .detail-title {
   color: var(--ss-accent);
-  font-size: 24px; /* tamanho do título da área (antes 28px) */
+  font-size: 24px;
+  /* tamanho do título da área (antes 28px) */
   font-weight: 800;
 }
 
@@ -394,4 +396,142 @@ body.silksong-theme .spoiler-cancel:hover {
 body.silksong-theme .spoiler-confirm {
   background: linear-gradient(135deg, var(--ss-crimson), var(--ss-crimson-deep));
   color: #fff;
+}
+
+/* ---------- card de boss escondido por spoiler ---------- */
+.spoiler-card-body {
+  display: contents;
+  /* não altera o layout do .npc-card */
+}
+
+.npc-card.spoiler-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spoiler-card .spoiler-card-body>* {
+  filter: blur(14px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.spoiler-card-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(10, 3, 6, 0.55);
+}
+
+.spoiler-card-cover strong {
+  font-size: 17px;
+  color: var(--ss-gold, #d8a84a);
+}
+
+.spoiler-card-cover span {
+  max-width: 340px;
+  line-height: 1.4;
+  color: var(--ss-muted, #c9b9a6);
+}
+
+.spoiler-card-btn {
+  margin-top: 4px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ss-crimson, #a3243b), var(--ss-crimson-deep, #6e1426));
+}
+
+/* ---------- modal de Desejos ---------- */
+.wish-group+.wish-group {
+  margin-top: 18px;
+}
+
+.wish-group-title {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ss-gold, #d8a84a);
+  border-bottom: 1px solid var(--ss-line-strong, rgba(216, 168, 74, 0.35));
+}
+
+.wish-group-count {
+  font-weight: 400;
+  color: var(--ss-muted, #c9b9a6);
+}
+
+.wish-card {
+  margin-bottom: 10px;
+  text-align: left !important;
+  align-items: stretch !important;
+}
+
+.wish-card.spoiler-card {
+  min-height: 150px;
+}
+
+.wish-info {
+  flex: 1;
+}
+
+.wish-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.wish-meta,
+.wish-reward {
+  margin: 0 0 6px;
+  line-height: 1.45;
+  font-size: 14px;
+  color: var(--ss-muted, #c9b9a6);
+}
+
+.wish-meta strong,
+.wish-reward strong {
+  color: var(--ss-gold, #d8a84a);
+  font-weight: 600;
+}
+
+.wish-card .npc-desc p {
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+/* ícone do desejo (um por categoria) */
+.wish-card {
+  flex-direction: row !important;
+  gap: 14px !important;
+}
+
+.wish-image-wrap {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 120px;
+}
+
+.wish-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .wish-image-wrap {
+    flex-basis: 56px;
+    width: 56px;
+    height: 56px;
+  }
 }

@@ -1,20 +1,23 @@
 // src/data/silksongItems.ts
-// Itens do Silksong por área: ferramentas, Fragmentos de Máscara, Fragmentos de Carretel,
-// pulgas, Óleos Pálidos, relíquias (artefatos), Medalhões de Memória e Metais de Forja.
+// Itens do Silksong por área: ferramentas, melhorias, chaves, pinos e marcadores de mapa,
+// Fragmentos de Máscara/Carretel, pulgas, Óleos Pálidos, relíquias, Medalhões Memoriais,
+// Mementos, Corações, itens do Campalar e Metais Artesanais.
 //
 // Regras deste arquivo:
 //  - Descrição curta: só como conseguir (e, nas ferramentas, uma frase com o efeito).
 //  - Sem nomes em inglês e sem citar personagens/lugares de outras áreas (evita spoiler).
 //  - Cada item tem `act` explícito (1, 2 ou 3): o ato em que ele pode ser obtido. Itens de
 //    áreas do Ato 1 que exigem habilidades de atos posteriores (Garra de Seda, Manto de
-//    Plumídio, Ascensão de Seda) ficam no ato dessas habilidades.
+//    Plumídio, Impulso de Seda) ficam no ato dessas habilidades.
 //
 // Imagens: public/imagens/silksong/Itens/<arquivo>.png. Enquanto o arquivo não existir,
 // o modal mostra um placeholder. Itens repetidos (pulgas, fragmentos etc.) usam a mesma imagem.
 //
-// Fontes: GamingBolt (máscaras e carretéis), game-checklists.com (pulgas, relíquias,
-// medalhões e metais), guides4gamers / PCGamesN / Fragster (ferramentas), PC Gamer /
-// GamesRadar (Óleo Pálido) e Critical Hits (nomes em português).
+// Fontes: Hollow Knight Wiki (itens, chaves, pinos, Mementos, corações e melhorias do Campalar),
+// Wanderer's Journal (nomes e localizações cruzados com os arquivos do jogo), além de guias
+// especializados para máscaras, carretéis, pulgas, relíquias, ferramentas e Óleo Pálido.
+// Alguns nomes de móveis e marcadores foram mantidos em tradução descritiva quando não havia
+// um rótulo PT-BR oficial verificável nas referências consultadas.
 import type { Act, Item } from "../types";
 
 const itemImage = (fileName: string) =>
@@ -58,7 +61,7 @@ const oleo = (n: number, act: Act, how: string): SilksongItem => ({
 
 const medalhao = (n: number, act: Act, how: string): SilksongItem => ({
   id: `medalhao-${n}`,
-  title: "Medalhão de Memória",
+  title: "Medalhão Memorial",
   image: itemImage("medalhao-de-memoria"),
   act,
   description: how,
@@ -66,7 +69,7 @@ const medalhao = (n: number, act: Act, how: string): SilksongItem => ({
 
 const metal = (n: number, act: Act, how: string): SilksongItem => ({
   id: `metal-de-forja-${n}`,
-  title: "Metal de Forja",
+  title: "Metal Artesanal",
   image: itemImage("metal-de-forja"),
   act,
   description: how,
@@ -74,11 +77,11 @@ const metal = (n: number, act: Act, how: string): SilksongItem => ({
 
 type RelicKind = "mandamento" | "pergaminho" | "efigie" | "harpa" | "cilindro";
 const RELIC: Record<RelicKind, { title: string; image: string }> = {
-  mandamento: { title: "Mandamento Coral", image: "mandamento-coral" },
+  mandamento: { title: "Decreto Harmônico", image: "mandamento-coral" },
   pergaminho: { title: "Pergaminho de Osso", image: "pergaminho-de-osso" },
   efigie: { title: "Efígie de Tecelã", image: "efigie-de-tecela" },
   harpa: { title: "Harpa Rúnica", image: "harpa-runica" },
-  cilindro: { title: "Cilindro de Salmo", image: "cilindro-de-salmo" },
+  cilindro: { title: "Cilindro dos Salmos", image: "cilindro-de-salmo" },
 };
 const reliquia = (kind: RelicKind, n: number, act: Act, how: string): SilksongItem => ({
   id: `${kind}-${n}`,
@@ -108,14 +111,7 @@ const ferramenta = (
  * ===================================================================== */
 export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
   /* ------------------------------ ATO 1 ------------------------------ */
-  "gruta-musgosa": [
-    reliquia(
-      "mandamento",
-      1,
-      1,
-      "Em Musgália, perto do grande fosso. Quebre a parede falsa dois andares acima do elevador.",
-    ),
-  ],
+  "gruta-musgosa": [],
 
   "vale-dos-ossos": [
     mascara("vale-dos-ossos", 1, "Vendido por Pebb, no Vale dos Ossos, por 300 Rosários."),
@@ -133,18 +129,38 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Vendido por Pebb, no Vale dos Ossos, por 120 Rosários. No Ato 3, Grindle também o vende por 220 Rosários.",
     ),
     ferramenta(
+      "bolsa-de-ferramentas-e-conjunto-de-fabricacao",
+      "Bolsa de Ferramentas e Conjunto de Fabricação",
+      1,
+      "Equipamento que amplia a capacidade de carregar ferramentas e melhora o poder das ferramentas fabricadas.",
+      "A Bolsa de Ferramentas já acompanha Hornet desde o início. Ao obter o primeiro Conjunto de Fabricação, os dois passam a ocupar um único espaço do inventário. Cada parte pode receber quatro melhorias.",
+    ),
+    ferramenta(
       "chave-simples",
       "Chave Simples",
       1,
       "Abre portas trancadas comuns.",
-      "Vendida por Pebb, no Vale dos Ossos, por 500 Rosários.",
+      "Vendida por Pebb, no Vale dos Ossos, por 500 Rosários. Caso não seja comprada no Ato 1, pode ser adquirida de Grindle, nos Degraus Devastados, por 600 Rosários no Ato 3.",
     ),
     ferramenta(
       "olho-do-druida",
       "Olho do Druida",
       1,
       "Transforma o dano sofrido em Seda.",
-      "Recompensa do desejo do Musgo Druida: entregue 3 Frutas Musgo a ele. Com mais 4 Frutas Musgo, ele melhora o item.",
+      "Recompensa por concluir o desejo «Coleta de Frutinhas»: entregue 3 Musgogabas ao Musgo Druida.",
+    ),
+    ferramenta(
+      "olhos-do-druida",
+      "Olhos do Druida",
+      3,
+      "Versão melhorada do Olho do Druida: gera mais Seda ao sofrer dano.",
+      "No Ato 3, entregue mais 4 Musgogabas ao Musgo Druida para melhorar o Olho do Druida.",
+    ),
+    reliquia(
+      "mandamento",
+      1,
+      1,
+      "Em Musgália, perto do grande fosso. Quebre a parede falsa dois andares acima do elevador.",
     ),
     reliquia(
       "efigie",
@@ -152,7 +168,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       1,
       "Em um penhasco perto do grande fosso. Parta de Musgália e salte por cima do fosso.",
     ),
-    medalhao(1, 1, "Recompensa do desejo dos Besouros-pederneira Voláteis, entregue no Vale dos Ossos."),
+    medalhao(1, 1, "Recompensa por concluir o desejo «Escaralígneos Voláteis», no Vale dos Ossos."),
   ],
 
   medula: [
@@ -165,16 +181,16 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "alfinete-reto",
-      "Alfinete Reto",
+      "Pino Reto",
       1,
       "Ferramenta leve de arremesso.",
       "Fica sobre uma mesa acima da cela de Grindle, na extremidade direita da Medula. Liberte Grindle para pegá-lo.",
     ),
     ferramenta(
       "pingente-de-fragmentos",
-      "Pingente de Fragmentos",
+      "Pingente de Fragmento",
       1,
-      "Faz os inimigos soltarem mais Fragmentos de Casca.",
+      "Faz os inimigos soltarem mais Fragmentos de Carapaça.",
       "Em uma pequena sala na longa descida vertical do centro da Medula.",
     ),
     ferramenta(
@@ -184,15 +200,58 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Mostra a posição de Hornet no mapa.",
       "Vendida por Shakra, na Medula, por 70 Rosários.",
     ),
+    ferramenta(
+      "coracao-de-seda",
+      "Coração de Seda",
+      1,
+      "Regenera automaticamente uma parte da Seda de Hornet.",
+      "Depois de derrotar a Besta dos Sinos, entre na memória de Seda que surge na arena e conclua o desafio de plataformas. É necessário ter a Lança de Seda para cortar as teias.",
+    ),
     medalhao(
       2,
       1,
-      "Na borda norte da Medula, perto de uma pulga. Saindo da Via Campanária, siga para a direita e depois para cima.",
+      "Na borda norte da Medula, perto de uma pulga. Saindo da Estação Via Campanária, siga para a direita e depois para cima.",
     ),
     metal(
       2,
       1,
-      "No túnel com rochas explosivas, perto da entrada da Trilha de Skarr. Acerte a rocha brilhante no canto inferior esquerdo da segunda sala à direita da Via Campanária e se afaste: a explosão abre uma passagem secreta.",
+      "No túnel com rochas explosivas, perto da entrada da Trilha de Skarr. Acerte a rocha brilhante no canto inferior esquerdo da segunda sala à direita da Estação Via Campanária e se afaste: a explosão abre uma passagem secreta.",
+    ),
+
+    ferramenta(
+      "pena",
+      "Pena",
+      1,
+      "Permite atualizar os mapas com as novas áreas descobertas por Hornet.",
+      "Vendida por Shakra, na Medula, por 50 Rosários. Uma segunda pena roxa pode ser encontrada na sala de Trobbio, nas Câmaras Sussurrantes, no Ato 3.",
+    ),
+    ferramenta(
+      "pinos-de-banco",
+      "Pinos de Banco",
+      1,
+      "Marca bancos e outros locais de descanso no mapa.",
+      "Vendidos por Shakra por 60 Rosários.",
+    ),
+    ferramenta(
+      "pinos-de-via-campanaria",
+      "Pinos de Via Campanária",
+      1,
+      "Marca as estações de Via Campanária no mapa.",
+      "Vendidos por Shakra por 60 Rosários, depois de derrotar a Besta dos Sinos.",
+    ),
+    ferramenta(
+      "marcador-de-casca",
+      "Marcador de Casca",
+      1,
+      "Permite marcar manualmente lugares importantes no mapa.",
+      "Vendido por Shakra por 40 Rosários.",
+    ),
+    ferramenta(
+      "bolsa-de-ferramentas",
+      "Melhoria da Bolsa de Ferramentas (2/4)",
+      1,
+      "Aumenta a capacidade de carregar ferramentas e Fragmentos de Casca.",
+      "Recompensa de Loddie, na Medula, depois de vencer seu primeiro desafio. Se não for obtida nessa ocasião, pode ser recolhida sobre a mesa no antigo local de Loddie durante o Ato 3.",
     ),
   ],
 
@@ -206,7 +265,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "garra-curva",
-      "Garra Curva",
+      "Curvagarra",
       1,
       "Lâmina curva lançada em arco, ótima contra inimigos voadores.",
       "Vendida pelo Skarr Manchado, na Trilha de Skarr, por 140 Rosários. Se ele tiver sido derrotado, fica caída no chão da trilha.",
@@ -220,12 +279,19 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "foice-curva",
-      "Foice Curva",
+      "Curvafoice",
       3,
-      "Versão aprimorada da Garra Curva.",
-      "No Ato 3, arremesse a Garra Curva de modo que ela acerte os quatro alvos de uma só vez. Entregue-a ao Skarr Manchado, descanse em um banco e volte: a Foice Curva estará no chão.",
+      "Versão aprimorada da Curvagarra.",
+      "No Ato 3, arremesse a Curvagarra de modo que ela acerte os quatro alvos de uma só vez. Entregue-a ao Skarr Manchado, descanse em um banco e volte: a Curvafoice estará no chão.",
     ),
-    medalhao(3, 1, "Abaixo da Capela da Besta, logo acima dos espinhos vermelhos."),
+    medalhao(3, 1, "Abaixo da Capela Arruinada, logo acima dos espinhos vermelhos."),
+    ferramenta(
+      "marcador-de-caca",
+      "Marcador de Caça",
+      1,
+      "Permite marcar manualmente locais de interesse no mapa.",
+      "Vendido por Shakra por 60 Rosários depois de encontrá-la na Trilha de Skarr ou derrotar a Viúva.",
+    ),
   ],
 
   "docas-profundas": [
@@ -234,7 +300,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Docas Profundas",
       1,
       1,
-      "Ao lado da estação da Via Campanária das Docas Profundas.",
+      "Ao lado da Estação Via Campanária, nas Docas Profundas.",
     ),
     pulga(
       "docas-profundas",
@@ -270,34 +336,63 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Fragmento de Ferrão",
       1,
       "Armadilha de lâminas que perfura os inimigos que encostam nela.",
-      "Vendido pela Filha da Forja, nas Docas Profundas, por 140 Rosários e 1 Metal de Forja.",
+      "Vendido pela Filha da Forja, nas Docas Profundas, por 140 Rosários e 1 Metal Artesanal.",
     ),
     ferramenta(
       "sino-de-magma",
       "Sino de Magma",
       1,
       "Reduz o dano sofrido por fogo e magma.",
-      "Vendido pela Filha da Forja, nas Docas Profundas, por 110 Rosários e 1 Metal de Forja.",
+      "Vendido pela Filha da Forja, nas Docas Profundas, por 110 Rosários e 1 Metal Artesanal.",
     ),
     ferramenta(
       "pederneira",
-      "Pedra de Pederneira",
+      "Placa Ígnea",
       1,
       "Superaquece a agulha, adicionando chamas aos golpes por um tempo.",
       "Encontrada no cenário das Docas Profundas.",
     ),
     ferramenta(
       "disparo-de-seda-filha-da-forja",
-      "Disparo de Seda",
+      "Tiro de Seda",
       2,
       "Arma das Tecelãs restaurada; dispara cartuchos de casca usando Seda.",
-      "Leve a Ferramenta Arruinada à Filha da Forja por 240 Rosários e 1 Metal de Forja. Só é possível escolher uma das três versões.",
+      "Leve a Ferramenta Arruinada à Filha da Forja por 240 Rosários e 1 Metal Artesanal. Só é possível escolher uma das três versões.",
     ),
     medalhao(4, 1, "No poço de fogo perto do Sino de Mergulho. Quebre a parede falsa a oeste do sino."),
     metal(
       3,
       1,
       "Na arena do inimigo voador flamejante. Também dá para chegar cedo pelo sul dos Campos Longínquos, quebrando uma parede perto do Sino Protetor.",
+    ),
+
+    ferramenta(
+      "conjunto-de-fabricacao",
+      "Melhoria do Conjunto de Fabricação (1/4)",
+      1,
+      "Aumenta o dano causado pelas ferramentas ofensivas.",
+      "Vendido pela Filha da Forja, nas Docas Profundas, por 180 Rosários.",
+    ),
+    ferramenta(
+      "chave-do-sino-de-mergulho",
+      "Chave do Sino de Mergulho",
+      3,
+      "Destranca o acesso ao sino de mergulho das Docas Profundas.",
+      "Entregue por Ballow no Ato 3, depois de encontrar os Xamãs Caracóis e iniciar o desejo ligado ao Abismo.",
+    ),
+    ferramenta(
+      "pinos-de-vendedor",
+      "Pinos de Vendedor",
+      1,
+      "Marca os comerciantes no mapa.",
+      "Vendidos por Shakra por 80 Rosários depois de entrar nas Docas Profundas, no Covil dos Vermes ou no Pântano Cinzento.",
+    ),
+    ferramenta(
+      "marcador-de-anel",
+      "Marcador de Anel",
+      1,
+      "Permite marcar manualmente lugares importantes e inimigos perigosos no mapa.",
+      "Vendido por Shakra por 40 Rosários depois de entrar nas Docas Profundas ou no Covil dos Vermes.",
     ),
   ],
 
@@ -307,14 +402,14 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Campos Longínquos",
       1,
       1,
-      "Na sala com armadilha a oeste do Descanso do Peregrino.",
+      "Na sala com armadilha a oeste da Estação de Descanso.",
     ),
     pulga(
       "campos-longinquos",
       "Campos Longínquos",
       2,
       1,
-      "No atalho entre a Via Campanária e o Descanso do Peregrino.",
+      "No atalho entre a Estação Via Campanária e a Estação de Descanso.",
     ),
     mascara(
       "campos-longinquos-1",
@@ -330,7 +425,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "sino-protetor",
       "Sino Protetor",
       1,
-      "Cria um escudo em volta de Hornet enquanto ela se cura.",
+      "Protege Hornet enquanto ela usa Vincular para se curar.",
       "Sobre uma plataforma em uma sala ao sul dos Campos Longínquos.",
     ),
     ferramenta(
@@ -338,11 +433,33 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Cinto Pesado",
       1,
       "Reduz o recuo dos golpes e o empurrão ao sofrer dano.",
-      "Vendido por Mort, no Descanso do Peregrino, por 160 Rosários.",
+      "Vendido por Mort, na Estação de Descanso, por 160 Rosários.",
     ),
     reliquia("pergaminho", 1, 1, "Escondido a leste da casa da Costureira."),
-    medalhao(5, 1, "Vendido por Mort, no Descanso do Peregrino, por 150 Rosários."),
+    medalhao(5, 1, "Vendido por Mort, na Estação de Descanso, por 150 Rosários."),
     medalhao(20, 3, "Logo atrás da entrada da sequência de memória da Skarrcantora Carmelita."),
+
+    ferramenta(
+      "bolsa-de-ferramentas",
+      "Melhoria da Bolsa de Ferramentas (1/4)",
+      1,
+      "Aumenta a capacidade de carregar ferramentas e Fragmentos de Casca.",
+      "Vendida por Mort, na Estação de Descanso, por 220 Rosários. Caso não seja comprada antes, Grindle pode vendê-la no Ato 3, nos Degraus Devastados, pelo mesmo preço.",
+    ),
+    ferramenta(
+      "coracao-de-skarr",
+      "Coração de Skarr",
+      3,
+      "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
+      "Derrote a Skarrcantora Carmelita em sua memória, na área secreta acima dos Campos Longínquos. A entrada exige a Elegia das Profundezas e a Ascensão de Seda.",
+    ),
+    ferramenta(
+      "memento-do-mestre-da-corrida",
+      "Memento do Mestre da Corrida",
+      3,
+      "Troféu concedido ao inseto mais veloz de Fiarlongo.",
+      "Vença as três corridas iniciais do Mestre da Corrida Veloz e, após obter a Flor Eterna e descansar em outro banco, retorne para vencer a quarta corrida, liberada no Ato 3.",
+    ),
   ],
 
   "pantano-cinzento": [
@@ -358,7 +475,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Pântano Cinzento",
       2,
       1,
-      "Na sala secreta a nordeste da Casa do Meio do Caminho, onde fica Kratt.",
+      "Na sala secreta a nordeste do Quase Lar, onde fica Kratt.",
     ),
     pulga(
       "pantano-cinzento",
@@ -379,31 +496,74 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "infusao-da-pulga",
-      "Infusão da Pulga",
+      "Cerveja de Pulga",
       1,
       "Aumenta temporariamente a velocidade de movimento e de ataque.",
-      "Recompensa de Grishkin ao concluir o desejo das Pulgas Perdidas.",
+      "Recompensa de Grishkin por concluir o desejo «As Pulgas Perdidas».",
     ),
     ferramenta(
       "pimpilho",
-      "Pimpilho",
+      "Almofapino",
       1,
-      "Bolsinha que explode ao atingir algo ou quando o pavio queima.",
-      "Fabricado em uma mesa na sala secreta ao norte do Lar de Yarnaby, à esquerda da torre oeste. Suba pelas paredes a partir do banco da Casa do Meio do Caminho. Custa 1 Metal de Forja.",
+      "Bolsa de tecido com material volátil que explode ao atingir inimigos ou quando seu pavio é aceso.",
+      "Fabricado em uma mesa na sala secreta ao norte do Lar de Yarnaby, à esquerda da torre oeste. Suba pelas paredes a partir do banco do Quase Lar. Custa 1 Metal Artesanal.",
     ),
     ferramenta(
       "alfinete-triplo",
-      "Alfinete Triplo",
+      "Pino Tríplice",
       1,
       "Três alfinetes lançados de uma vez.",
       "Recompensa da sala de combate na extremidade leste do Pântano Cinzento, em uma caverna escondida acima do Lago dos Corbos.",
     ),
-    reliquia("pergaminho", 2, 1, "Na seção subterrânea a leste da Casa do Meio do Caminho."),
-    medalhao(6, 2, "Em um salto difícil na Casa do Meio do Caminho. Exige o Manto de Plumídio."),
+    reliquia("pergaminho", 2, 1, "Na seção subterrânea a leste do Quase Lar."),
+    medalhao(6, 2, "Em um salto difícil no Quase Lar. Exige o Manto de Plumídio."),
     medalhao(
       7,
       1,
-      "Nos esgotos escuros do Pântano Cinzento, cheios de ácaros agressivos. Chegando pela Via Campanária, mantenha-se na parte de cima.",
+      "Nos esgotos escuros do Pântano Cinzento, cheios de ácaros agressivos. Chegando pela Estação Via Campanária, mantenha-se na parte de cima.",
+    ),
+
+    ferramenta(
+      "bolsa-de-ferramentas",
+      "Melhoria da Bolsa de Ferramentas (3/4)",
+      3,
+      "Aumenta a capacidade de carregar ferramentas e Fragmentos de Casca.",
+      "Recompensa de Nuu, no Quase Lar, depois de completar o desejo relacionado ao Diário do Caçador e preencher todas as entradas do diário.",
+    ),
+    ferramenta(
+      "conjunto-de-fabricacao",
+      "Melhoria do Conjunto de Fabricação (2/4)",
+      1,
+      "Aumenta o dano causado pelas ferramentas ofensivas.",
+      "Recompensa de Creige, no Quase Lar, depois de concluir e entregar o desejo «Limpeza de Corbiscos».",
+    ),
+    ferramenta(
+      "convocacao-dos-corbos",
+      "Convocação dos Corbos",
+      3,
+      "Convite necessário para acessar a reunião da Corte dos Corbos no Lago dos Corbos.",
+      "No Ato 3, depois de avançar o desejo «Aguardando o Fim», pode chegar enquanto Hornet descansa em um banco. Leve-a até a grande construção junto ao Lago dos Corbos para abrir o caminho até a Corte.",
+    ),
+    ferramenta(
+      "memento-de-corbo",
+      "Memento de Corbo",
+      3,
+      "Emblema de ferro da Corte dos Corbos.",
+      "Derrote a Corte dos Corbos e o Pai Corbo no Lago dos Corbos, no Ato 3.",
+    ),
+    ferramenta(
+      "campanula-de-corbos",
+      "Campânula de Corbos",
+      3,
+      "Ninho instalado do lado de fora do Campalar; os Corbos deixam nele Rosários e Fragmentos de Casca com o passar do tempo.",
+      "Encontrada na sala após a arena da Corte dos Corbos, depois de derrotar o Pai Corbo no Ato 3.",
+    ),
+    ferramenta(
+      "memento-de-nuu",
+      "Memento de Nuu",
+      3,
+      "Símbolo concedido em reconhecimento a um verdadeiro caçador.",
+      "Complete todas as entradas do Diário do Caçador e converse com Nuu no Quase Lar.",
     ),
   ],
 
@@ -418,18 +578,18 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     carretel(
       "campanula",
       1,
-      "Vendido por Frey, em Campânula, por 270 Rosários, depois do desejo do Mensageiro Desaparecido.",
+      "Vendido por Frey, em Campânula, por 270 Rosários, após concluir o desejo «Meu Entregador Desaparecido».",
     ),
     ferramenta(
       "multiamarrador",
-      "Multiamarrador",
+      "Multivinculador",
       1,
-      "Prolonga a Amarração e aumenta a cura.",
-      "Vendido por Frey, em Campânula, por 880 Rosários, depois do desejo do Mensageiro Desaparecido.",
+      "Estende a duração do Vincular e aumenta o efeito de cura.",
+      "Vendido por Frey, em Campânula, por 880 Rosários, após concluir o desejo «Meu Entregador Desaparecido».",
     ),
     ferramenta(
       "alfinete-longo",
-      "Alfinete Longo",
+      "Pinolongo",
       1,
       "Alfinete pesado, feito para perfurar cascas duras.",
       "Em uma pequena sala que aparece no mapa de Campânula, mas só é alcançada por Cascomadeira, atrás de um ninho de vespas.",
@@ -450,7 +610,64 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Desejo do quadro de Campânula: destrua 12 Massas do Vazio espalhadas por Fiarlongo e volte ao quadro.",
     ),
     medalhao(8, 1, "Vendido em Campânula por 330 Rosários."),
-    medalhao(19, 3, "Acima do Lar de Hornet, alcançado com a Ascensão de Seda."),
+    medalhao(19, 3, "Acima do Lar de Hornet, alcançado com o Impulso de Seda."),
+    ferramenta(
+      "pinos-de-ventrica",
+      "Pinos de Ventrica",
+      2,
+      "Marca as estações de Ventrica no mapa.",
+      "Após abrir a primeira Ventrica, peça os pinos a Shakra. Eles ficam disponíveis para compra por 80 Rosários em um encontro posterior.",
+    ),
+    ferramenta(
+      "chave-do-campalar",
+      "Chave do Campalar",
+      2,
+      "Destranca a casa de Hornet em Campânula.",
+      "Entregue por Pavo depois de concluir o desejo «Glória de Campânula» e pelo menos outros dois desejos da cidade.",
+    ),
+    ferramenta(
+      "escrivaninha-do-campalar",
+      "Escrivaninha do Campalar",
+      2,
+      "Permite consultar as coleções de Relíquias e Cilindros de Salmo dentro de casa.",
+      "Comprada de Frey por 380 Rosários depois de liberar o Campalar.",
+    ),
+    ferramenta(
+      "luzes-cintilantes-do-campalar",
+      "Luzes Cintilantes do Campalar",
+      2,
+      "Adicionam iluminação decorativa à casa de Hornet.",
+      "Compradas de Frey por 320 Rosários.",
+    ),
+    ferramenta(
+      "laca-do-campalar",
+      "Laca do Campalar",
+      2,
+      "Permite escolher uma cor para a parte externa da casa.",
+      "Comprada de Frey por 520 Rosários.",
+    ),
+    ferramenta(
+      "spa-pessoal-do-campalar",
+      "Spa Pessoal do Campalar",
+      2,
+      "Permite recuperar Vida e Seda dentro de casa.",
+      "Comprado de Frey por 1.100 Rosários, depois de adquirir dois outros móveis do Campalar.",
+    ),
+    ferramenta(
+      "gramofone-do-campalar",
+      "Gramofone do Campalar",
+      2,
+      "Permite ouvir os Cilindros de Salmo dentro de casa.",
+      "Comprado de Frey por 490 Rosários depois de adquirir a Escrivaninha e entregar todos os Cilindros de Salmo a Cardinius.",
+    ),
+    ferramenta(
+      "prateleira-de-mementos",
+      "Prateleira de Mementos",
+      2,
+      "Exibe os Mementos encontrados durante a jornada.",
+      "Já faz parte do Campalar quando Hornet recebe a chave da casa; no Ato 3, passa a exibir os Mementos coletados.",
+    ),
+
   ],
 
   cascomadeira: [
@@ -471,7 +688,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Bolsa de Pólipo",
       1,
       "Aplica veneno de ação rápida às ferramentas equipadas.",
-      "Recompensa do desejo do Rito do Pólipo: leve seis Corações de Pólipo a Grisradix, na pequena sala no centro de Cascomadeira.",
+      "Recompensa por concluir o desejo «Rito do Pólipo»: leve seis Corações de Pólipo a Grisradix, na pequena sala no centro de Cascomadeira.",
     ),
   ],
 
@@ -491,9 +708,9 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     carretel("degraus-devastados", 1, "Vendido por Grindle, nos Degraus Devastados, por 680 Rosários."),
     ferramenta(
       "picareta-ladra",
-      "Picareta Ladra",
+      "Catassaque",
       1,
-      "Rouba Rosários e Fragmentos de Casca dos inimigos e causa dano extra.",
+      "Rouba Rosários e Fragmentos de Carapaça dos inimigos e causa dano extra.",
       "Vendida por Grindle, nos Degraus Devastados, por 740 Rosários.",
     ),
     ferramenta(
@@ -508,7 +725,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Dados de Magnetita",
       1,
       "Dados magnéticos que dizem trazer sorte.",
-      "Recompensa de Lumble, o Sortudo, nos Degraus Devastados. No Ato 3, Grindle também os vende por 300 Rosários.",
+      "Recompensa de Lumble A Sortuda, nos Degraus Devastados. No Ato 3, Grindle também os vende por 300 Rosários.",
     ),
     reliquia("cilindro", 2, 1, "Vendido por Grindle, nos Degraus Devastados, por 240 Rosários."),
     medalhao(
@@ -517,6 +734,21 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "No Fosso dos Escultores de Areia: entre em um buraco um andar abaixo do caminho que leva à Alfinistra.",
     ),
     metal(4, 1, "Dentro de um fosso, antes da arena da Última Juíza."),
+
+    ferramenta(
+      "conjunto-de-fabricacao",
+      "Melhoria do Conjunto de Fabricação (4/4)",
+      3,
+      "Aumenta o dano causado pelas ferramentas ofensivas.",
+      "Vendido por Grindle, nos Degraus Devastados, por 700 Rosários. Exige o Manto de Plumídio.",
+    ),
+    ferramenta(
+      "memento-heroico",
+      "Memento Heroico",
+      3,
+      "Relíquia de uma aldeia perdida para a Assombração de Fiarlongo.",
+      "Conclua o desejo «Chamado do Herói», derrotando o Garmond Perdido nos Degraus Devastados.",
+    ),
   ],
 
   "covil-dos-vermes": [
@@ -534,22 +766,22 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "frasco-de-plasmium",
-      "Frasco de Plasmium",
+      "Frasco de Plásmio",
       1,
       "Concede vida acima do limite normal.",
-      "Recompensa do desejo do Assistente do Alquimista, do Alquimista Zylotol, no Covil dos Vermes.",
+      "Recompensa por concluir o desejo «Assistente do Alquimista», no Covil dos Vermes.",
     ),
     ferramenta(
       "bolsa-do-inseto-morto",
       "Bolsa do Inseto Morto",
       1,
-      "Hornet mantém parte dos Rosários ao ser derrotada. No modo Alma de Aço, é substituída pela Sacola de Casca.",
+      "Hornet mantém metade dos Rosários ao ser derrotada. No modo Alma de Aço, é substituída pela Sacola de Casca.",
       "No corpo de um inseto, em uma sala vigiada a nordeste do Covil dos Vermes.",
     ),
     medalhao(
       9,
       1,
-      "Escondido no fim dos túneis de Plasmium. Pode ser pego durante o desejo do Assistente do Alquimista.",
+      "Escondido no fim dos túneis de Plásmio. Pode ser pego durante o desejo «Assistente do Alquimista».",
     ),
   ],
 
@@ -566,7 +798,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Tachinhas",
       1,
       "Pinos espalhados pelo chão que perfuram os inimigos que pisam neles.",
-      "Recompensa do desejo das Tripas de Barata, de Crull e Benjin, no Caminho dos Pecadores.",
+      "Recompensa por concluir o desejo «Vísceras de Barata», de Crull e Benjin, no Caminho dos Pecadores.",
     ),
     ferramenta(
       "bracelete-farpado",
@@ -574,6 +806,14 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       1,
       "Aumenta o dano dos golpes de agulha, mas também o dano sofrido.",
       "Nos túneis do Caminho dos Pecadores.",
+    ),
+
+    ferramenta(
+      "chave-simples",
+      "Chave Simples",
+      1,
+      "Abre uma fechadura simples e se quebra após o uso.",
+      "Derrubada por um Roachkeeper na parte nordeste do Caminho dos Pecadores.",
     ),
   ],
 
@@ -606,9 +846,9 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "estilingue-rapido",
-      "Estilingue Rápido",
+      "Sela Rápida",
       1,
-      "Dobra o número de ferramentas arremessadas.",
+      "Dobra a quantidade de ferramentas arremessadas.",
       "Acima de um teto quebrável no Bilebrejo.",
     ),
     ferramenta(
@@ -616,7 +856,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Anel de Arremesso",
       2,
       "Anel que ricocheteia entre inimigos e superfícies.",
-      "Recompensa do desejo do Fim da Trilha, entregue por Shakra no Bilebrejo.",
+      "Recompensa por concluir o desejo «Fim da Trilha», entregue por Shakra no Bilebrejo.",
     ),
     medalhao(
       17,
@@ -635,6 +875,21 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "No desafio de saltos da sala do centro-sul das Areias de Karak.",
     ),
     medalhao(11, 2, "No desafio de plataformas perto do Vigilante da Borda."),
+
+    ferramenta(
+      "chave-simples",
+      "Chave Simples",
+      1,
+      "Abre uma fechadura simples e se quebra após o uso.",
+      "Encontrada no cadáver ao lado de um banco, na extremidade leste das Areias de Karak.",
+    ),
+    ferramenta(
+      "memento-cinza",
+      "Memento Cinza",
+      3,
+      "Lembrança gravada em pedra desgastada pela areia e pelo tempo.",
+      "Alcance a área escondida no meio-oeste das Areias de Karak, toque o Agulino perto da estátua e derrote o Vigilante da Borda. Exige a Ascensão de Seda.",
+    ),
   ],
 
   "grande-portao": [
@@ -665,51 +920,88 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     oleo(
       2,
       2,
-      "Recompensa do desejo do Grande Sabor de Fiarlongo: leve todos os ingredientes pedidos ao Grande Gourmet.",
+      "Recompensa por concluir o desejo «Grande Sabor de Fiarlongo»: leve todos os ingredientes pedidos ao Mergwin O Leal.",
     ),
     medalhao(13, 2, "Na Grande Via Campanária, alcançada passando pelo Órgão Exaustor."),
+
+    ferramenta(
+      "peca-de-coracao-mecanico",
+      "Peça de Coração Mecânico",
+      2,
+      "Uma das três peças necessárias para montar o Coração Mecânico.",
+      "Resolva o desafio secreto dos sinos nos Salões Harmônicos. Acione a placa no chão e toque a sequência correta de sinos nas três rodadas.",
+    ),
+    ferramenta(
+      "marcador-escuro",
+      "Marcador Escuro",
+      2,
+      "Permite marcar manualmente locais de interesse no mapa.",
+      "Vendido por Shakra por 90 Rosários depois de entrar na Cidadela.",
+    ),
+    ferramenta(
+      "marcador-de-bronze",
+      "Marcador de Bronze",
+      2,
+      "Permite marcar manualmente locais de interesse no mapa.",
+      "Vendido por Shakra por 120 Rosários depois de entrar na Cidadela.",
+    ),
   ],
 
   cantoclave: [
     mascara(
       "cantoclave",
       2,
-      "Vendido por Jubilana, em Cantoclave, por 750 Rosários, depois do desejo da Mercadora Perdida.",
+      "Vendido por Jubilana, em Cantoclave, por 750 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
     carretel(
       "cantoclave",
       2,
-      "Vendido por Jubilana, em Cantoclave, por 500 Rosários, depois do desejo da Mercadora Perdida.",
+      "Vendido por Jubilana, em Cantoclave, por 500 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
-    metal(7, 2, "Vendido por Jubilana, em Cantoclave, por 180 Rosários, depois do desejo da Mercadora Perdida."),
+    metal(7, 2, "Vendido por Jubilana, em Cantoclave, por 180 Rosários, após concluir o desejo «A Mercadora Perdida»."),
     reliquia("mandamento", 2, 2, "Vendido em Cantoclave por 180 Rosários, depois do segundo desejo de Jubilana."),
     ferramenta(
       "extensor-de-carretel",
       "Extensor de Carretel",
       2,
       "Permite armazenar Seda extra.",
-      "Vendido por Jubilana, em Cantoclave, por 720 Rosários, depois do desejo da Mercadora Perdida.",
+      "Vendido por Jubilana, em Cantoclave, por 720 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
     ferramenta(
       "garra-do-ascendente",
-      "Garra do Ascendente",
+      "Empunhadura de Subida",
       2,
-      "Permite ficar parada agarrada a uma parede.",
-      "Vendida por Jubilana, em Cantoclave, por 350 Rosários, depois do desejo da Mercadora Perdida.",
+      "Permite se manter no lugar enquanto sobe por uma parede.",
+      "Vendida por Jubilana, em Cantoclave, por 350 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
     ferramenta(
       "cordas-de-aranha",
-      "Cordas de Aranha",
+      "Cordões de Aranha",
       2,
-      "Amplia e fortalece os efeitos do Agulino.",
-      "Vendidas por Jubilana, em Cantoclave, por 320 Rosários, depois do desejo da Mercadora Perdida.",
+      "Expande e fortalece os efeitos do Agulino.",
+      "Vendidas por Jubilana, em Cantoclave, por 320 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
     ferramenta(
       "armador-de-armadilhas",
-      "Armador de Armadilhas",
+      "Aranhol",
       3,
       "Deixa no chão uma runa de Seda que se inflama quando um inimigo encosta nela.",
-      "Recompensa do desejo de Seda e Alma. Se for entregue ao Guardião em Cantoclave, ela é removida e não pode ser recuperada.",
+      "Recompensa do desejo «Seda e Alma». Se for entregue ao Guardião em Cantoclave, ela é removida e não pode ser recuperada.",
+    ),
+
+    ferramenta(
+      "chave-branca",
+      "Chave Branca",
+      2,
+      "Abre a passagem para a Ala Branca, na Cidadela.",
+      "Encontrada no cadáver de um cirurgião no extremo direito da cidade antes de sua restauração. Depois do desejo «Mercador Errante», pode ser comprada de Jubilana por 220 Rosários.",
+    ),
+    ferramenta(
+      "chave-simples",
+      "Chave Simples",
+      2,
+      "Abre uma fechadura simples e se quebra após o uso.",
+      "Vendida por Jubilana por 650 Rosários depois do desejo «Mercador Errante».",
     ),
   ],
 
@@ -740,43 +1032,58 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "roda-dentada",
-      "Roda Dentada",
+      "Roda Mecânica",
       2,
       "Lâmina circular que avança cortando os inimigos.",
-      "Vendida pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 360 Rosários e 1 Metal de Forja.",
+      "Vendida pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 360 Rosários e 1 Metal Artesanal.",
     ),
     ferramenta(
       "coroa-serrilhada",
-      "Coroa Serrilhada",
+      "Bainha Serrilhada",
       2,
       "Gira lâminas na barra do manto, ferindo os inimigos próximos.",
-      "Vendida pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 230 Rosários e 1 Metal de Forja.",
+      "Vendida pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 230 Rosários e 1 Metal Artesanal.",
     ),
     ferramenta(
       "apoio-de-escaravelho",
-      "Apoio de Escaravelho",
+      "Braçaranha",
       2,
       "Aumenta a flexibilidade e permite recuos rápidos.",
-      "Vendido pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 140 Rosários e 1 Metal de Forja.",
+      "Vendido pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 140 Rosários e 1 Metal Artesanal.",
     ),
     ferramenta(
       "disparo-de-seda-arquiteto",
-      "Disparo de Seda",
+      "Tiro de Seda",
       2,
       "Arma das Tecelãs restaurada; dispara cartuchos de casca usando Seda.",
-      "Leve a Ferramenta Arruinada ao Décimo Segundo Arquiteto por 130 Rosários e 1 Metal de Forja. Só é possível escolher uma das três versões.",
+      "Leve a Ferramenta Arruinada ao Décimo Segundo Arquiteto por 130 Rosários e 1 Metal Artesanal. Só é possível escolher uma das três versões.",
     ),
     ferramenta(
       "broca-do-escavador",
-      "Broca do Escavador",
+      "Broca do Cavador",
       2,
       "Leva Hornet para baixo enquanto destrói o que estiver no caminho.",
       "Encontrada no cenário das Claustroforjas.",
     ),
     reliquia("cilindro", 1, 2, "Em uma passagem lateral das Claustroforjas, perto da saída para o sul."),
     reliquia("pergaminho", 4, 2, "Atrás de uma parede falsa na primeira sala, do lado oeste."),
-    medalhao(12, 2, "Na mesma passagem lateral das Claustroforjas onde fica o Cilindro de Salmo."),
+    medalhao(12, 2, "Na mesma passagem lateral das Claustroforjas onde fica o Cilindro dos Salmos."),
     metal(6, 2, "No túnel de lava sob o Caldeirão."),
+
+    ferramenta(
+      "chave-de-arquiteto",
+      "Chave de Arquiteto",
+      2,
+      "Abre a Capela dos Arquitetos nas Claustroforjas.",
+      "Vendida pelo Décimo Segundo Arquiteto por 110 Rosários depois que Hornet reúne 25 ferramentas.",
+    ),
+    ferramenta(
+      "conjunto-de-fabricacao",
+      "Melhoria do Conjunto de Fabricação (3/4)",
+      2,
+      "Aumenta o dano causado pelas ferramentas ofensivas.",
+      "Vendido pelo Décimo Segundo Arquiteto, nas Claustroforjas, por 450 Rosários. Exige a Garra de Seda.",
+    ),
   ],
 
   "camaras-sussurrantes": [
@@ -808,7 +1115,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "espelho-de-garra",
       "Espelho de Garra",
       2,
-      "Emite um clarão que fere os inimigos próximos quando Hornet se cura.",
+      "Emite um clarão que fere os inimigos próximos enquanto Hornet usa Vincular.",
       "Recompensa por derrotar Trobbio no palco das Câmaras Sussurrantes.",
     ),
     ferramenta(
@@ -816,7 +1123,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Espelhos de Garra",
       3,
       "Versão melhorada, com dois espelhos e uma explosão mais forte.",
-      "Derrote Trobbio Atormentado e conclua o desejo de Dor, Angústia e Miséria.",
+      "Derrote Trobbio Atormentado e conclua o desejo «Dor, Angústia e Miséria».",
     ),
     reliquia("cilindro", 4, 2, "Complete o trecho da superfície atrás de Cantoclave."),
     reliquia("cilindro", 5, 2, "No covil do Sentinela das Câmaras Cardinius."),
@@ -825,12 +1132,20 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Cilindro Sagrado",
       2,
       "Relíquia especial, necessária para os 100% do jogo.",
-      "Recompensa do desejo da Melodia do Guardião das Câmaras.",
+      "Recompensa por concluir o desejo «Melodia do Sentinela das Câmaras».",
     ),
     medalhao(
       14,
       2,
       "Em uma sala escondida perto da saída leste para a superfície. Salte até as Câmaras pela borda leste e entre na sala à esquerda.",
+    ),
+
+    ferramenta(
+      "peca-de-coracao-mecanico-camaras",
+      "Peça de Coração Mecânico",
+      2,
+      "Uma das três peças necessárias para montar o Coração Mecânico.",
+      "Resolva o desafio de sinos na pequena sala escura do lado oeste das Câmaras Sussurrantes. Acione a placa no chão e complete as três sequências.",
     ),
   ],
 
@@ -843,17 +1158,32 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     carretel(
       "ala-branca-2",
       2,
-      "Recompensa do desejo do Bálsamo para os Feridos: conclua-o e fale com Sherma.",
+      "Recompensa por concluir o desejo «Alívio para os Feridos»: fale com Sherma.",
     ),
     ferramenta(
       "faixa-injetora",
-      "Faixa Injetora",
+      "Conjunto Injetor",
       2,
-      "Acelera a Amarração.",
+      "Aumenta a velocidade de Vincular.",
       "No sudeste da Ala Branca.",
     ),
     reliquia("mandamento", 3, 2, "A oeste do poço do elevador. Exige a Chave Branca."),
-    reliquia("mandamento", 4, 3, "A leste do poço do elevador, em uma seção alta alcançada com a Ascensão de Seda."),
+    reliquia("mandamento", 4, 3, "A leste do poço do elevador, em uma seção alta alcançada com o Impulso de Seda."),
+
+    ferramenta(
+      "chave-do-cirurgiao",
+      "Chave do Cirurgião",
+      2,
+      "Abre a comporta localizada abaixo do teatro cirúrgico da Ala Branca.",
+      "Encontrada no caminho escondido acima da sala dos agentes funerários, na Ala Branca.",
+    ),
+    ferramenta(
+      "coracao-de-seda",
+      "Coração de Seda",
+      2,
+      "Regenera automaticamente uma parte da Seda de Hornet.",
+      "Derrote o chefe oculto da Ala Branca, acessado pela porta aberta com a Chave do Cirurgião, e conclua o breve desafio de plataformas após a luta.",
+    ),
   ],
 
   "saloes-supremos": [
@@ -863,11 +1193,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Chegue ao topo do poço mais à esquerda dos Salões Supremos. Exige Garra de Seda e Garra Aderente.",
     ),
     ferramenta(
-      "mosca-dentada",
-      "Mosca Dentada",
+      "mosca-mecanica",
+      "Mosca Mecânica",
       2,
       "Companheira mecânica alada que ataca os inimigos próximos.",
-      "Fabricada em uma mesa no meio dos Salões Supremos (terceira passagem à esquerda, subindo). Custa 1 Metal de Forja.",
+      "Fabricada em uma mesa no meio dos Salões Supremos (terceira passagem à esquerda, subindo). Custa 1 Metal Artesanal.",
     ),
     ferramenta(
       "canhao-de-rosarios",
@@ -878,9 +1208,9 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "amarra-de-reserva",
-      "Amarra de Reserva",
+      "Vínculo Reserva",
       2,
-      "Guarda Seda suficiente para uma Amarração quando os recursos acabam.",
+      "Armazena Seda para um uso extra de Vincular quando os recursos acabam.",
       "Recompensa por derrotar o Segundo Sentinela.",
     ),
     reliquia("cilindro", 3, 2, "Atrás de uma parede falsa, no trecho que exige a Garra de Seda."),
@@ -906,13 +1236,28 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "No poço mais largo do lado esquerdo. Atravesse a área cheia de espinhos e desça até um pouco abaixo da metade.",
     ),
     ferramenta(
-      "voltvasos",
-      "Voltvasos",
+      "orbevolts",
+      "Orbevolts",
       2,
       "Esferas elétricas que podem ser lançadas ou cravadas para liberar energia.",
       "Encontrados no Memorium.",
     ),
     medalhao(15, 2, "No desafio das flores atiradoras, no terceiro andar do Memorium."),
+
+    ferramenta(
+      "peca-de-coracao-mecanico-memorium",
+      "Peça de Coração Mecânico",
+      2,
+      "Uma das três peças necessárias para montar o Coração Mecânico.",
+      "Resolva o desafio secreto dos sinos no Memorium. Acione a placa no chão e toque corretamente as sequências das três rodadas.",
+    ),
+    ferramenta(
+      "materium",
+      "Materium",
+      2,
+      "Permite consultar e registrar materiais encontrados durante a jornada no Campalar.",
+      "Encontrado na parte superior do Memorium, na sala anterior àquela que contém os Voltvessels. Depois, instale-o no Campalar.",
+    ),
   ],
 
   "mecanismo-vital": [
@@ -920,6 +1265,14 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "mecanismo-vital",
       2,
       "No fundo da região. Vá para a direita, desça mais, vença o inimigo, passe pelo portão e siga para a direita até o fim.",
+    ),
+
+    ferramenta(
+      "coracao-mecanico",
+      "Coração Mecânico",
+      2,
+      "Ativa o Segundo Sentinela e permite avançar no desejo Audiência Final.",
+      "Montado automaticamente ao reunir as três Peças de Coração Mecânico encontradas nos Salões Harmônicos, nas Câmaras Sussurrantes e no Memorium. Entregue-o ao Segundo Sentinela na câmara inferior do Mecanismo Vital.",
     ),
   ],
 
@@ -936,12 +1289,12 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "O Rochedo",
       2,
       2,
-      "Perto do atalho do Rochedo. Exige a Chave do Apóstata e a Chave do Indolente.",
+      "Perto do atalho do Rochedo. Exige a Chave de Apóstata e a Chave de Indolente.",
     ),
     mascara(
       "o-rochedo",
       2,
-      "Saindo do banco mais à esquerda, suba e vá para a direita pelo teto quebrável. Abra a fechadura com a Chave do Apóstata. Exige também Garra de Seda, Garra Aderente, Manto do Errante e Manto de Plumídio.",
+      "Saindo do banco mais à esquerda, suba e vá para a direita pelo teto quebrável. Abra a fechadura com a Chave de Apóstata. Exige também Garra de Seda, Garra Aderente, Manto do Errante e Manto de Plumídio.",
     ),
     carretel(
       "o-rochedo",
@@ -954,7 +1307,22 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "Na área de areia vermelha. Ignore o caminho da Primeira Pecadora e siga mais para o sul.",
     ),
-    medalhao(16, 2, "Dentro do atalho do Rochedo. Exige a Chave do Apóstata."),
+    medalhao(16, 2, "Dentro do atalho do Rochedo. Exige a Chave de Apóstata."),
+
+    ferramenta(
+      "chave-de-indolente",
+      "Chave de Indolente",
+      2,
+      "Abre determinadas celas e passagens do Rochedo.",
+      "Encontrada pendurada em uma corrente na sala a oeste do Rochedo.",
+    ),
+    ferramenta(
+      "chave-de-herege",
+      "Chave de Herege",
+      2,
+      "Abre determinadas celas e passagens do Rochedo.",
+      "Derrubada pelo último inimigo do desafio de combate no noroeste do Rochedo.",
+    ),
   ],
 
   "monte-fay": [
@@ -973,28 +1341,28 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     mascara(
       "monte-plumidio-2",
       3,
-      "A partir do meio da montanha, suba até o topo da seção e entre na sala escondida. Vá para a direita, quebre a obstrução e entre pelo teto, usando os inimigos como apoio. Exige Manto de Plumídio, Garra de Seda, Garra Aderente e Ascensão de Seda.",
+      "A partir do meio da montanha, suba até o topo da seção e entre na sala escondida. Vá para a direita, quebre a obstrução e entre pelo teto, usando os inimigos como apoio. Exige Manto de Plumídio, Garra de Seda, Garra Aderente e Impulso de Seda.",
     ),
     ferramenta(
       "cristal-de-memoria",
-      "Cristal de Memória",
+      "Cristal da Memória",
       2,
       "Ao sofrer dano, cria uma memória que se estilhaça em espinhos.",
       "Dentro de um bloco de gelo nos túneis do Monte Plumídio.",
     ),
     ferramenta(
       "disparo-de-seda-monte-plumidio",
-      "Disparo de Seda",
+      "Tiro de Seda",
       2,
       "Arma das Tecelãs restaurada; dispara cartuchos de casca usando Seda.",
-      "Conserte a Ferramenta Arruinada na mesa de uma caverna secreta do Monte Plumídio, usando 1 Metal de Forja. Só é possível escolher uma das três versões.",
+      "Conserte a Ferramenta Arruinada na mesa de uma caverna secreta do Monte Plumídio, usando 1 Metal Artesanal. Só é possível escolher uma das três versões.",
     ),
     ferramenta(
       "distintivo-de-alfinete",
-      "Distintivo de Alfinete",
+      "Emblema de Pino",
       2,
-      "Reduz o tempo de carga do Golpe de Agulha.",
-      "Recompensa ligada à Alfinistra: derrote-a ao norte do Rochedo e conclua o desejo da Determinação Fatal.",
+      "Reduz o tempo de carregamento do Ataque de Foco.",
+      "Recompensa ligada à Alfinistra: derrote-a ao norte do Rochedo e conclua o desejo «Resolução Fatal».",
     ),
   ],
 
@@ -1004,21 +1372,29 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Canais Pestilentos",
       1,
       2,
-      "No caminho secreto ao redor da Via Campanária. Exige a Garra de Seda.",
+      "No caminho secreto ao redor da Estação Via Campanária. Exige a Garra de Seda.",
     ),
     ferramenta(
       "garra-longa",
-      "Garra Longa",
+      "Garralonga",
       2,
       "Aumenta o alcance dos ataques de agulha.",
-      "Recompensa do desejo do Banquete da Ninhada, da Caçadora, nos Canais Pestilentos.",
+      "Recompensa por concluir o desejo «Banquete da Prole», da Caçadora, nos Canais Pestilentos.",
     ),
     ferramenta(
       "coroa-de-pureza",
-      "Coroa de Pureza",
+      "Guirlanda de Pureza",
       2,
-      "Repele as larvas de lama. Se quebrar, pode ser consertada em um banco.",
+      "Repele as Larvas-do-Lodo. Se quebrar, pode ser consertada em um banco.",
       "No leste dos Canais Pestilentos.",
+    ),
+
+    ferramenta(
+      "chave-de-apostata",
+      "Chave de Apóstata",
+      2,
+      "Abre determinadas celas e passagens do Rochedo.",
+      "Encontrada junto ao cadáver de uma Mosca-Guardiã, a oeste da casa da Caçadora, nos Canais Pestilentos.",
     ),
   ],
 
@@ -1030,9 +1406,9 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "lanterna-de-fogo-fatuo",
-      "Lanterna de Fogo-Fátuo",
+      "Lanterna de Lumefogo",
       2,
-      "Gera fogos-fátuos que queimam os inimigos, consumindo Seda.",
+      "Gera Lumes que queimam os inimigos, consumindo Seda.",
       "Recompensa por derrotar o Pai da Chama.",
     ),
     reliquia(
@@ -1069,10 +1445,10 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
     ferramenta(
       "luz-tecida",
-      "Luz Tecida",
+      "Teceleve",
       1,
       "Acelera a regeneração de Seda.",
-      "Dentro da decoração pendurada na sala das Musgo-Mães, no extremo oeste do ninho. Aparece depois de derrotar as duas Musgo-Mães.",
+      "Dentro da decoração pendurada na sala das Mães-Musgo, no extremo oeste do ninho. Aparece depois de derrotar as duas Mães-Musgo.",
     ),
     reliquia("harpa", 1, 1, "A leste do poço do elevador do ninho."),
   ],
@@ -1080,7 +1456,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
   "ninho-de-tecela-cindril": [
     ferramenta(
       "tornozeleiras-de-seda-veloz",
-      "Tornozeleiras de Seda Veloz",
+      "Tornozeleiras Sedavelozes",
       1,
       "Usam Seda para aumentar a velocidade da corrida.",
       "Na sala do extremo sudeste dos Campos Longínquos. Atravesse a sala correndo para liberá-las. Exige Agulino e Passo Veloz.",
@@ -1089,7 +1465,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "harpa",
       3,
       1,
-      "No desafio de velocidade do Ninho de Tecelã Cindril. Exige Agulino e Infusão da Pulga.",
+      "No desafio de velocidade do Ninho de Tecelã Cindril. Exige Agulino e Cerveja de Pulga.",
     ),
   ],
 
@@ -1116,24 +1492,32 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     mascara(
       "borda-dos-campos",
       3,
-      "Recompensa do desejo do Mais Rápido de Fiarlongo: vença o Mestre da Corrida Veloz nas três corridas. Exige Garra de Seda, Manto de Plumídio e Tornozeleiras de Seda Veloz.",
+      "Recompensa por concluir o desejo «Mais Rápido de Fiarlongo»: vença o Mestre da Corrida Veloz nas três corridas. Exige Garra de Seda, Manto de Plumídio e Tornozeleiras Sedavelozes.",
     ),
   ],
 
   "torre-de-corais": [
     ferramenta(
       "cortador-de-concha",
-      "Cortador de Concha",
+      "Corta-concha",
       3,
       "Lançada em ângulo, ricocheteia para atingir as presas.",
       "No santuário da Torre de Corais, ao norte das Areias de Karak.",
+    ),
+
+    ferramenta(
+      "coracao-encrustado",
+      "Coração Encrustado",
+      3,
+      "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
+      "Recompensa por derrotar o Rei Coral Khann no topo da Torre de Corais, nas Areias de Karak.",
     ),
   ],
 
   voltninho: [
     ferramenta(
       "filamento-volt",
-      "Filamento Volt",
+      "Filamento Voltaico",
       3,
       "Carrega as Habilidades de Seda com eletricidade.",
       "Recompensa por derrotar o Voltvyrm no Voltninho.",
@@ -1144,15 +1528,77 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     oleo(
       3,
       3,
-      "Recompensa final da Caravana das Pulgas. No Ato 3, aceite o desejo do Êxtase do Fim no quadro de Campânula, encontre as pulgas nos Canais Pestilentos e vença os minijogos do Festival das Pulgas, em Pulgatopia.",
+      "Recompensa final da Caravana das Pulgas. No Ato 3, aceite o desejo «Êxtase do Fim» no quadro de Campânula, encontre as pulgas nos Canais Pestilentos e vença os minijogos do Festival das Pulgas, em Pulgatopia.",
     ),
     ferramenta(
       "ovo-de-pulgalia",
-      "Ovo de Pulgália",
+      "Ovo de Pulgalia",
       3,
       "Reduz o custo das Habilidades de Seda enquanto a vida está cheia.",
       "Presente do Mestre das Pulgas Mooshka depois de encontrar todas as 30 pulgas perdidas.",
     ),
     metal(8, 2, "Atrás do Lago Pálido, no extremo direito, depois de Pulgatopia. Exige o Manto de Plumídio."),
+
+    ferramenta(
+      "bolsa-de-ferramentas",
+      "Melhoria da Bolsa de Ferramentas (4/4)",
+      3,
+      "Aumenta a capacidade de carregar ferramentas e Fragmentos de Casca.",
+      "Recompensa do Mestre das Pulgas Mooshka em Pulgatopia, depois de ajudar a Caravana das Pulgas a mudar de acampamento. Exige resgatar 22 pulgas e visitar o Lago Pálido.",
+    ),
+    ferramenta(
+      "memento-do-guardiao",
+      "Memento do Guardião",
+      3,
+      "Medalhão antigo do viajante Seth, concedido em reconhecimento à habilidade.",
+      "Depois de acompanhar Seth até Pulgatopia, vença as pontuações dele nos três minijogos do Festival das Pulgas e converse com ele.",
+    ),
   ],
+  "verdania": [
+    ferramenta(
+      "coracao-de-polen",
+      "Coração de Pólen",
+      3,
+      "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
+      "Recompensa por derrotar Nyleth na região secreta de Verdânia, acessada por uma parede quebrável no poço do elevador do Grande Portão.",
+    ),
+    ferramenta(
+      "coracao-confluido",
+      "Coração Confluído",
+      3,
+      "Coração do Príncipe Verde; pode substituir qualquer um dos outros três Corações Antigos.",
+      "Recompensa por derrotar os Dançarinos do Trevo em Verdânia.",
+    ),
+  ],
+
+  "aldeia-distante": [
+    ferramenta(
+      "memento-superficial",
+      "Memento Superficial",
+      3,
+      "Lembrança desgastada da Aldeia Distante, muito acima de Fiarlongo.",
+      "Durante o desejo «Passagem da Era», alcance a Aldeia Distante na superfície e toque o Agulino na casa em ruínas, na extremidade leste da vila.",
+    ),
+  ],
+
+  "ninho-de-tecela-absolom": [
+    ferramenta(
+      "clarivisor",
+      "Clarivisor",
+      3,
+      "Exibe a porcentagem de conclusão e indica itens, habilidades e registros que ainda faltam encontrar.",
+      "Encontrado na passagem superior a leste do Ninho de Tecelã Absolom, no Abismo. Depois, instale-o no Campalar para ativar a função.",
+    ),
+  ],
+
+  "o-berco": [
+    ferramenta(
+      "coracao-de-seda",
+      "Coração de Seda",
+      2,
+      "Regenera automaticamente uma parte da Seda de Hornet.",
+      "Derrote Tessela em seu segundo confronto, no alto do Berço, e conclua a sequência de memória que aparece após a batalha.",
+    ),
+  ],
+
 };

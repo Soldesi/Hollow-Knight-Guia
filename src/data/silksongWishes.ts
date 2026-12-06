@@ -1,0 +1,562 @@
+// src/data/silksongWishes.ts
+// Desejos (missões secundárias) do Silksong por área.
+//
+// Regras deste arquivo:
+//  - Cada desejo fica na área onde é ACEITO: no quadro de Desejos da área ou com o NPC que pede.
+//    Quando o desejo aparece em mais de um lugar, vale o primeiro da lista da fonte.
+//  - `act` é o ato em que o desejo pode ser aceito (as abas do modal usam esse valor).
+//  - `spoiler` (opcional) esconde o card atrás de um aviso, como nos bosses.
+//
+// Categorias (nomes do jogo em PT-BR): Auxílio, Coleta, Caçada, Grande Caçada, Doação, Entrega.
+// Há ainda três desejos únicos: Aprendizado (Diário do Caçador), Testemunha e Aço (modo Alma de Aço).
+//
+// Imagens: public/imagens/silksong/desejos/<categoria>.png (um ícone por categoria, reaproveitado
+// por todos os desejos dela). Para um desejo com ícone próprio, use o campo `image` com wishImage().
+// Enquanto o arquivo não existir, o modal mostra um placeholder.
+//
+// Fonte: game-checklists.com (lista dos 53 desejos, com ato, local e recompensa), cruzada com
+// os nomes PT-BR já usados no restante do guia.
+import type { Wish, WishCategory } from "../types";
+
+export const wishImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL}imagens/silksong/desejos/${fileName}.png`;
+
+/** Ordem e rótulo das categorias no modal. */
+export const WISH_CATEGORIES: { id: WishCategory; label: string }[] = [
+  { id: "auxilio", label: "Auxílio" },
+  { id: "coleta", label: "Coleta" },
+  { id: "cacada", label: "Caçada" },
+  { id: "grande-cacada", label: "Grande Caçada" },
+  { id: "doacao", label: "Doação" },
+  { id: "entrega", label: "Entrega" },
+  { id: "aprendizado", label: "Aprendizado" },
+  { id: "testemunha", label: "Testemunha" },
+  { id: "aco", label: "Aço" },
+];
+
+const QUADRO_VALE = "Quadro de Desejos do Vale dos Ossos";
+const QUADRO_CAMPANULA = "Quadro de Desejos de Campânula";
+const QUADRO_CANTOCLAVE = "Quadro de Desejos de Cantoclave";
+const MENSAGEIROS = "Mensageiros Tipp e Pill, em Campânula";
+const ENTREGA_INFO =
+  "Pegue a carga com os mensageiros e leve até o destino sem deixá-la quebrar: cada golpe sofrido danifica a carga.";
+
+/** Imagem usada por um desejo: a própria (se houver) ou o ícone da categoria. */
+export const getWishImage = (wish: Wish): string => wish.image ?? wishImage(wish.category);
+
+export const SILKSONG_WISHES: Record<string, Wish[]> = {
+  /* ------------------------------ ATO 1 ------------------------------ */
+  "vale-dos-ossos": [
+    {
+      id: "coleta-de-frutinhas",
+      title: "Coleta de Frutinhas",
+      category: "coleta",
+      act: 1,
+      giver: "Musgo Druida",
+      description: "Colete 3 Musgogabas nas áreas cobertas de musgo e entregue-as ao Musgo Druida.",
+      reward: "Olho do Druida",
+    },
+    {
+      id: "reparos-do-vale-dos-ossos",
+      title: "Reparos do Vale dos Ossos",
+      category: "doacao",
+      act: 1,
+      giver: `${QUADRO_VALE} (Flick, o Reparador)`,
+      description: "Doe 200 Fragmentos de Casca para reparar o povoado.",
+    },
+    {
+      id: "uma-ponte-salvadora",
+      title: "Uma Ponte Salvadora",
+      category: "doacao",
+      act: 1,
+      giver: `${QUADRO_VALE} (Flick, o Reparador)`,
+      description: "Doe 300 Fragmentos de Casca para construir uma ponte.",
+    },
+    {
+      id: "vestes-dos-peregrinos",
+      title: "Vestes dos Peregrinos",
+      category: "cacada",
+      act: 1,
+      giver: QUADRO_VALE,
+      description: "Cace peregrinos assombrados e recolha os Xales de Peregrino que eles deixam cair.",
+      reward: "Colar de Rosários",
+    },
+    {
+      id: "escaraligneos-volateis",
+      title: "Escaralígneos Voláteis",
+      category: "cacada",
+      act: 1,
+      giver: QUADRO_VALE,
+      description: "Encontre e derrote os Escaralígneos na Medula e recolha as Gemas de Sílex.",
+      reward: "Medalhão Memorial",
+    },
+    {
+      id: "as-pulgas-perdidas",
+      title: "As Pulgas Perdidas",
+      category: "auxilio",
+      act: 1,
+      giver: `${QUADRO_VALE} (Mestre das Pulgas Mooshka)`,
+      description: "Encontre as pulgas espalhadas por Fiarlongo e leve-as até a Caravana das Pulgas.",
+      reward: "Cerveja de Pulga",
+    },
+    {
+      id: "o-terrivel-tirano",
+      title: "O Terrível Tirano",
+      category: "grande-cacada",
+      act: 1,
+      giver: `${QUADRO_VALE} (moradores do povoado)`,
+      spoiler: "Só leia depois de derrotar o primeiro chefe da Medula.",
+      description: "Derrote o Tiranocrânio, que voltou para atacar o Vale dos Ossos.",
+      reward: "Colar de Rosários Pesado",
+    },
+    {
+      id: "um-icone-de-esperanca",
+      title: "Um Ícone de Esperança",
+      category: "doacao",
+      act: 2,
+      giver: `${QUADRO_VALE} (Flick, o Reparador)`,
+      description: "Doe 440 Fragmentos de Casca para erguer um monumento no povoado.",
+      reward: "Estatueta de Hornet",
+    },
+  ],
+
+  "campos-longinquos": [
+    {
+      id: "espinhos-flexiveis",
+      title: "Espinhos Flexíveis",
+      category: "cacada",
+      act: 1,
+      giver: "Costureira",
+      description: "Cace os Hokers dos Campos Longínquos e recolha os Núcleos de Espinho.",
+      reward: "Manto do Errante",
+    },
+  ],
+
+  "pantano-cinzento": [
+    {
+      id: "insetos-de-fiarlongo",
+      title: "Insetos de Fiarlongo",
+      category: "aprendizado",
+      act: 1,
+      giver: "Nuu",
+      description: "Derrote as criaturas de Fiarlongo e preencha todas as entradas do Diário do Caçador.",
+      reward: "Melhoria da Bolsa de Ferramentas e a conquista «Caçador Afiado»",
+    },
+    {
+      id: "operacao-infestacao",
+      title: "Operação Infestação",
+      category: "auxilio",
+      act: 2,
+      giver: "Yarnaby",
+      description: "Consiga Espinhos de Aço com Crull e Benjin, no Caminho dos Pecadores, e leve-os a Yarnaby.",
+      reward: "Brasão da Bruxa",
+    },
+  ],
+
+  cascomadeira: [
+    {
+      id: "rito-do-polipo",
+      title: "Rito do Pólipo",
+      category: "coleta",
+      act: 1,
+      giver: "Grisradix",
+      description: "Colete 6 Corações de Pólipo nas flores roxas de Cascomadeira e leve-os a Grisradix.",
+      reward: "Bolsa de Pólipo",
+    },
+    {
+      id: "rito-do-renascimento",
+      title: "Rito do Renascimento",
+      category: "auxilio",
+      act: 2,
+      giver: "Grisradix",
+      description: "Prenda o Broto Retorcido.",
+    },
+  ],
+
+  campanula: [
+    {
+      id: "oleo-do-mestre-dos-pinos",
+      title: "Óleo do Mestre dos Pinos",
+      category: "auxilio",
+      act: 1,
+      giver: "Mestre Alfineteiro Plinney",
+      description: "Traga Óleo Pálido da Cidadela para o Mestre Alfineteiro.",
+      reward: "Melhoria da Agulha",
+    },
+    {
+      id: "restauracao-de-campanula",
+      title: "Restauração de Campânula",
+      category: "doacao",
+      act: 1,
+      giver: `${QUADRO_CAMPANULA} (Pavo)`,
+      description: "Doe 250 Rosários para restaurar a cidade.",
+    },
+    {
+      id: "sinos-de-prata",
+      title: "Sinos de Prata",
+      category: "coleta",
+      act: 1,
+      giver: QUADRO_CAMPANULA,
+      description: "Colete Sinos de Prata nos túneis de veios de sino acima e abaixo de Campânula.",
+      reward: "Colar de Rosários",
+    },
+    {
+      id: "meu-mensageiro-desaparecido",
+      title: "Meu Mensageiro Desaparecido",
+      category: "auxilio",
+      act: 1,
+      giver: `${QUADRO_CAMPANULA} (Frey)`,
+      description: "Procure o mensageiro Tipp, visto pela última vez na parte de baixo de Cascomadeira.",
+      reward: "Frey amplia a loja",
+    },
+    {
+      id: "limpeza-de-corbiscos",
+      title: "Limpeza de Corbiscos",
+      category: "cacada",
+      act: 1,
+      giver: `${QUADRO_CAMPANULA} (Creige)`,
+      description: "Cace os Corbiscos do Pântano Cinzento e recolha as peles deles.",
+      reward: "Melhoria do Conjunto de Fabricação",
+    },
+    {
+      id: "gloria-de-campanula",
+      title: "Glória de Campânula",
+      category: "doacao",
+      act: 2,
+      giver: `${QUADRO_CAMPANULA} (Pavo)`,
+      description: "Doe 400 Rosários para a cidade.",
+      reward: "Chave do Campalar",
+    },
+    {
+      id: "meu-irmao-desaparecido",
+      title: "Meu Irmão Desaparecido",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CAMPANULA} (Tipp)`,
+      description: "Procure o mensageiro Pill e descubra onde ele está.",
+      reward: "Libera os desejos de Entrega",
+    },
+    {
+      id: "besta-alada-selvagem",
+      title: "Besta-alada Selvagem",
+      category: "grande-cacada",
+      act: 2,
+      giver: QUADRO_CAMPANULA,
+      description:
+        "Siga as cascas trocadas e as marcas de garra até a Besta-alada Selvagem, nos Campos Longínquos, e derrote-a.",
+      reward: "Fragmento de Máscara",
+    },
+    {
+      id: "fim-da-trilha",
+      title: "Fim da Trilha",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CAMPANULA} (Shakra)`,
+      description: "Procure Shakra e sua mestra no Bilebrejo. É preciso ter comprado todos os mapas antes.",
+      reward: "Anel de Arremesso",
+    },
+    {
+      id: "seda-e-alma",
+      title: "Seda e Alma",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CAMPANULA} (ou a Zeladora, em Cantoclave)`,
+      description:
+        "Reúna os componentes para montar uma armadilha poderosa. Só aparece no fim do Ato 2, depois de cumprir vários outros requisitos.",
+      reward: "Alma da Donzela, Alma do Eremita, Alma da Buscadora e Armadilheiro",
+    },
+    {
+      id: "coracoes-sombrios",
+      title: "Corações Sombrios",
+      category: "cacada",
+      act: 3,
+      giver: QUADRO_CAMPANULA,
+      description: "Destrua as 12 Massas do Vazio espalhadas por Fiarlongo.",
+      reward: "Fragmento de Máscara",
+    },
+    {
+      id: "resolucao-fatal",
+      title: "Resolução Fatal",
+      category: "auxilio",
+      act: 3,
+      giver: `${QUADRO_CAMPANULA} (Alfinistra)`,
+      description: "Encontre a Alfinistra no lado tempestuoso do Monte Plumídio e derrote-a.",
+      reward: "Emblema de Pino e a conquista «Resolução Fatal»",
+    },
+    {
+      id: "extase-do-fim",
+      title: "Êxtase do Fim",
+      category: "auxilio",
+      act: 3,
+      giver: `${QUADRO_CAMPANULA} (Mestre das Pulgas Mooshka)`,
+      description: "Bata o recorde em todos os jogos do Festival das Pulgas e torne-se a Grande Campeã.",
+      reward: "Óleo Pálido",
+    },
+    {
+      id: "chamado-do-heroi",
+      title: "Chamado do Herói",
+      category: "auxilio",
+      act: 3,
+      giver: QUADRO_CAMPANULA,
+      description: "Procure o inseto aflito perto da Estação Via Campanária dos Degraus Devastados.",
+      reward: "Memento Heroico",
+    },
+    {
+      id: "mais-rapido-de-fiarlongo",
+      title: "Corrida: Mais Rápido de Fiarlongo",
+      category: "auxilio",
+      act: 3,
+      giver: `${QUADRO_CAMPANULA} (ou o Mestre da Corrida Veloz, nos Campos Longínquos)`,
+      description: "Vença o Mestre da Corrida Veloz nas três corridas.",
+      reward: "Colar de Rosários, Fragmento de Fera, Fragmento de Máscara e Memento do Mestre da Corrida",
+    },
+    {
+      id: "o-cacador-oculto",
+      title: "O Caçador Oculto",
+      category: "grande-cacada",
+      act: 3,
+      giver: `${QUADRO_CAMPANULA} (Gilly)`,
+      description:
+        "Encontre quem roubou a lembrança de Gilly, perto do Santuário do Sino entre as Docas Profundas e os Campos Longínquos.",
+      reward: "Fragmento de Máscara",
+    },
+    {
+      id: "suprimentos-do-vale-dos-ossos",
+      title: "Suprimentos do Vale dos Ossos",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos a Flick, no Vale dos Ossos. ${ENTREGA_INFO}`,
+      reward: "150 Rosários",
+    },
+    {
+      id: "suprimentos-do-descanso-do-peregrino",
+      title: "Suprimentos do Descanso do Peregrino",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos a Mort, no Descanso do Peregrino. ${ENTREGA_INFO}`,
+      reward: "180 Rosários",
+    },
+    {
+      id: "ovo-da-rainha",
+      title: "Ovo da Rainha",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue um frágil Ovo da Rainha a Styx, no Caminho dos Pecadores. ${ENTREGA_INFO}`,
+      reward: "260 Rosários (290 no Ato 3)",
+    },
+    {
+      id: "suprimentos-de-cantoclave",
+      title: "Suprimentos de Cantoclave",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos à Zeladora, em Cantoclave. ${ENTREGA_INFO}`,
+      reward: "360 Rosários (410 no Ato 3)",
+    },
+    {
+      id: "suprimentos-de-pulgatopia",
+      title: "Suprimentos de Pulgatopia",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos ao Mestre das Pulgas Mooshka, em Pulgatopia. ${ENTREGA_INFO}`,
+      reward: "410 Rosários (480 no Ato 3)",
+    },
+    {
+      id: "laca-liquida",
+      title: "Laca Líquida",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue Laca Líquida ao Fabricante de Máscaras, no Monte Plumídio. ${ENTREGA_INFO}`,
+      reward: "560 Rosários (650 no Ato 3)",
+    },
+    {
+      id: "suprimentos-do-acampamento",
+      title: "Suprimentos do Acampamento dos Sobreviventes",
+      category: "entrega",
+      act: 3,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos a Flick, no Acampamento dos Sobreviventes. ${ENTREGA_INFO}`,
+      reward: "180 Rosários",
+    },
+  ],
+
+  "covil-dos-vermes": [
+    {
+      id: "assistente-do-alquimista",
+      title: "Assistente do Alquimista",
+      category: "coleta",
+      act: 1,
+      giver: "Alquimista Zylotol",
+      description:
+        "Colete Plásmio dos brotos na parte de baixo do Covil dos Vermes, usando um golpe com o Frasco da Agulha totalmente carregado.",
+      reward: "Frasco de Plásmio",
+    },
+    {
+      id: "alquimia-avancada",
+      title: "Alquimia Avançada",
+      category: "coleta",
+      act: 3,
+      giver: "Alquimista Zylotol",
+      description: "Colete Sangue Plasmificado das criaturas infectadas do Covil dos Vermes.",
+      reward: "Glândula de Plásmio",
+    },
+  ],
+
+  "caminho-dos-pecadores": [
+    {
+      id: "visceras-de-barata",
+      title: "Vísceras de Barata",
+      category: "cacada",
+      act: 1,
+      giver: "Crull e Benjin",
+      description: "Cace as baratas de lama do Caminho dos Pecadores e recolha as vísceras delas.",
+      reward: "Tachinhas",
+    },
+  ],
+
+  "degraus-devastados": [
+    {
+      id: "uma-vassala-perdida",
+      title: "Aço: Uma Vassala Perdida",
+      category: "aco",
+      act: 3,
+      giver: "Vidente de Aço Zi",
+      description:
+        "Só no modo Alma de Aço. Investigue os locais de descanso marcados pela Vidente de Aço para encontrar a vassala dela.",
+      reward: "Pedra de Crescimento",
+    },
+  ],
+
+  /* ------------------------------ ATO 2 ------------------------------ */
+  "saloes-harmonicos": [
+    {
+      id: "grande-sabor-de-fiarlongo",
+      title: "Grande Sabor de Fiarlongo",
+      category: "coleta",
+      act: 2,
+      giver: "Mergwin, o Leal",
+      description:
+        "Reúna os ingredientes pedidos (Ensopado de Musgogaba, Néctar Envelhecido, Bacon do Mensageiro, Noz-crosta e Larva de Lama em Conserva) e leve-os a Mergwin.",
+      reward: "Óleo Pálido",
+    },
+  ],
+
+  cantoclave: [
+    {
+      id: "construindo-cantoclave",
+      title: "Construindo Cantoclave",
+      category: "doacao",
+      act: 2,
+      giver: QUADRO_CANTOCLAVE,
+      description: "Doe 300 Rosários para o refúgio.",
+      reward: "Libera «Fortalecendo Cantoclave»",
+    },
+    {
+      id: "fortalecendo-cantoclave",
+      title: "Fortalecendo Cantoclave",
+      category: "doacao",
+      act: 2,
+      giver: QUADRO_CANTOCLAVE,
+      description: "Doe 500 Rosários para fortalecer o refúgio.",
+    },
+    {
+      id: "mercador-errante",
+      title: "Mercador Errante",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CANTOCLAVE} (Jubilana)`,
+      description: "Procure Jubilana, vista pela última vez na parte de baixo das Câmaras Corais.",
+      reward: "Jubilana abre uma loja em Cantoclave",
+    },
+    {
+      id: "a-mercadora-perdida",
+      title: "A Mercadora Perdida",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CANTOCLAVE} (Jubilana)`,
+      description: "Procure Jubilana, vista pela última vez perto do Memorium.",
+      reward: "Jubilana amplia a loja",
+    },
+    {
+      id: "alfinetes-finos",
+      title: "Alfinetes Finos",
+      category: "cacada",
+      act: 2,
+      giver: QUADRO_CANTOCLAVE,
+      description: "Cace os coristas armados com alfinetes na Cidadela e recolha os Alfinetes Finos.",
+      reward: "Colar de Rosários Pesado",
+    },
+    {
+      id: "mantos-do-coro",
+      title: "Mantos do Coro",
+      category: "cacada",
+      act: 2,
+      giver: QUADRO_CANTOCLAVE,
+      description: "Cace os coristas encapuzados na Cidadela e recolha os Mantos do Coro.",
+      reward: "Colar de Rosários Pesado",
+    },
+    {
+      id: "audiencia-final",
+      title: "Audiência Final",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CANTOCLAVE} (Segundo Sentinela)`,
+      description: "Siga as marcas deixadas perto de Cantoclave para encontrar o Segundo Sentinela.",
+      reward: "Vínculo Reserva",
+    },
+    {
+      id: "a-mae-lamentosa",
+      title: "A Mãe Lamentosa",
+      category: "grande-cacada",
+      act: 2,
+      giver: QUADRO_CANTOCLAVE,
+      description: "Siga o rastro de gosma até a criatura que lamenta n'O Rochedo e derrote-a.",
+      reward: "Colar de Rosários Pesado",
+    },
+    {
+      id: "alivio-para-os-feridos",
+      title: "Alívio para os Feridos",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CANTOCLAVE} (Sherma)`,
+      description: "Procure o peregrino Sherma e descubra onde ele está.",
+      reward: "Fragmento de Carretel",
+    },
+    {
+      id: "dor-angustia-e-miseria",
+      title: "Dor, Angústia e Miséria",
+      category: "auxilio",
+      act: 3,
+      giver: `${QUADRO_CANTOCLAVE} (Trobbio Atormentado)`,
+      description: "Volte ao palco da Cidadela, ao lado das Câmaras Sussurrantes.",
+      reward: "Espelho Sombrio",
+    },
+  ],
+
+  "canais-pestilentos": [
+    {
+      id: "banquete-da-prole",
+      title: "Banquete da Prole",
+      category: "cacada",
+      act: 2,
+      giver: "Caçadora",
+      description:
+        "Use ferramentas para conseguir órgãos queimados, retalhados e espetados para a Caçadora. Se ela só for encontrada no Ato 3, este desejo é trocado por «Banquete do Pequeno».",
+      reward: "Garralonga",
+    },
+    {
+      id: "passagem-da-era",
+      title: "Testemunha: Passagem da Era",
+      category: "testemunha",
+      act: 3,
+      giver: "Senhor Cogumelo",
+      description: "Encontre o Senhor Cogumelo várias vezes, em diferentes lugares de Fiarlongo.",
+      reward: "Passagem da Era",
+    },
+  ],
+};

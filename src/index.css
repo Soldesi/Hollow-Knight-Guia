@@ -309,6 +309,19 @@ body {
   border-radius: 6px;
 }
 
+/* NPC com várias imagens (ex.: Estátuas Mecânicas): lado a lado, o quadro cresce na largura */
+.npc-image-wrap.npc-image-wrap--multi {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 100%;
+  gap: 8px;
+}
+.npc-image-wrap.npc-image-wrap--multi img {
+  width: 140px;
+  min-width: 0;
+  flex: 0 1 140px;
+}
+
 .npc-boss-wrap {
   flex: 0 0 140px;
   width: 180px;
@@ -961,6 +974,14 @@ body {
   display: block !important;
 }
 
+/* item com várias imagens (ex.: Orbevolts): lado a lado, o quadro cresce na largura */
+.items-modal .item-image-wrap.item-image-wrap--multi,
+.modal-panel.items-modal .item-image-wrap.item-image-wrap--multi {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  gap: 8px;
+}
+
 
 
  /* =============================
@@ -1408,3 +1429,28 @@ body {
   .secondary-box { margin-top: 6px !important; }
 }
 /* end of file */
+/* ícone do botão "Mapa da Área" */
+.area-map-icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* PC: botões da área no mesmo arranjo do celular (mobile-nav.css):
+   Bosses / NPCs / Itens / Desejos lado a lado com a mesma largura,
+   e "Mapa da Área" ocupando a linha de baixo inteira. */
+@media (min-width: 1101px) {
+  .area-actions {
+    flex-wrap: wrap;
+    gap: 10px !important;
+  }
+
+  .area-actions .btn-base {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .area-actions .area-map-btn {
+    flex: 1 0 100%;
+    margin-left: 0 !important;
+  }
+}

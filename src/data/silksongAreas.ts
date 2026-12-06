@@ -1,5 +1,6 @@
 import type { Area } from "../types";
 import { SILKSONG_ITEMS, type SilksongItem } from "./silksongItems";
+import { SILKSONG_WISHES } from "./silksongWishes";
 
 // Centraliza os caminhos das imagens. Os identificadores devem estar em minúsculas,
 // sem acentos e com hífens no lugar dos espaços.
@@ -97,7 +98,15 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       "O Vale dos Ossos é um pequeno povoado de peregrinos construído sobre uma formação de ossos e carapaças. Seus moradores chegaram a Fiarlongo em busca da Cidadela, mas muitos partiram ou desapareceram durante a jornada.",
       "O local funciona como um ponto seguro no começo da aventura: há comerciantes, um mural de desejos e acesso à Via Campanária.",
     ],
-    bosses: [],
+    bosses: [
+      {
+        name: "Tiranocrânio",
+        image: SILKSONG_IMAGES.boss("tiranocranio"),
+        spoiler: "Só leia depois de derrotar o primeiro chefe da Medula.",
+        description:
+          "O Tiranocrânio aparece inesperadamente no Vale dos Ossos durante o Ato 1, invadindo a vila e causando destruição. Durante o ataque, a criatura investe contra os habitantes e destrói o banco local, dando início a um confronto contra Hornet."
+      },
+    ],
     npcs: [
       {
         name: "Pebb",
@@ -967,6 +976,11 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     npcs: [{
       name: "Estátuas Mecânicas",
       image: SILKSONG_IMAGES.npc("estatuas-mecanicas"),
+      images: [
+        SILKSONG_IMAGES.npc("estatuas-mecanicas"),
+        SILKSONG_IMAGES.npc("estatuas-mecanicas-2"),
+        SILKSONG_IMAGES.npc("estatuas-mecanicas-3"),
+      ],
       description:
         "As Estátuas Mecânicas ficam no centro do Mecanismo Vital e guardam as melodias necessárias para alcançar o topo da Cidadela. Elas entregam a Hornet as tarefas relacionadas às melodias do Arquiteto, do Guardião das Câmaras e do Condutor, além do objetivo de chegar à Coroa de Fiarlongo.",
     },
@@ -1318,7 +1332,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       }
     ],
     secondary: true,
-    parent: "gruta-musgosa",
+    parent: "vale-dos-ossos",
   },
   {
     id: "ninho-de-tecela-atla",
@@ -1712,11 +1726,13 @@ const AREA_MAP_FILES: Record<string, string> = {
 export const SILKSONG_AREAS: AreaWithImages[] = SILKSONG_AREAS_BASE.map((area) => {
   const mapFile = AREA_MAP_FILES[area.id];
   const items = SILKSONG_ITEMS[area.id];
+  const wishes = SILKSONG_WISHES[area.id];
 
   return {
     ...area,
     ...(mapFile ? { map: SILKSONG_IMAGES.map(mapFile) } : {}),
     ...(items ? { items } : {}),
+    ...(wishes ? { wishes } : {}),
   };
 });
 

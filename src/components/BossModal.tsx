@@ -1,10 +1,11 @@
 // src/components/BossModal.tsx
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { JSX } from "react";
 import type { Boss } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
 import { useBodyScrollLock } from "../utils/useBodyScrollLock";
 import ActTabs from "./ActTabs";
+import SpoilerCover from "./SpoilerCover";
 import { useActTabs } from "./actTabsHooks";
 import type { Act } from "../types";
 
@@ -34,6 +35,12 @@ export default function BossModal({
   const normalized: Boss[] = bosses.map((raw) => (typeof raw === "string" ? { name: raw } : raw));
   const tabs = useActTabs(normalized, getAct, open, baseAct);
   const safeIndex = Math.max(0, Math.min(startIndex, Math.max(0, normalized.length - 1)));
+
+  // cards com spoiler já revelados (zera sempre que o modal abre)
+  const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
+  useEffect(() => {
+    if (open) setRevealed(new Set());
+  }, [open]);
 
   // ref dos cards (sempre criado)
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -86,12 +93,21 @@ export default function BossModal({
               ? (Array.isArray(boss.description) ? boss.description : String(boss.description).split("\n\n"))
               : [];
 
+            const hidden = Boolean(boss.spoiler) && !revealed.has(i);
+
             return (
               <div
                 key={i}
                 ref={(el) => { cardRefs.current[i] = el; }}
-                className={`npc-card ${!tabs.enabled && i === safeIndex ? "npc-card-active" : ""}`}
+                className={`npc-card ${!tabs.enabled && i === safeIndex ? "npc-card-active" : ""} ${hidden ? "spoiler-card" : ""}`}
               >
+                {hidden && (
+                  <SpoilerCover
+                    text={boss.spoiler ?? ""}
+                    onReveal={() => setRevealed((r) => new Set(r).add(i))}
+                  />
+                )}
+                <div className="spoiler-card-body" aria-hidden={hidden || undefined} inert={hidden || undefined}>
                 <div className="npc-image-wrap">
                   {boss.image ? (
                     <img
@@ -123,6 +139,7 @@ export default function BossModal({
                       <p style={{ color: "var(--muted)" }}>(Descrição não disponível)</p>
                     )}
                   </div>
+                </div>
                 </div>
               </div>
             );

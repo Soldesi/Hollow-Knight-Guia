@@ -9,6 +9,7 @@ import BossModal from "./BossModal";
 import NPCModal from "./NPCModal";
 import { placeholderSrc } from "../utils/placeholder";
 import ItemsModal from "./ItensModal";
+import DesejosModal from "./DesejosModal";
 import AbilityModal from "./AbilityModal";
 import MapModal from "./ModalMap";
 import ActTabs from "./ActTabs";
@@ -54,6 +55,9 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   // ITENS modal state
   const [itemsOpen, setItemsOpen] = useState(false);
 
+  // DESEJOS modal state (só Silksong)
+  const [wishesOpen, setWishesOpen] = useState(false);
+
   // HABILIDADES / MAGIAS
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [abilityStart, setAbilityStart] = useState(0);
@@ -79,6 +83,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setNpcOpen(false);
     setNpcStart(0);
     setItemsOpen(false);
+    setWishesOpen(false);
     setAbilityOpen(false);
     setAbilityStart(0);
     setActMapOpen(false);
@@ -97,6 +102,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   const bosses = area.bosses ?? [];
   const npcs = (area as any).npcs ?? []; // se tipou Area com npcs, remova o any
   const items = area.items ?? [];
+  const wishes = area.wishes ?? [];
 
   // Habilidades / magias (se o tipo Area não tiver abilities, usamos any)
   const abilities: Ability[] = (area as any).abilities ?? [];
@@ -345,6 +351,18 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
               Itens
             </button>
 
+            {showActs && (
+              <button
+                onClick={() => setWishesOpen(true)}
+                disabled={wishes.length === 0}
+                className="btn-base wishes-btn"
+                aria-disabled={wishes.length === 0}
+                title="Abrir desejos (missões) da área"
+              >
+                Desejos
+              </button>
+            )}
+
             {area.map && (
               <button
                 onClick={openAreaMap}
@@ -358,17 +376,13 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
                 title={`${area.name} — mapa`}
               >
                 Mapa da Área
-                <img
-                  src={mapIcon}
-                  alt="Ícone do mapa"
-                  style={{ width: "26px", height: "26px" }}
-                />
+                <img src={mapIcon} alt="Ícone do mapa" className="area-map-icon" />
               </button>
             )}
           </div>
 
           <div className="hint" style={{ marginTop: 18 }}>
-            Clique em <strong>Bosses</strong> para abrir o modal com imagens e informações. Use <strong>NPCs</strong> para ver personagens e diálogos da área. Use <strong>Itens</strong> para ver todos os itens que aparecem aqui.
+            Clique em <strong>Bosses</strong> para abrir o modal com imagens e informações. Use <strong>NPCs</strong> para ver personagens e diálogos da área. Use <strong>Itens</strong> para ver todos os itens que aparecem aqui.{showActs && <> Em <strong>Desejos</strong> ficam as missões que podem ser aceitas na área.</>}
           </div>
         </div>
       </section>
@@ -390,6 +404,8 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
         areaItemsMapSrc={(area as any)["mapItens"] ?? (area as any).mapItems ?? (area as any).map_itens ?? null}
         areaItemsMapTitle={`${area.name} — mapa dos itens`}
       />
+
+      <DesejosModal open={wishesOpen} wishes={wishes} onClose={() => setWishesOpen(false)} getAct={getAct} baseAct={baseAct} />
 
       {/* Ability modal - importado de ./AbilityModal.tsx */}
       <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} />

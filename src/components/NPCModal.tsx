@@ -64,15 +64,18 @@ export default function NPCModal({
           )}
           {tabs.visible.map(({ entry: npc, index: i }) => (
             <div key={i} className={`npc-card ${!tabs.enabled && i === safeIndex ? "npc-card-active" : ""}`}>
-              <div className="npc-image-wrap">
-                {npc?.image ? (
-                  <img
-                    src={npc.image}
-                    alt={npc?.name ?? "NPC"}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = placeholderSrc(npc?.name ?? "NPC", 320, 240);
-                    }}
-                  />
+              <div className={`npc-image-wrap${(npc?.images?.length ?? 0) > 1 ? " npc-image-wrap--multi" : ""}`}>
+                {npc?.images?.length || npc?.image ? (
+                  (npc.images?.length ? npc.images : [npc.image!]).map((src, k) => (
+                    <img
+                      key={k}
+                      src={src}
+                      alt={npc?.name ?? "NPC"}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = placeholderSrc(npc?.name ?? "NPC", 320, 240);
+                      }}
+                    />
+                  ))
                 ) : (
                   <div className="npc-placeholder">Sem imagem</div>
                 )}

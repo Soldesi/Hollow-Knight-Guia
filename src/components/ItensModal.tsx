@@ -106,21 +106,19 @@ export default function ItemsModal({
                   className="npc-card item-card"
                   style={{ display: "flex", gap: 12, marginBottom: 12 }}
                 >
-                  <div className="npc-image-wrap item-image-wrap" style={{ minWidth: 120 }}>
-                    {it.image ? (
+                  <div
+                    className={`npc-image-wrap item-image-wrap${(it.images?.length ?? 0) > 1 ? " item-image-wrap--multi" : ""}`}
+                    style={{ minWidth: 120 }}
+                  >
+                    {(it.images?.length ? it.images : [it.image ?? placeholder]).map((src, k) => (
                       <img
-                        src={it.image}
+                        key={k}
+                        src={src}
                         alt={it.title}
                         onError={(e) => ((e.currentTarget as HTMLImageElement).src = placeholder)}
                         style={{ width: 120, height: 90, objectFit: "cover", borderRadius: 6 }}
                       />
-                    ) : (
-                      <img
-                        src={placeholder}
-                        alt={it.title}
-                        style={{ width: 120, height: 90, objectFit: "cover", borderRadius: 6 }}
-                      />
-                    )}
+                    ))}
                   </div>
 
                   <div className="npc-info item-info" style={{ flex: 1 }}>
