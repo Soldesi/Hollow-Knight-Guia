@@ -46,6 +46,8 @@ export type Wish = {
   act: Act;                         // ato em que o desejo pode ser aceito
   giver?: string;                   // quem pede / onde é aceito
   image?: string;                   // opcional: substitui o ícone da categoria
+  itemImage?: string;               // opcional: imagem do item pedido, mostrada à direita do texto
+  itemName?: string;                // opcional: nome do item (legenda e texto alternativo da imagem)
   description?: string | string[];
   reward?: string;
   /** Se informado, o card fica escondido atrás de um aviso de spoiler. */
@@ -57,6 +59,7 @@ export type Ability = {
   name: string;
   description?: string | string[];
   image?: string;
+  act?: Act; // Silksong: se for posterior ao ato da área, o card fica escondido por spoiler
 };
 
 export type Area = {
@@ -71,6 +74,7 @@ export type Area = {
   items?: Item[];
   wishes?: Wish[];         // desejos (missões) aceitos na área — Silksong
   abilities?: Ability[];   // novas habilidades / magias da área
+  crests?: Ability[];      // brasões obtidos na área — Silksong
   secondary?: boolean;
   parent?: string;
 };

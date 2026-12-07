@@ -549,7 +549,8 @@ body {
   display: flex;
   gap: 8px;            /* ajuste para 6/8/12 conforme preferir */
   align-items: flex-start;
-  flex-wrap: nowrap;   /* mantém as colunas em uma linha */
+  flex-wrap: wrap;     /* Áreas secundárias / Habilidades / Brasões: a caixa que não couber desce para a linha de baixo */
+  row-gap: 14px;
 }
 
 /* --- Secondary areas block --- */

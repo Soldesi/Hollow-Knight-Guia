@@ -113,6 +113,20 @@ export default function DesejosModal({ open, wishes = [], onClose, getAct, baseA
                             </p>
                           )}
                         </div>
+                        {w.itemImage && (
+                          <figure className="wish-item-wrap">
+                            <img
+                              src={w.itemImage}
+                              alt={w.itemName ?? "Item do desejo"}
+                              onError={(e) => {
+                                const img = e.currentTarget as HTMLImageElement;
+                                img.onerror = null;
+                                img.src = placeholderSrc(w.itemName ?? "Item", 160, 160);
+                              }}
+                            />
+                            {w.itemName && <figcaption>{w.itemName}</figcaption>}
+                          </figure>
+                        )}
                       </div>
                     </div>
                   );

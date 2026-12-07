@@ -1,6 +1,7 @@
 import type { Area } from "../types";
 import { SILKSONG_ITEMS, type SilksongItem } from "./silksongItems";
 import { SILKSONG_WISHES } from "./silksongWishes";
+import { SILKSONG_ABILITIES, SILKSONG_CRESTS } from "./silksongAbilities";
 
 // Centraliza os caminhos das imagens. Os identificadores devem estar em minúsculas,
 // sem acentos e com hífens no lugar dos espaços.
@@ -1707,19 +1708,17 @@ const AREA_MAP_FILES: Record<string, string> = {
   "o-berco": "o-berco-mapa",
   "o-abismo": "o-abismo-mapa",
   "verdania": "verdania-mapa",
-  "capela-arruinada": "capela-arruinada-mapa",
   "necrosseo": "necrosseo-mapa",
   "ninho-de-tecela-atla": "ninho-de-tecela-atla-mapa",
-  "ninho-de-tecela-cindril": "campos-longinquos-mapa",
-  "ninho-de-tecela-karn": "covil-dos-vermes-mapa",
-  "ninho-de-tecela-murglin": "bilebrejo-mapa",
-  "ninho-de-tecela-absolom": "o-abismo-mapa",
+  "ninho-de-tecela-cindril": "ninho-de-tecela-cindril-mapa",
+  "ninho-de-tecela-karn": "ninho-de-tecela-karn-mapa",
+  "ninho-de-tecela-murglin": "ninho-de-tecela-murglin-mapa",
+  "ninho-de-tecela-absolom": "ninho-de-tecela-absolom-mapa",
   "capela-da-bruxa": "capela-da-bruxa-mapa",
-  "borda-dos-campos": "borda-dos-campos-mapa",
-  "cantoclave": "camaras-corais-mapa",
-  "torre-de-corais": "torre-de-corais-mapa",
+  "cantoclave": "cantoclave-mapa",
   "orgao-exaustor": "orgao-exaustor-mapa",
   "voltninho": "veio-brilhoso-mapa",
+  "torre-de-corais": "torre-de-corais-mapa",
   "aldeia-distante": "aldeia-distante-mapa",
 };
 
@@ -1727,12 +1726,16 @@ export const SILKSONG_AREAS: AreaWithImages[] = SILKSONG_AREAS_BASE.map((area) =
   const mapFile = AREA_MAP_FILES[area.id];
   const items = SILKSONG_ITEMS[area.id];
   const wishes = SILKSONG_WISHES[area.id];
+  const abilities = SILKSONG_ABILITIES[area.id];
+  const crests = SILKSONG_CRESTS[area.id];
 
   return {
     ...area,
     ...(mapFile ? { map: SILKSONG_IMAGES.map(mapFile) } : {}),
     ...(items ? { items } : {}),
     ...(wishes ? { wishes } : {}),
+    ...(abilities ? { abilities } : {}),
+    ...(crests ? { crests } : {}),
   };
 });
 

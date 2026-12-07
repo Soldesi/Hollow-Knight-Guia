@@ -2,7 +2,16 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Area, Ability } from "../types";
 import { getAreaAct, getEntryAct, type Act } from "../data/silksongActs";
-import { AREA_MAP_ACTS, SILKSONG_MAP_ICON, getActMapSrc } from "../data/silksongMaps";
+import {
+  AREA_ITEMS_MAPS,
+  AREA_MAP_ACTS,
+  ITEMS_MAP_VERSIONS,
+  SILKSONG_MAP_ICON,
+  getActMapSrc,
+  getItemsMapSrc,
+  itemsMapWarning,
+  type ItemsMapVersion,
+} from "../data/silksongMaps";
 import { AREAS } from "../data/areas";
 import { SILKSONG_AREAS } from "../data/silksongAreas";
 import BossModal from "./BossModal";
@@ -13,6 +22,7 @@ import DesejosModal from "./DesejosModal";
 import AbilityModal from "./AbilityModal";
 import MapModal from "./ModalMap";
 import ActTabs from "./ActTabs";
+import ItemsMapChoice from "./ItemsMapChoice";
 import { useActChoice } from "./actTabsHooks";
 import ActNotes, { type ActNote } from "./ActNotes";
 import "./act-notes.css";
@@ -62,8 +72,15 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [abilityStart, setAbilityStart] = useState(0);
 
+  // BRASÕES (Silksong) — mesmo modal das habilidades
+  const [crestOpen, setCrestOpen] = useState(false);
+  const [crestStart, setCrestStart] = useState(0);
+
   // MAPA com abas de Ato (só Silksong, quando a área tem mapas diferentes por ato)
   const [actMapOpen, setActMapOpen] = useState(false);
+
+  // ITENS-MAPA (Silksong): pop-up que escolhe entre o mapa dos Atos 1/2 e o do Ato 3
+  const [itemsMapChoiceOpen, setItemsMapChoiceOpen] = useState(false);
 
   const areaId = area?.id ?? "";
   const actOf = useCallback(
@@ -86,7 +103,10 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setWishesOpen(false);
     setAbilityOpen(false);
     setAbilityStart(0);
+    setCrestOpen(false);
+    setCrestStart(0);
     setActMapOpen(false);
+    setItemsMapChoiceOpen(false);
   }, [area?.id]);
 
   if (!area) {
@@ -106,6 +126,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
 
   // Habilidades / magias (se o tipo Area não tiver abilities, usamos any)
   const abilities: Ability[] = (area as any).abilities ?? [];
+  const crests: Ability[] = area.crests ?? [];
 
   // Encontra áreas secundárias cujo parent === area.id (nos dados do jogo certo: Silksong ou Hollow Knight)
   const gameAreas: Area[] = showActs ? SILKSONG_AREAS : AREAS;
@@ -161,6 +182,80 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setAbilityStart(0);
   }
 
+  function openCrestAt(index = 0) {
+    if (crests.length === 0) return;
+    setCrestStart(Math.max(0, Math.min(index, crests.length - 1)));
+    setCrestOpen(true);
+  }
+
+  /** Entrada de um ato posterior ao da área (Silksong): o card aparece borrado. */
+  function isSpoiler(ab: Ability): boolean {
+    return baseAct !== undefined && ab.act !== undefined && ab.act > baseAct;
+  }
+
+  /** Caixa de cards (Habilidades / Brasões) embaixo da imagem, igual à das áreas secundárias. */
+  function renderAbilityBox(title: string, list: Ability[], onOpen: (index: number) => void) {
+    if (list.length === 0) return null;
+    return (
+      <div className="secondary-box">
+        <div className="secondary-title">
+          <strong>{title}</strong>
+        </div>
+
+        <div className="secondary-list">
+          {list.map((ab, i) => {
+            const spoiler = isSpoiler(ab);
+            return (
+              <button
+                key={ab.id ?? `${ab.name}-${i}`}
+                className={`secondary-card compact ability-card ${spoiler ? "ability-card--spoiler" : ""}`}
+                onClick={() => onOpen(i)}
+                title={spoiler ? `Contém spoiler do Ato ${ab.act}` : ab.name}
+              >
+                <img
+                  src={ab.image}
+                  alt={spoiler ? "" : ab.name}
+                  className="secondary-thumb ability-thumb"
+                  onError={(e) => {
+                    const img = e.currentTarget as HTMLImageElement;
+                    img.onerror = null;
+                    img.src = placeholderSrc(ab.name, 120, 120);
+                  }}
+                />
+                <div className="secondary-meta">
+                  <div className="secondary-name">{spoiler ? `Spoiler · Ato ${ab.act}` : ab.name}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- ITENS-MAPA (Silksong) ---------- */
+  const itemsMapVersions: ItemsMapVersion[] =
+    showActs && area.map ? AREA_ITEMS_MAPS[area.id] ?? [] : [];
+
+  function showItemsMap(version: ItemsMapVersion) {
+    setItemsMapChoiceOpen(false);
+    if (!area?.map) return;
+    onOpenMap?.(
+      getItemsMapSrc(area.map, version),
+      `${area.name} — mapa dos itens (${ITEMS_MAP_VERSIONS[version].label})`,
+    );
+  }
+
+  function openItemsMap() {
+    // uma versão só e sem spoiler: abre direto; senão, pergunta qual versão mostrar
+    const [only] = itemsMapVersions;
+    if (itemsMapVersions.length === 1 && !itemsMapWarning(only, baseAct ?? 1)) {
+      showItemsMap(only);
+      return;
+    }
+    setItemsMapChoiceOpen(true);
+  }
+
   /* ---------- MAP handler ---------- */
   function openAreaMap() {
     if (hasActMaps) {
@@ -186,7 +281,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
           />
 
           {/* Container que agrupa Áreas secundárias e Habilidades lado a lado */}
-          {(secondaryAreas.length > 0 || abilities.length > 0) && (
+          {(secondaryAreas.length > 0 || abilities.length > 0 || crests.length > 0) && (
             <div
               className="secondary-row"
               style={{
@@ -240,37 +335,11 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
                   </div>
                 )}
 
-                {/* Habilidades / Magias */}
-                {abilities.length > 0 && (
-                  <div className="secondary-box">
-                    <div className="secondary-title">
-                      <strong>Habilidades / Magias</strong>
-                    </div>
+                {/* Habilidades / Magias (Silksong: Habilidades) */}
+                {renderAbilityBox(showActs ? "Habilidades" : "Habilidades / Magias", abilities, openAbilityAt)}
 
-                    <div className="secondary-list">
-                      {abilities.map((ab, i) => (
-                        <button
-                          key={ab.id ?? `${ab.name}-${i}`}
-                          className="secondary-card compact ability-card"
-                          onClick={() => openAbilityAt(i)}
-                          title={ab.name}
-                        >
-                          <img
-                            src={ab.image}
-                            alt={ab.name}
-                            className="secondary-thumb ability-thumb"
-                            onError={(e) =>
-                              (e.currentTarget as HTMLImageElement).src = placeholderSrc(ab.name, 120, 120)
-                            }
-                          />
-                          <div className="secondary-meta">
-                            <div className="secondary-name">{ab.name}</div>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                {/* Brasões (só Silksong) */}
+                {renderAbilityBox("Brasões", crests, openCrestAt)}
 
               </div>
             </div>
@@ -403,12 +472,23 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
         // pega vários formatos: "map-itens", "mapItems" ou "map_itens"
         areaItemsMapSrc={(area as any)["mapItens"] ?? (area as any).mapItems ?? (area as any).map_itens ?? null}
         areaItemsMapTitle={`${area.name} — mapa dos itens`}
+        onOpenItemsMap={itemsMapVersions.length > 0 ? openItemsMap : undefined}
+      />
+
+      <ItemsMapChoice
+        open={itemsMapChoiceOpen}
+        versions={itemsMapVersions}
+        baseAct={baseAct ?? 1}
+        onChoose={showItemsMap}
+        onClose={() => setItemsMapChoiceOpen(false)}
       />
 
       <DesejosModal open={wishesOpen} wishes={wishes} onClose={() => setWishesOpen(false)} getAct={getAct} baseAct={baseAct} />
 
       {/* Ability modal - importado de ./AbilityModal.tsx */}
-      <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} />
+      <AbilityModal open={abilityOpen} abilities={abilities} startIndex={abilityStart} onClose={closeAbility} baseAct={baseAct} />
+
+      <AbilityModal open={crestOpen} abilities={crests} startIndex={crestStart} onClose={() => setCrestOpen(false)} baseAct={baseAct} kind="Brasão" />
 
       {/* Mapa com abas de Ato (Silksong): .../<area>-mapa-ato1.png, -ato3.png ... */}
       {hasActMaps && area.map && (

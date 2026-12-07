@@ -14,12 +14,22 @@
 // por todos os desejos dela). Para um desejo com ícone próprio, use o campo `image` com wishImage().
 // Enquanto o arquivo não existir, o modal mostra um placeholder.
 //
-// Fonte: game-checklists.com (lista dos 53 desejos, com ato, local e recompensa), cruzada com
-// os nomes PT-BR já usados no restante do guia.
+// Item do desejo (opcional): imagem do item que é preciso pegar, mostrada à DIREITA do texto.
+// Coloque o arquivo em public/imagens/silksong/desejos/itens/<nome>.png e use:
+//   itemImage: wishItemImage("musgogaba"), itemName: "Musgogaba",
+// Para desejos com vários componentes, use uma única imagem composta/colagem, pois o modelo
+// atual aceita apenas um itemImage por desejo (ex.: ingredientes-grande-sabor).
+//
+// Fonte: game-checklists.com (lista dos desejos, atos e recompensas), cruzada com o inventário
+// em PT-BR e guias de requisitos para conferir os itens pedidos.
 import type { Wish, WishCategory } from "../types";
 
 export const wishImage = (fileName: string) =>
   `${import.meta.env.BASE_URL}imagens/silksong/desejos/${fileName}.png`;
+
+/** Imagem do item pedido por um desejo (aparece à direita do texto). */
+export const wishItemImage = (fileName: string) =>
+  `${import.meta.env.BASE_URL}imagens/silksong/desejos/itens/${fileName}.png`;
 
 /** Ordem e rótulo das categorias no modal. */
 export const WISH_CATEGORIES: { id: WishCategory; label: string }[] = [
@@ -55,6 +65,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Musgo Druida",
       description: "Colete 3 Musgogabas nas áreas cobertas de musgo e entregue-as ao Musgo Druida.",
       reward: "Olho do Druida",
+      itemImage: wishItemImage("musgogaba"),
+      itemName: "Musgogaba",
     },
     {
       id: "reparos-do-vale-dos-ossos",
@@ -78,8 +90,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "cacada",
       act: 1,
       giver: QUADRO_VALE,
-      description: "Cace peregrinos assombrados e recolha os Xales de Peregrino que eles deixam cair.",
+      description: "Cace peregrinos assombrados e recolha os Xales Velhos que eles deixam cair.",
       reward: "Colar de Rosários",
+      itemImage: wishItemImage("xale-velho"),
+      itemName: "Xale Velho",
     },
     {
       id: "escaraligneos-volateis",
@@ -87,8 +101,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "cacada",
       act: 1,
       giver: QUADRO_VALE,
-      description: "Encontre e derrote os Escaralígneos na Medula e recolha as Gemas de Sílex.",
+      description: "Encontre e derrote os Escaralígneos na Medula e recolha as Gemas Ígneas.",
       reward: "Medalhão Memorial",
+      itemImage: wishItemImage("gema-ignea"),
+      itemName: "Gema Ígnea",
     },
     {
       id: "as-pulgas-perdidas",
@@ -106,8 +122,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 1,
       giver: `${QUADRO_VALE} (moradores do povoado)`,
       spoiler: "Só leia depois de derrotar o primeiro chefe da Medula.",
-      description: "Derrote o Tiranocrânio, que voltou para atacar o Vale dos Ossos.",
+      description: "Derrote o Tiranocrânio e recolha o Fragmento de Coroa que ele deixa para concluir o desejo.",
       reward: "Colar de Rosários Pesado",
+      itemImage: wishItemImage("fragmento-de-coroa"),
+      itemName: "Fragmento de Coroa",
     },
     {
       id: "um-icone-de-esperanca",
@@ -127,8 +145,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "cacada",
       act: 1,
       giver: "Costureira",
-      description: "Cace os Hokers dos Campos Longínquos e recolha os Núcleos de Espinho.",
+      description: "Cace os Hokers dos Campos Longínquos e recolha as Fibras Medulares.",
       reward: "Manto do Errante",
+      itemImage: wishItemImage("fibra-medular"),
+      itemName: "Fibra Medular",
     },
   ],
 
@@ -150,6 +170,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Yarnaby",
       description: "Consiga Espinhos de Aço com Crull e Benjin, no Caminho dos Pecadores, e leve-os a Yarnaby.",
       reward: "Brasão da Bruxa",
+      itemImage: wishItemImage("espinhas-de-aco"),
+      itemName: "Espinhas de Aço",
     },
   ],
 
@@ -162,6 +184,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Grisradix",
       description: "Colete 6 Corações de Pólipo nas flores roxas de Cascomadeira e leve-os a Grisradix.",
       reward: "Bolsa de Pólipo",
+      itemImage: wishItemImage("coracao-de-polipo"),
+      itemName: "Coração de Pólipo",
     },
     {
       id: "rito-do-renascimento",
@@ -170,6 +194,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 2,
       giver: "Grisradix",
       description: "Prenda o Broto Retorcido.",
+      itemImage: wishItemImage("broto-retorcido"),
+      itemName: "Broto Retorcido",
     },
   ],
 
@@ -182,6 +208,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Mestre Alfineteiro Plinney",
       description: "Traga Óleo Pálido da Cidadela para o Mestre Alfineteiro.",
       reward: "Melhoria da Agulha",
+      itemImage: wishItemImage("oleo-palido"),
+      itemName: "Óleo Pálido",
     },
     {
       id: "restauracao-de-campanula",
@@ -199,6 +227,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: QUADRO_CAMPANULA,
       description: "Colete Sinos de Prata nos túneis de veios de sino acima e abaixo de Campânula.",
       reward: "Colar de Rosários",
+      itemImage: wishItemImage("sino-prateado"),
+      itemName: "Sino Prateado",
     },
     {
       id: "meu-mensageiro-desaparecido",
@@ -215,8 +245,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "cacada",
       act: 1,
       giver: `${QUADRO_CAMPANULA} (Creige)`,
-      description: "Cace os Corbiscos do Pântano Cinzento e recolha as peles deles.",
+      description: "Cace os Corbiscos do Pântano Cinzento e recolha os Andrajos que eles deixam.",
       reward: "Melhoria do Conjunto de Fabricação",
+      itemImage: wishItemImage("andrajo"),
+      itemName: "Andrajo",
     },
     {
       id: "gloria-de-campanula",
@@ -243,8 +275,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 2,
       giver: QUADRO_CAMPANULA,
       description:
-        "Siga as cascas trocadas e as marcas de garra até a Besta-alada Selvagem, nos Campos Longínquos, e derrote-a.",
+        "Siga as cascas trocadas e as marcas de garra até a Besta-alada Selvagem, nos Campos Longínquos. Derrote-a e recolha o Fragmento de Chifre.",
       reward: "Fragmento de Máscara",
+      itemImage: wishItemImage("fragmento-de-chifre"),
+      itemName: "Fragmento de Chifre",
     },
     {
       id: "fim-da-trilha",
@@ -264,6 +298,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       description:
         "Reúna os componentes para montar uma armadilha poderosa. Só aparece no fim do Ato 2, depois de cumprir vários outros requisitos.",
       reward: "Alma da Donzela, Alma do Eremita, Alma da Buscadora e Armadilheiro",
+      itemImage: wishItemImage("componentes-seda-e-alma"),
+      itemName: "Alma da Dama, Alma do Eremita, Alma de Colecionador e Aranhol",
     },
     {
       id: "coracoes-sombrios",
@@ -317,8 +353,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 3,
       giver: `${QUADRO_CAMPANULA} (Gilly)`,
       description:
-        "Encontre quem roubou a lembrança de Gilly, perto do Santuário do Sino entre as Docas Profundas e os Campos Longínquos.",
+        "Encontre quem roubou a lembrança de Gilly, perto do Santuário do Sino entre as Docas Profundas e os Campos Longínquos, e recupere o Camarada da Relva.",
       reward: "Fragmento de Máscara",
+      itemImage: wishItemImage("camarada-da-relva"),
+      itemName: "Camarada da Relva",
     },
     {
       id: "suprimentos-do-vale-dos-ossos",
@@ -328,6 +366,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue suprimentos a Flick, no Vale dos Ossos. ${ENTREGA_INFO}`,
       reward: "150 Rosários",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
     },
     {
       id: "suprimentos-do-descanso-do-peregrino",
@@ -337,6 +377,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue suprimentos a Mort, no Descanso do Peregrino. ${ENTREGA_INFO}`,
       reward: "180 Rosários",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
     },
     {
       id: "ovo-da-rainha",
@@ -346,6 +388,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue um frágil Ovo da Rainha a Styx, no Caminho dos Pecadores. ${ENTREGA_INFO}`,
       reward: "260 Rosários (290 no Ato 3)",
+      itemImage: wishItemImage("ovo-da-rainha"),
+      itemName: "Ovo da Rainha",
     },
     {
       id: "suprimentos-de-cantoclave",
@@ -355,6 +399,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue suprimentos à Zeladora, em Cantoclave. ${ENTREGA_INFO}`,
       reward: "360 Rosários (410 no Ato 3)",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
     },
     {
       id: "suprimentos-de-pulgatopia",
@@ -364,6 +410,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue suprimentos ao Mestre das Pulgas Mooshka, em Pulgatopia. ${ENTREGA_INFO}`,
       reward: "410 Rosários (480 no Ato 3)",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
     },
     {
       id: "laca-liquida",
@@ -373,6 +421,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue Laca Líquida ao Fabricante de Máscaras, no Monte Plumídio. ${ENTREGA_INFO}`,
       reward: "560 Rosários (650 no Ato 3)",
+      itemImage: wishItemImage("laca-liquida"),
+      itemName: "Laca Líquida",
     },
     {
       id: "suprimentos-do-acampamento",
@@ -382,6 +432,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: MENSAGEIROS,
       description: `Entregue suprimentos a Flick, no Acampamento dos Sobreviventes. ${ENTREGA_INFO}`,
       reward: "180 Rosários",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
     },
   ],
 
@@ -395,6 +447,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       description:
         "Colete Plásmio dos brotos na parte de baixo do Covil dos Vermes, usando um golpe com o Frasco da Agulha totalmente carregado.",
       reward: "Frasco de Plásmio",
+      itemImage: wishItemImage("plasmio"),
+      itemName: "Plásmio",
     },
     {
       id: "alquimia-avancada",
@@ -404,6 +458,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Alquimista Zylotol",
       description: "Colete Sangue Plasmificado das criaturas infectadas do Covil dos Vermes.",
       reward: "Glândula de Plásmio",
+      itemImage: wishItemImage("sangue-plasmificado"),
+      itemName: "Sangue Plasmificado",
     },
   ],
 
@@ -416,6 +472,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Crull e Benjin",
       description: "Cace as baratas de lama do Caminho dos Pecadores e recolha as vísceras delas.",
       reward: "Tachinhas",
+      itemImage: wishItemImage("visceras-de-barata"),
+      itemName: "Vísceras de Barata",
     },
   ],
 
@@ -441,8 +499,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 2,
       giver: "Mergwin, o Leal",
       description:
-        "Reúna os ingredientes pedidos (Ensopado de Musgogaba, Néctar Envelhecido, Bacon do Mensageiro, Noz-crosta e Larva de Lama em Conserva) e leve-os a Mergwin.",
+        "Reúna as cinco iguarias (Ensopado de Musgogaba, Néctar Ancestral, Naco de Entregador, Crostanha e Larva-do-Lodo em Conserva) e leve-as a Mergwin.",
       reward: "Óleo Pálido",
+      itemImage: wishItemImage("ingredientes-grande-sabor"),
+      itemName: "Cinco iguarias de Fiarlongo",
     },
   ],
 
@@ -490,6 +550,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: QUADRO_CANTOCLAVE,
       description: "Cace os coristas armados com alfinetes na Cidadela e recolha os Alfinetes Finos.",
       reward: "Colar de Rosários Pesado",
+      itemImage: wishItemImage("pino-fino"),
+      itemName: "Pino Fino",
     },
     {
       id: "mantos-do-coro",
@@ -499,6 +561,8 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: QUADRO_CANTOCLAVE,
       description: "Cace os coristas encapuzados na Cidadela e recolha os Mantos do Coro.",
       reward: "Colar de Rosários Pesado",
+      itemImage: wishItemImage("manto-de-cantico"),
+      itemName: "Manto de Cântico",
     },
     {
       id: "audiencia-final",
@@ -515,8 +579,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "grande-cacada",
       act: 2,
       giver: QUADRO_CANTOCLAVE,
-      description: "Siga o rastro de gosma até a criatura que lamenta n'O Rochedo e derrote-a.",
+      description: "Siga o rastro de gosma até a criatura que lamenta n'O Rochedo, derrote-a e recolha o Olho da Progenitora.",
       reward: "Colar de Rosários Pesado",
+      itemImage: wishItemImage("olho-da-progenitora"),
+      itemName: "Olho da Progenitora",
     },
     {
       id: "alivio-para-os-feridos",
@@ -546,8 +612,10 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 2,
       giver: "Caçadora",
       description:
-        "Use ferramentas para conseguir órgãos queimados, retalhados e espetados para a Caçadora. Se ela só for encontrada no Ato 3, este desejo é trocado por «Banquete do Pequeno».",
+        "Use ferramentas para conseguir Órgãos Salteados, Retalhados e Espetados para a Caçadora. Se ela só for encontrada no Ato 3, este desejo é trocado por «Banquete do Pequeno».",
       reward: "Garralonga",
+      itemImage: wishItemImage("orgaos-da-prole"),
+      itemName: "Órgãos Salteados, Retalhados e Espetados",
     },
     {
       id: "passagem-da-era",

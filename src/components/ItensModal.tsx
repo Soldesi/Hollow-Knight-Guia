@@ -19,6 +19,11 @@ type Props = {
   /** Mapa exclusivo que mostra os itens (campo map-itens / mapItems / map_itens) */
   areaItemsMapSrc?: string | null;
   areaItemsMapTitle?: string;
+  /**
+   * Se informado, o botão "Itens-mapa" chama esta função em vez de abrir `areaItemsMapSrc`
+   * (Silksong: abre o pop-up que escolhe entre o mapa dos Atos 1/2 e o do Ato 3).
+   */
+  onOpenItemsMap?: () => void;
   /** Se informado, mostra abas de Ato (usado no Silksong). */
   getAct?: (item: Item) => Act;
   /** Ato em que a área é acessada (abas anteriores somem; atos seguintes pedem confirmação). */
@@ -32,12 +37,14 @@ export default function ItemsModal({
   onOpenMap,
   areaItemsMapSrc = null,
   areaItemsMapTitle = "Mapa dos itens",
+  onOpenItemsMap,
   getAct,
   baseAct,
 }: Props): JSX.Element | null {
   // trava o scroll do body enquanto o modal estiver aberto
   useBodyScrollLock(open);
   const tabs = useActTabs(items, getAct, open, baseAct);
+  const hasItemsMap = Boolean(onOpenItemsMap || areaItemsMapSrc);
 
   // handler do Escape
   useEffect(() => {
@@ -67,10 +74,12 @@ export default function ItemsModal({
           <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
             <button
               className="btn-base"
-              onClick={() => onOpenMap?.(areaItemsMapSrc ?? null, areaItemsMapTitle)}
-              title={areaItemsMapSrc ? "Abrir mapa dos itens" : "Mapa dos itens não disponível"}
-              aria-disabled={!areaItemsMapSrc}
-              disabled={!areaItemsMapSrc}
+              onClick={() =>
+                onOpenItemsMap ? onOpenItemsMap() : onOpenMap?.(areaItemsMapSrc ?? null, areaItemsMapTitle)
+              }
+              title={hasItemsMap ? "Abrir mapa dos itens" : "Mapa dos itens não disponível"}
+              aria-disabled={!hasItemsMap}
+              disabled={!hasItemsMap}
               style={{ padding: "6px 10px", marginRight: 28, marginTop: -4 }}
             >
               Itens-mapa

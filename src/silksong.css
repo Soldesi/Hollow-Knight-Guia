@@ -398,6 +398,52 @@ body.silksong-theme .spoiler-confirm {
   color: #fff;
 }
 
+/* ---------- pop-up do Itens-mapa (escolha Ato 1/2 ou Ato 3) ---------- */
+body.silksong-theme .items-map-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+body.silksong-theme .items-map-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--ss-line-strong);
+  border-radius: 10px;
+  background: var(--ss-glass);
+  color: var(--ss-accent);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.silksong-theme .items-map-option:hover,
+body.silksong-theme .items-map-option:focus-visible {
+  background: rgba(216, 168, 74, 0.14);
+  border-color: var(--ss-gold);
+}
+
+body.silksong-theme .items-map-option-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ss-gold);
+}
+
+body.silksong-theme .items-map-option-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ss-muted);
+}
+
+body.silksong-theme .items-map-option.has-spoiler .items-map-option-note {
+  color: #e7798b;
+}
+
 /* ---------- card de boss escondido por spoiler ---------- */
 .spoiler-card-body {
   display: contents;
@@ -528,10 +574,74 @@ body.silksong-theme .spoiler-confirm {
   border-radius: 8px;
 }
 
+/* imagem do item pedido pelo desejo (à direita do texto) */
+.wish-item-wrap {
+  flex: 0 0 100px;
+  width: 100px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+}
+
+.wish-item-wrap img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.wish-item-wrap figcaption {
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ss-gold, #d8a84a);
+}
+
 @media (max-width: 600px) {
   .wish-image-wrap {
     flex-basis: 56px;
     width: 56px;
     height: 56px;
   }
+
+  .wish-item-wrap {
+    flex-basis: 56px;
+    width: 56px;
+  }
+
+  .wish-item-wrap img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .wish-item-wrap figcaption {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Habilidades / Brasões de atos posteriores (spoiler) ---------- */
+.ability-card--spoiler .ability-thumb {
+  filter: blur(8px) brightness(0.7);
+}
+
+.ability-card--spoiler .secondary-name {
+  color: var(--ss-muted, #c9b9a6);
+  font-style: italic;
+}
+
+/* modal da habilidade escondido: espaço para o aviso */
+.boss-modal-content.ability-spoiler {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* rótulos dourados na descrição das Habilidades / Brasões (mesmo estilo dos Desejos) */
+.ability-tag {
+  color: var(--ss-gold, #d8a84a);
+  font-weight: 600;
 }
