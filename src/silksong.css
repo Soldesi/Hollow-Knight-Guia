@@ -600,7 +600,45 @@ body.silksong-theme .items-map-option.has-spoiler .items-map-option-note {
   color: var(--ss-gold, #d8a84a);
 }
 
+/* Desejos com vários itens: miniaturas pequenas à direita */
+.wish-items-thumbs {
+  flex: 0 0 160px;
+  width: 160px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-self: center;
+  gap: 6px;
+}
+
+.wish-items-thumbs li {
+  width: 60px;
+  height: 60px;
+}
+
+.wish-items-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 @media (max-width: 600px) {
+  .wish-items-thumbs {
+    flex-basis: 80px;
+    width: 80px;
+    gap: 4px;
+  }
+
+  .wish-items-thumbs li {
+    width: 36px;
+    height: 36px;
+  }
+
   .wish-image-wrap {
     flex-basis: 56px;
     width: 56px;

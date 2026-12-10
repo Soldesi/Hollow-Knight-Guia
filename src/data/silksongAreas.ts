@@ -841,6 +841,41 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     ],
   },
   {
+    id: "mecanismo-vital",
+    name: "Mecanismo Vital",
+    image: SILKSONG_IMAGES.area("mecanismo-vital"),
+    description: [
+      "O Mecanismo Vital é o coração mecânico da Cidadela, construído e mantido pelos Arquitetos. Suas engrenagens movimentam estruturas essenciais da cidade e controlam o elevador que leva ao Berço.",
+      "Para alcançar o centro, Hornet precisa derrotar os Dançarinos Mecânicos. Mais adiante, um mecanismo e um enigma permitem aprender a Melodia do Arquiteto. Quando as três melodias da Cidadela são reunidas, o elevador para o Berço pode ser ativado.",
+    ],
+    bosses: [
+      {
+        name: "Dançarinos Mecânicos",
+        image: SILKSONG_IMAGES.boss("dancarinos-mecanicos"),
+        description:
+          "Os Dançarinos Mecânicos são um par de autômatos que protegem o Mecanismo Vital.\n\nOs dois projetam linhas luminosas e avançam por elas em investidas coordenadas.",
+      },
+    ],
+    npcs: [{
+      name: "Estátuas Mecânicas",
+      image: SILKSONG_IMAGES.npc("estatuas-mecanicas"),
+      images: [
+        SILKSONG_IMAGES.npc("estatuas-mecanicas"),
+        SILKSONG_IMAGES.npc("estatuas-mecanicas-2"),
+        SILKSONG_IMAGES.npc("estatuas-mecanicas-3"),
+      ],
+      description:
+        "As Estátuas Mecânicas ficam no centro do Mecanismo Vital e guardam as melodias necessárias para alcançar o topo da Cidadela. Elas entregam a Hornet as tarefas relacionadas às melodias do Arquiteto, do Sentinela das Câmaras e do Condutor, além do objetivo de chegar à Coroa de Fiarlongo.",
+    },
+    {
+      name: "Segundo Sentinela",
+      image: SILKSONG_IMAGES.npc("segundo-sentinela"),
+      description:
+        "O Segundo Sentinela é encontrado inicialmente desativado em uma câmara escondida do Mecanismo Vital. Depois de receber o Coração Mecânico, desperta e passa a patrulhar diferentes setores da Cidadela, antes do confronto opcional nos Salões Supremos.",
+    },
+    ],
+  },
+  {
     id: "camaras-sussurrantes",
     actNotes: [
       {
@@ -854,7 +889,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("camaras-sussurrantes"),
     description: [
       "As Câmaras Sussurrantes são os arquivos da Cidadela, um conjunto de salas que preserva registros, partituras e objetos ligados à história do reino. O silêncio dos corredores contrasta com os mecanismos e instrumentos que ainda funcionam em algumas câmaras.",
-      "O Guardião dos Arquivos Cardinius mantém parte do acervo, enquanto o palco de Trobbio ocupa outra seção da região. Para avançar na história, Hornet precisa recuperar um cilindro musical sagrado e aprender a melodia preservada nos arquivos.",
+      "O Sentinela das Câmaras Cardinius mantém parte do acervo, enquanto o palco de Trobbio ocupa outra seção da região. Para avançar na história, Hornet precisa recuperar um cilindro musical sagrado e aprender a melodia preservada nos arquivos.",
     ],
     bosses: [
       {
@@ -881,7 +916,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
         name: "Sentinela das Câmaras Cardinius",
         image: SILKSONG_IMAGES.npc("sentinela-das-camaras-cardinius"),
         description:
-          "Cardinius é o Guardião dos Arquivos das Câmaras Sussurrantes, responsável por preservar os registros e os conhecimentos reunidos pela Cidadela.\n\nEle negocia os Cilindros de Salmo encontrados por Hornet e pode reproduzir um cilindro sagrado para ensinar a Melodia do Guardião dos Arquivos.",
+          "Cardinius é o Sentinela das Câmaras Sussurrantes, responsável por preservar os registros e os conhecimentos reunidos pela Cidadela.\n\nEle negocia os Cilindros de Salmo encontrados por Hornet e pode reproduzir um cilindro sagrado para ensinar a Melodia do Sentinela das Câmaras.",
       },
       {
         name: "Garmond e Zaza",
@@ -955,41 +990,6 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       image: SILKSONG_IMAGES.npc("jubilana"),
       description:
         "Durante o desejo A Mercadora Perdida, Hornet procura Jubilana no Memorium depois que ela deixa Songclave para vasculhar os tesouros da Cidadela. Essa aparição registra sua participação específica na missão de resgate, diferente de sua função habitual como comerciante.",
-    },
-    ],
-  },
-  {
-    id: "mecanismo-vital",
-    name: "Mecanismo Vital",
-    image: SILKSONG_IMAGES.area("mecanismo-vital"),
-    description: [
-      "O Mecanismo Vital é o coração mecânico da Cidadela, construído e mantido pelos Arquitetos. Suas engrenagens movimentam estruturas essenciais da cidade e controlam o elevador que leva ao Berço.",
-      "Para alcançar o centro, Hornet precisa derrotar os Dançarinos Mecânicos. Mais adiante, um mecanismo e um enigma permitem aprender a Melodia do Arquiteto. Quando as três melodias da Cidadela são reunidas, o elevador para o Berço pode ser ativado.",
-    ],
-    bosses: [
-      {
-        name: "Dançarinos Mecânicos",
-        image: SILKSONG_IMAGES.boss("dancarinos-mecanicos"),
-        description:
-          "Os Dançarinos Mecânicos são um par de autômatos que protegem o Mecanismo Vital.\n\nOs dois projetam linhas luminosas e avançam por elas em investidas coordenadas.",
-      },
-    ],
-    npcs: [{
-      name: "Estátuas Mecânicas",
-      image: SILKSONG_IMAGES.npc("estatuas-mecanicas"),
-      images: [
-        SILKSONG_IMAGES.npc("estatuas-mecanicas"),
-        SILKSONG_IMAGES.npc("estatuas-mecanicas-2"),
-        SILKSONG_IMAGES.npc("estatuas-mecanicas-3"),
-      ],
-      description:
-        "As Estátuas Mecânicas ficam no centro do Mecanismo Vital e guardam as melodias necessárias para alcançar o topo da Cidadela. Elas entregam a Hornet as tarefas relacionadas às melodias do Arquiteto, do Guardião das Câmaras e do Condutor, além do objetivo de chegar à Coroa de Fiarlongo.",
-    },
-    {
-      name: "Segundo Sentinela",
-      image: SILKSONG_IMAGES.npc("segundo-sentinela"),
-      description:
-        "O Segundo Sentinela é encontrado inicialmente desativado em uma câmara escondida do Mecanismo Vital. Depois de receber o Coração Mecânico, desperta e passa a patrulhar diferentes setores da Cidadela, antes do confronto opcional nos Salões Supremos.",
     },
     ],
   },
@@ -1114,6 +1114,31 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
         description:
           "Runt é uma cria menor da ninhada da Caçadora, encontrada nos Canais Pestilentos durante o terceiro ato caso o desejo Banquete da Ninhada não tenha sido concluído anteriormente. Ele pede alimentos para crescer e inicia o desejo Banquete do Pequeno.",
       }
+    ],
+  },
+  {
+    id: "ninho-de-tecela-atla",
+    name: "Ninho de Tecelã Atla",
+    image: SILKSONG_IMAGES.area("ninho-de-tecela-atla"),
+    description: [
+      "O Ninho de Tecelã Atla é um antigo abrigo das Tecelãs, escondido atrás de uma passagem na extremidade leste da Gruta Musgosa. A entrada é protegida por um mecanismo que reage ao Agulino.",
+      "O interior guarda relíquias e técnicas antigas da ordem. Em uma de suas câmaras, Hornet enfrenta duas Musgo-Mães; a vitória permite obter a ferramenta Teceleve e avançar em direção a outros segredos das Tecelãs.",
+    ],
+    bosses: [
+      {
+        name: "Musgo-Mães",
+        image: SILKSONG_IMAGES.boss("musgo-maes"),
+        description:
+          "As Musgo-Mães são duas versões da guardiã da Gruta Musgosa, encontradas juntas no interior do Ninho de Tecelã Atla.\n\nAs duas utilizam mergulhos rasantes e golpes contra o teto, que fazem cair estalactites sobre a arena.",
+      },
+    ],
+    npcs: [
+      {
+        name: "Eva",
+        image: SILKSONG_IMAGES.npc("eva"),
+        description:
+          "Eva é uma criatura artificial criada pelas Tecelãs a partir de runas e materiais de carapaça.\n\nAo interagir com Hornet, Eva revela informações sobre a natureza da protagonista e oferece melhorias relacionadas ao brasão e às técnicas de combate.",
+      },
     ],
   },
   {
@@ -1334,33 +1359,6 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     ],
     secondary: true,
     parent: "vale-dos-ossos",
-  },
-  {
-    id: "ninho-de-tecela-atla",
-    name: "Ninho de Tecelã Atla",
-    image: SILKSONG_IMAGES.area("ninho-de-tecela-atla"),
-    description: [
-      "O Ninho de Tecelã Atla é um antigo abrigo das Tecelãs, escondido atrás de uma passagem na extremidade leste da Gruta Musgosa. A entrada é protegida por um mecanismo que reage ao Agulino.",
-      "O interior guarda relíquias e técnicas antigas da ordem. Em uma de suas câmaras, Hornet enfrenta duas Musgo-Mães; a vitória permite obter a ferramenta Teceleve e avançar em direção a outros segredos das Tecelãs.",
-    ],
-    bosses: [
-      {
-        name: "Musgo-Mães",
-        image: SILKSONG_IMAGES.boss("musgo-maes"),
-        description:
-          "As Musgo-Mães são duas versões da guardiã da Gruta Musgosa, encontradas juntas no interior do Ninho de Tecelã Atla.\n\nAs duas utilizam mergulhos rasantes e golpes contra o teto, que fazem cair estalactites sobre a arena.",
-      },
-    ],
-    npcs: [
-      {
-        name: "Eva",
-        image: SILKSONG_IMAGES.npc("eva"),
-        description:
-          "Eva é uma criatura artificial criada pelas Tecelãs a partir de runas e materiais de carapaça.\n\nAo interagir com Hornet, Eva revela informações sobre a natureza da protagonista e oferece melhorias relacionadas ao brasão e às técnicas de combate.",
-      },
-    ],
-    secondary: true,
-    parent: "gruta-musgosa",
   },
   {
     id: "ninho-de-tecela-cindril",

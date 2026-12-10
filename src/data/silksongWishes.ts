@@ -7,7 +7,7 @@
 //  - `act` é o ato em que o desejo pode ser aceito (as abas do modal usam esse valor).
 //  - `spoiler` (opcional) esconde o card atrás de um aviso, como nos bosses.
 //
-// Categorias (nomes do jogo em PT-BR): Auxílio, Coleta, Caçada, Grande Caçada, Doação, Entrega.
+// Categorias (nomes do jogo em PT-BR): Missão Principal (objetivos da história), Auxílio, Coleta, Caçada, Grande Caçada, Doação, Entrega.
 // Há ainda três desejos únicos: Aprendizado (Diário do Caçador), Testemunha e Aço (modo Alma de Aço).
 //
 // Imagens: public/imagens/silksong/desejos/<categoria>.png (um ícone por categoria, reaproveitado
@@ -17,12 +17,14 @@
 // Item do desejo (opcional): imagem do item que é preciso pegar, mostrada à DIREITA do texto.
 // Coloque o arquivo em public/imagens/silksong/desejos/itens/<nome>.png e use:
 //   itemImage: wishItemImage("musgogaba"), itemName: "Musgogaba",
-// Para desejos com vários componentes, use uma única imagem composta/colagem, pois o modelo
-// atual aceita apenas um itemImage por desejo (ex.: ingredientes-grande-sabor).
+// Para desejos com vários componentes, use `items` (lista de { name, image }): o card
+// mostra uma miniatura de cada item. As imagens desses itens ficam em
+// public/imagens/silksong/Itens/<nome>.png (as mesmas usadas no modal de Itens da área).
 //
 // Fonte: game-checklists.com (lista dos desejos, atos e recompensas), cruzada com o inventário
 // em PT-BR e guias de requisitos para conferir os itens pedidos.
-import type { Wish, WishCategory } from "../types";
+import type { Wish, WishCategory, WishItem } from "../types";
+import { itemImage } from "./silksongItems";
 
 export const wishImage = (fileName: string) =>
   `${import.meta.env.BASE_URL}imagens/silksong/desejos/${fileName}.png`;
@@ -33,6 +35,7 @@ export const wishItemImage = (fileName: string) =>
 
 /** Ordem e rótulo das categorias no modal. */
 export const WISH_CATEGORIES: { id: WishCategory; label: string }[] = [
+  { id: "principal", label: "Missão Principal" },
   { id: "auxilio", label: "Auxílio" },
   { id: "coleta", label: "Coleta" },
   { id: "cacada", label: "Caçada" },
@@ -50,6 +53,37 @@ const QUADRO_CANTOCLAVE = "Quadro de Desejos de Cantoclave";
 const MENSAGEIROS = "Mensageiros Tipp e Pill, em Campânula";
 const ENTREGA_INFO =
   "Pegue a carga com os mensageiros e leve até o destino sem deixá-la quebrar: cada golpe sofrido danifica a carga.";
+
+/** Iguarias do «Grande Sabor de Fiarlongo» (cada uma aparece nos Itens da área em que é obtida). */
+const IGUARIAS_GRANDE_SABOR: WishItem[] = [
+  { name: "Ensopado de Musgogaba", image: itemImage("ensopado-de-musgogaba") },
+  { name: "Néctar Ancestral", image: itemImage("nectar-ancestral") },
+  { name: "Naco de Entregador", image: itemImage("naco-de-entregador") },
+  { name: "Crostanha", image: itemImage("crostanha") },
+  { name: "Larva-do-Lodo em Conserva", image: itemImage("larva-do-lodo-em-conserva") },
+];
+
+/** Órgãos do «Banquete da Prole»: caem de inimigos orgânicos de qualquer área. */
+const ORGAOS_DA_PROLE: WishItem[] = [
+  { name: "Órgão Salteado (15)", image: itemImage("orgao-salteado") },
+  { name: "Órgão Retalhado (35)", image: itemImage("orgao-retalhado") },
+  { name: "Órgão Espetado (10)", image: itemImage("orgao-espetado") },
+];
+
+/** Melodias da Cidadela que formam a Melodia Tríplice. */
+const MELODIAS_DA_CIDADELA: WishItem[] = [
+  { name: "Melodia do Arquiteto", image: itemImage("melodia-do-arquiteto") },
+  { name: "Melodia do Sentinela das Câmaras", image: itemImage("melodia-do-sentinela-das-camaras") },
+  { name: "Melodia do Condutor", image: itemImage("melodia-do-condutor") },
+];
+
+/** Componentes do «Seda e Alma» (cada um aparece nos Itens da área em que é obtido). */
+const COMPONENTES_SEDA_E_ALMA: WishItem[] = [
+  { name: "Alma da Dama", image: itemImage("alma-da-dama") },
+  { name: "Alma do Eremita", image: itemImage("alma-do-eremita") },
+  { name: "Alma de Colecionador", image: itemImage("alma-de-colecionador") },
+  { name: "Aranhol", image: itemImage("armador-de-armadilhas") },
+];
 
 /** Imagem usada por um desejo: a própria (se houver) ou o ícone da categoria. */
 export const getWishImage = (wish: Wish): string => wish.image ?? wishImage(wish.category);
@@ -290,18 +324,6 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       reward: "Anel de Arremesso",
     },
     {
-      id: "seda-e-alma",
-      title: "Seda e Alma",
-      category: "auxilio",
-      act: 2,
-      giver: `${QUADRO_CAMPANULA} (ou a Zeladora, em Cantoclave)`,
-      description:
-        "Reúna os componentes para montar uma armadilha poderosa. Só aparece no fim do Ato 2, depois de cumprir vários outros requisitos.",
-      reward: "Alma da Donzela, Alma do Eremita, Alma da Buscadora e Armadilheiro",
-      itemImage: wishItemImage("componentes-seda-e-alma"),
-      itemName: "Alma da Dama, Alma do Eremita, Alma de Colecionador e Aranhol",
-    },
-    {
       id: "coracoes-sombrios",
       title: "Corações Sombrios",
       category: "cacada",
@@ -336,15 +358,6 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: QUADRO_CAMPANULA,
       description: "Procure o inseto aflito perto da Estação Via Campanária dos Degraus Devastados.",
       reward: "Memento Heroico",
-    },
-    {
-      id: "mais-rapido-de-fiarlongo",
-      title: "Corrida: Mais Rápido de Fiarlongo",
-      category: "auxilio",
-      act: 3,
-      giver: `${QUADRO_CAMPANULA} (ou o Mestre da Corrida Veloz, nos Campos Longínquos)`,
-      description: "Vença o Mestre da Corrida Veloz nas três corridas.",
-      reward: "Colar de Rosários, Fragmento de Fera, Fragmento de Máscara e Memento do Mestre da Corrida",
     },
     {
       id: "o-cacador-oculto",
@@ -501,8 +514,22 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       description:
         "Reúna as cinco iguarias (Ensopado de Musgogaba, Néctar Ancestral, Naco de Entregador, Crostanha e Larva-do-Lodo em Conserva) e leve-as a Mergwin.",
       reward: "Óleo Pálido",
-      itemImage: wishItemImage("ingredientes-grande-sabor"),
-      itemName: "Cinco iguarias de Fiarlongo",
+      items: IGUARIAS_GRANDE_SABOR,
+    },
+  ],
+
+  "mecanismo-vital": [
+    {
+      id: "melodia-triplice",
+      title: "Melodia Tríplice",
+      category: "principal",
+      act: 2,
+      giver: "Estátuas Mecânicas, no Mecanismo Vital",
+      description:
+        "Aprenda as três melodias guardadas pelas Estátuas Mecânicas (do Arquiteto, do Sentinela das Câmaras e do Condutor) e toque a Melodia Tríplice no elevador do Mecanismo Vital.",
+      reward: "Acesso ao Berço",
+      noIcon: true,
+      items: MELODIAS_DA_CIDADELA,
     },
   ],
 
@@ -602,6 +629,17 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       description: "Volte ao palco da Cidadela, ao lado das Câmaras Sussurrantes.",
       reward: "Espelho Sombrio",
     },
+    {
+      id: "seda-e-alma",
+      title: "Seda e Alma",
+      category: "auxilio",
+      act: 2,
+      giver: `${QUADRO_CANTOCLAVE} (Guardião)`,
+      description:
+        "Reúna a Alma da Dama, a Alma do Eremita, a Alma de Colecionador e o Aranhol e entregue-os ao Guardião para montar uma armadilha poderosa. Só aparece no fim do Ato 2, depois de cumprir vários outros requisitos.",
+      reward: "Armadilha montada pelo Guardião",
+      items: COMPONENTES_SEDA_E_ALMA,
+    },
   ],
 
   "canais-pestilentos": [
@@ -612,10 +650,9 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       act: 2,
       giver: "Caçadora",
       description:
-        "Use ferramentas para conseguir Órgãos Salteados, Retalhados e Espetados para a Caçadora. Se ela só for encontrada no Ato 3, este desejo é trocado por «Banquete do Pequeno».",
+        "Use ferramentas para conseguir 15 Órgãos Salteados, 35 Retalhados e 10 Espetados para a Caçadora: o golpe final precisa vir da ferramenta certa, e só inimigos orgânicos (como os peregrinos) deixam órgãos. Se ela só for encontrada no Ato 3, este desejo é trocado por «Banquete do Pequeno».",
       reward: "Garralonga",
-      itemImage: wishItemImage("orgaos-da-prole"),
-      itemName: "Órgãos Salteados, Retalhados e Espetados",
+      items: ORGAOS_DA_PROLE,
     },
     {
       id: "passagem-da-era",
@@ -625,6 +662,21 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Senhor Cogumelo",
       description: "Encontre o Senhor Cogumelo várias vezes, em diferentes lugares de Fiarlongo.",
       reward: "Passagem da Era",
+    },
+  ],
+
+  /* ------------------------------ ATO 3 ------------------------------ */
+  "borda-dos-campos": [
+    {
+      id: "mais-rapido-de-fiarlongo",
+      title: "Corrida: Mais Rápido de Fiarlongo",
+      category: "auxilio",
+      act: 3,
+      giver: "Mestre da Corrida Veloz",
+      image: wishImage("mais-rapido-de-fiarlongo"),
+      description:
+        "Fale com o Mestre da Corrida Veloz e vença-o em três corridas seguidas, cada uma com mais obstáculos e espinhos que a anterior. Depois de concluir o desejo, ele ainda oferece uma quarta corrida, que concede o Memento do Mestre da Corrida.",
+      reward: "Colar de Rosários (1ª corrida), Fragmento de Fera (2ª) e Fragmento de Máscara (3ª)",
     },
   ],
 };

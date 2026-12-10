@@ -20,7 +20,7 @@
 // um rótulo PT-BR oficial verificável nas referências consultadas.
 import type { Act, Item } from "../types";
 
-const itemImage = (fileName: string) =>
+export const itemImage = (fileName: string) =>
   `${import.meta.env.BASE_URL}imagens/silksong/Itens/${fileName}.png`;
 
 export type SilksongItem = Item & { image: string; act: Act };
@@ -106,6 +106,10 @@ const ferramenta = (
   description: `${what} ${how}`,
 });
 
+/** Iguaria pedida no desejo «Grande Sabor de Fiarlongo» (todas são do Ato 2). */
+const iguaria = (id: string, title: string, how: string): SilksongItem =>
+  ferramenta(id, title, 2, "Iguaria pedida no desejo «Grande Sabor de Fiarlongo».", how);
+
 /* =====================================================================
  * ITENS POR ÁREA (chave = id da área em silksongAreas.ts)
  * ===================================================================== */
@@ -169,6 +173,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Em um penhasco perto do grande fosso. Parta de Musgália e salte por cima do fosso.",
     ),
     medalhao(1, 1, "Recompensa por concluir o desejo «Escaralígneos Voláteis», no Vale dos Ossos."),
+    iguaria(
+      "ensopado-de-musgogaba",
+      "Ensopado de Musgogaba",
+      "Depois de aceitar o desejo, converse com o Musgo Druida, em Musgália, para recebê-lo.",
+    ),
   ],
 
   medula: [
@@ -223,7 +232,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Pena",
       1,
       "Permite atualizar os mapas com as novas áreas descobertas por Hornet.",
-      "Vendida por Shakra, na Medula, por 50 Rosários. Uma segunda pena roxa pode ser encontrada na sala de Trobbio, nas Câmaras Sussurrantes, no Ato 3.",
+      "Vendida por Shakra, na Medula, por 50 Rosários.",
     ),
     ferramenta(
       "pinos-de-banco",
@@ -565,6 +574,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Símbolo concedido em reconhecimento a um verdadeiro caçador.",
       "Complete todas as entradas do Diário do Caçador e converse com Nuu no Quase Lar.",
     ),
+    iguaria(
+      "nectar-ancestral",
+      "Néctar Ancestral",
+      "Compre de Creige, no Quase Lar, por 480 Rosários. Depois, desça ao porão da taverna e vença as ondas de inimigos para pegá-lo.",
+    ),
   ],
 
   campanula: [
@@ -618,6 +632,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Marca as estações de Ventrica no mapa.",
       "Após abrir a primeira Ventrica, peça os pinos a Shakra. Eles ficam disponíveis para compra por 80 Rosários em um encontro posterior.",
     ),
+    iguaria(
+      "naco-de-entregador",
+      "Naco de Entregador",
+      "Entrega feita pelos mensageiros Tipp e Pill, liberada depois de concluir os desejos dos irmãos. Tem tempo limitado, não permite usar as Vias Campanárias e estraga se Hornet sofrer dano.",
+    ),
     ferramenta(
       "chave-do-campalar",
       "Chave do Campalar",
@@ -661,13 +680,12 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Comprado de Frey por 490 Rosários depois de adquirir a Escrivaninha e entregar todos os Cilindros de Salmo a Cardinius.",
     ),
     ferramenta(
-      "prateleira-de-mementos",
-      "Prateleira de Mementos",
+      "alma-do-eremita",
+      "Alma do Eremita",
       2,
-      "Exibe os Mementos encontrados durante a jornada.",
-      "Já faz parte do Campalar quando Hornet recebe a chave da casa; no Ato 3, passa a exibir os Mementos coletados.",
+      "Componente do desejo «Seda e Alma».",
+      "Entregue pelo Eremita do Sino, que vive escondido abaixo da estação da Via Campanária de Campânula, atrás de uma parede que pode ser quebrada.",
     ),
-
   ],
 
   cascomadeira: [
@@ -815,6 +833,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Abre uma fechadura simples e se quebra após o uso.",
       "Derrubada por um Roachkeeper na parte nordeste do Caminho dos Pecadores.",
     ),
+    iguaria(
+      "larva-do-lodo-em-conserva",
+      "Larva-do-Lodo em Conserva",
+      "Na cozinha do alto do Caminho dos Pecadores: toque o gongo, vença o desafio de combate e derrote a Chef Desacreditada Lugoli. Exige o Manto de Plumídio.",
+    ),
   ],
 
   bilebrejo: [
@@ -864,6 +887,13 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Na sala escura e infestada ao norte do Órgão Exaustor. Saindo do Órgão, vá para a direita, depois para o norte e para a esquerda.",
     ),
     medalhao(18, 2, "Escondido em um cadáver. Quebre a parede ao sul do banco secreto de Groal."),
+    ferramenta(
+      "alma-de-colecionador",
+      "Alma de Colecionador",
+      2,
+      "Componente do desejo «Seda e Alma».",
+      "No corpo encontrado dentro de uma pequena casa-sino abandonada em Bilefúgio, um pouco à esquerda da arena de Groal, o Magnífico. Exige o Manto de Plumídio.",
+    ),
   ],
 
   "areias-de-karak": [
@@ -889,6 +919,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       3,
       "Lembrança gravada em pedra desgastada pela areia e pelo tempo.",
       "Alcance a área escondida no meio-oeste das Areias de Karak, toque o Agulino perto da estátua e derrote o Vigilante da Borda. Exige a Ascensão de Seda.",
+    ),
+    iguaria(
+      "crostanha",
+      "Crostanha",
+      "Logo acima da ligação com os Degraus Devastados, atrás de uma parede quebrável. Exige a Garra de Seda.",
     ),
   ],
 
@@ -916,6 +951,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "saloes-harmonicos",
       2,
       "Comece no Mecanismo Vital, desça e siga para a esquerda até um grupo de inimigos. Depois de derrotá-los, abra a porta à esquerda.",
+    ),
+    oleo(
+      1,
+      2,
+      "Ao fim de um quebra-cabeça de empurrar caixas indicado pelo Mestre Alfineteiro Plinney. Fica no mapa dos Salões Harmônicos, mas o acesso é pelas Câmaras Sussurrantes.",
     ),
     oleo(
       2,
@@ -981,14 +1021,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Expande e fortalece os efeitos do Agulino.",
       "Vendidas por Jubilana, em Cantoclave, por 320 Rosários, após concluir o desejo «A Mercadora Perdida».",
     ),
-    ferramenta(
-      "armador-de-armadilhas",
-      "Aranhol",
-      3,
-      "Deixa no chão uma runa de Seda que se inflama quando um inimigo encosta nela.",
-      "Recompensa do desejo «Seda e Alma». Se for entregue ao Guardião em Cantoclave, ela é removida e não pode ser recuperada.",
-    ),
-
     ferramenta(
       "chave-branca",
       "Chave Branca",
@@ -1106,11 +1138,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "No poço alto, ignore a passagem mais baixa à direita e pegue o poço acima dela. Siga para a direita até a sala grande, suba até a saída da esquerda e entre pela passagem secreta no teto. Exige Garra Aderente e Manto do Errante.",
     ),
-    oleo(
-      1,
-      2,
-      "Ao fim de um quebra-cabeça de empurrar caixas nas Câmaras Sussurrantes, indicado pelo Mestre Alfineteiro Plinney.",
-    ),
     ferramenta(
       "espelho-de-garra",
       "Espelho de Garra",
@@ -1124,6 +1151,20 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       3,
       "Versão melhorada, com dois espelhos e uma explosão mais forte.",
       "Derrote Trobbio Atormentado e conclua o desejo «Dor, Angústia e Miséria».",
+    ),
+    ferramenta(
+      "pena-vermelha",
+      "Pena Vermelha",
+      2,
+      "Variante cosmética da Pena: funciona igual e permite atualizar os mapas.",
+      "Na mesa da sala de Trobbio, nas Câmaras Sussurrantes, no Ato 2. Só aparece se Hornet ainda não tiver nenhuma Pena, ou seja, se não comprou a Pena de Shakra.",
+    ),
+    ferramenta(
+      "pena-roxa",
+      "Pena Roxa",
+      3,
+      "Variante cosmética da Pena: funciona igual e permite atualizar os mapas.",
+      "Na mesma sala de Trobbio, nas Câmaras Sussurrantes, depois de enfrentar Trobbio Atormentado no Ato 3. Só aparece se Hornet chegar ao Ato 3 sem nenhuma Pena (sem comprar a de Shakra e sem pegar a Pena Vermelha).",
     ),
     reliquia("cilindro", 4, 2, "Complete o trecho da superfície atrás de Cantoclave."),
     reliquia("cilindro", 5, 2, "No covil do Sentinela das Câmaras Cardinius."),
@@ -1141,7 +1182,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
 
     ferramenta(
-      "peca-de-coracao-mecanico-camaras",
+      "peca-de-coracao-mecanico",
       "Peça de Coração Mecânico",
       2,
       "Uma das três peças necessárias para montar o Coração Mecânico.",
@@ -1223,29 +1264,30 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
   ],
 
   memorium: [
-    pulga(
-      "memorium",
-      "Memorium",
-      1,
-      2,
-      "No norte do Memorium. É a Pulga Grande, que precisa ser derrotada para ser libertada.",
-    ),
+    {
+      ...pulga("memorium", "Memorium", 1, 2, "No norte do Memorium. Precisa ser derrotada para ser libertada."),
+      title: "Pulga Gigante — Memorium",
+      image: itemImage("pulga-gigante"),
+    },
     carretel(
       "memorium",
       2,
       "No poço mais largo do lado esquerdo. Atravesse a área cheia de espinhos e desça até um pouco abaixo da metade.",
     ),
-    ferramenta(
-      "orbevolts",
-      "Orbevolts",
-      2,
-      "Esferas elétricas que podem ser lançadas ou cravadas para liberar energia.",
-      "Encontrados no Memorium.",
-    ),
+    {
+      ...ferramenta(
+        "orbevolts",
+        "Orbevolts",
+        2,
+        "Esferas elétricas que podem ser lançadas ou cravadas para liberar energia.",
+        "Encontrados no Memorium.",
+      ),
+      images: [itemImage("orbevolts"), itemImage("orbevolts-2")],
+    },
     medalhao(15, 2, "No desafio das flores atiradoras, no terceiro andar do Memorium."),
 
     ferramenta(
-      "peca-de-coracao-mecanico-memorium",
+      "peca-de-coracao-mecanico",
       "Peça de Coração Mecânico",
       2,
       "Uma das três peças necessárias para montar o Coração Mecânico.",
@@ -1266,7 +1308,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "No fundo da região. Vá para a direita, desça mais, vença o inimigo, passe pelo portão e siga para a direita até o fim.",
     ),
-
     ferramenta(
       "coracao-mecanico",
       "Coração Mecânico",
@@ -1338,11 +1379,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "Saindo do banco mais à esquerda, vá para a esquerda, quebre a parede falsa, entre no pilar oco e suba até o topo. Exige Manto de Plumídio e Garra Aderente.",
     ),
-    mascara(
-      "monte-plumidio-2",
-      3,
-      "A partir do meio da montanha, suba até o topo da seção e entre na sala escondida. Vá para a direita, quebre a obstrução e entre pelo teto, usando os inimigos como apoio. Exige Manto de Plumídio, Garra de Seda, Garra Aderente e Impulso de Seda.",
-    ),
     ferramenta(
       "cristal-de-memoria",
       "Cristal da Memória",
@@ -1363,6 +1399,14 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "Reduz o tempo de carregamento do Ataque de Foco.",
       "Recompensa ligada à Alfinistra: derrote-a ao norte do Rochedo e conclua o desejo «Resolução Fatal».",
+    ),
+  ],
+
+  "veio-brilhoso": [
+    mascara(
+      "veio-brilhoso",
+      3,
+      "Vá para a direita, quebre a obstrução e entre pelo teto, usando os inimigos como apoio. Exige Manto de Plumídio, Garra de Seda, Garra Aderente e Impulso de Seda.",
     ),
   ],
 
@@ -1432,6 +1476,16 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
   ],
 
   /* ------------------------- ÁREAS SECUNDÁRIAS ------------------------- */
+  "capela-arruinada": [
+    ferramenta(
+      "alma-da-dama",
+      "Alma da Dama",
+      2,
+      "Componente do desejo «Seda e Alma».",
+      "Entregue pela Dama da Capela, na Capela Arruinada, depois de aceitar o desejo «Seda e Alma».",
+    ),
+  ],
+
   "ninho-de-tecela-atla": [
     mascara(
       "ninho-de-tecela-atla",
@@ -1451,6 +1505,13 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Dentro da decoração pendurada na sala das Mães-Musgo, no extremo oeste do ninho. Aparece depois de derrotar as duas Mães-Musgo.",
     ),
     reliquia("harpa", 1, 1, "A leste do poço do elevador do ninho."),
+    ferramenta(
+      "armador-de-armadilhas",
+      "Aranhol",
+      2,
+      "Deixa no chão uma runa de Seda que se inflama quando um inimigo se aproxima.",
+      "Pegue o elevador até o andar de baixo do ninho, escale a parede da direita no corredor acima e siga para a esquerda até o teto abobadado com água. Salte até a abertura escondida no teto, suba e vá para a direita: o Aranhol fica no fim do caminho. Exige Garra Aderente e Manto de Plumídio. Componente do desejo «Seda e Alma»: ao entregar o desejo, a ferramenta é removida e não pode ser recuperada.",
+    ),
   ],
 
   "ninho-de-tecela-cindril": [
@@ -1492,7 +1553,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     mascara(
       "borda-dos-campos",
       3,
-      "Recompensa por concluir o desejo «Mais Rápido de Fiarlongo»: vença o Mestre da Corrida Veloz nas três corridas. Exige Garra de Seda, Manto de Plumídio e Tornozeleiras Sedavelozes.",
+      "Recompensa por concluir o desejo «Mais Rápido de Fiarlongo»: vença o Mestre da Corrida Veloz nas três corridas. Ferramentas de velocidade, como as Tornozeleiras Sedavelozes, ficam bloqueadas durante as provas.",
     ),
   ],
 

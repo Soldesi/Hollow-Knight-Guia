@@ -28,6 +28,7 @@ export type Item = {
 };
 
 export type WishCategory =
+  | "principal"
   | "auxilio"
   | "coleta"
   | "cacada"
@@ -38,6 +39,12 @@ export type WishCategory =
   | "testemunha"
   | "aco";
 
+/** Um dos itens pedidos por um desejo com vários componentes. */
+export type WishItem = {
+  name: string;
+  image: string;
+};
+
 /** Desejo (missão secundária) do Silksong. */
 export type Wish = {
   id: string;
@@ -46,8 +53,10 @@ export type Wish = {
   act: Act;                         // ato em que o desejo pode ser aceito
   giver?: string;                   // quem pede / onde é aceito
   image?: string;                   // opcional: substitui o ícone da categoria
+  noIcon?: boolean;                 // opcional: não mostra imagem à esquerda do texto
   itemImage?: string;               // opcional: imagem do item pedido, mostrada à direita do texto
   itemName?: string;                // opcional: nome do item (legenda e texto alternativo da imagem)
+  items?: WishItem[];               // opcional: vários itens pedidos (miniaturas pequenas); substitui itemImage
   description?: string | string[];
   reward?: string;
   /** Se informado, o card fica escondido atrás de um aviso de spoiler. */

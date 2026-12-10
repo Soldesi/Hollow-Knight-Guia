@@ -84,17 +84,19 @@ export default function DesejosModal({ open, wishes = [], onClose, getAct, baseA
                         />
                       )}
                       <div className="spoiler-card-body" aria-hidden={hidden || undefined} inert={hidden || undefined}>
-                        <div className="wish-image-wrap">
-                          <img
-                            src={getWishImage(w)}
-                            alt={g.label}
-                            onError={(e) => {
-                              const img = e.currentTarget as HTMLImageElement;
-                              img.onerror = null;
-                              img.src = placeholderSrc(g.label, 160, 160);
-                            }}
-                          />
-                        </div>
+                        {!w.noIcon && (
+                          <div className="wish-image-wrap">
+                            <img
+                              src={getWishImage(w)}
+                              alt={g.label}
+                              onError={(e) => {
+                                const img = e.currentTarget as HTMLImageElement;
+                                img.onerror = null;
+                                img.src = placeholderSrc(g.label, 160, 160);
+                              }}
+                            />
+                          </div>
+                        )}
                         <div className="npc-info wish-info">
                           <h4 className="wish-title">{w.title}</h4>
                           {w.giver && (
@@ -113,7 +115,23 @@ export default function DesejosModal({ open, wishes = [], onClose, getAct, baseA
                             </p>
                           )}
                         </div>
-                        {w.itemImage && (
+                        {w.items && w.items.length > 0 ? (
+                          <ul className="wish-items-thumbs" aria-label="Itens pedidos">
+                            {w.items.map((it) => (
+                              <li key={it.name} title={it.name}>
+                                <img
+                                  src={it.image}
+                                  alt={it.name}
+                                  onError={(e) => {
+                                    const img = e.currentTarget as HTMLImageElement;
+                                    img.onerror = null;
+                                    img.src = placeholderSrc(it.name, 80, 80);
+                                  }}
+                                />
+                              </li>
+                            ))}
+                          </ul>
+                        ) : w.itemImage && (
                           <figure className="wish-item-wrap">
                             <img
                               src={w.itemImage}
