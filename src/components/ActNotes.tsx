@@ -2,6 +2,8 @@ import { useState } from "react";
 
 export type ActNote = {
     act: 2 | 3;
+    /** Texto do botão no lugar de "Ato N" (ex.: spoiler da história de uma expansão). */
+    label?: string;
     text: string[];
 };
 
@@ -11,30 +13,34 @@ type Props = {
 
 /**
  * Botões "Ato N" que revelam como o local muda em atos posteriores.
+ * Uma nota com `label` usa o mesmo esquema para outros spoilers (o botão mostra o rótulo).
  * Use com key={area.id} para fechar o painel ao trocar de área.
  */
 export default function ActNotes({ notes }: Props) {
-    const [openAct, setOpenAct] = useState<number | null>(null);
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     if (!notes || notes.length === 0) return null;
 
-    const current = notes.find((n) => n.act === openAct);
+    const current = openIndex !== null ? notes[openIndex] : undefined;
+    const onlyLabels = notes.every((n) => n.label);
 
     return (
         <div className="act-notes">
             <div className="act-notes-bar">
-                <span className="act-notes-label">Este local muda ao longo do jogo:</span>
-                <div className="act-notes-buttons" role="group" aria-label="Mudanças por ato">
-                    {notes.map((n) => (
+                <span className="act-notes-label">
+                    {onlyLabels ? "Este local tem spoilers:" : "Este local muda ao longo do jogo:"}
+                </span>
+                <div className="act-notes-buttons" role="group" aria-label="Spoilers do local">
+                    {notes.map((n, i) => (
                         <button
-                            key={n.act}
+                            key={i}
                             type="button"
-                            className={`act-note-btn${openAct === n.act ? " active" : ""}`}
-                            aria-expanded={openAct === n.act}
-                            aria-controls={`act-note-panel-${n.act}`}
-                            onClick={() => setOpenAct(openAct === n.act ? null : n.act)}
+                            className={`act-note-btn${openIndex === i ? " active" : ""}`}
+                            aria-expanded={openIndex === i}
+                            aria-controls={`act-note-panel-${i}`}
+                            onClick={() => setOpenIndex(openIndex === i ? null : i)}
                         >
-                            Ato {n.act}
+                            {n.label ?? `Ato ${n.act}`}
                         </button>
                     ))}
                 </div>
@@ -42,18 +48,22 @@ export default function ActNotes({ notes }: Props) {
 
             {current ? (
                 <div
-                    id={`act-note-panel-${current.act}`}
+                    id={`act-note-panel-${openIndex}`}
                     className="act-note-panel"
                     role="region"
-                    aria-label={`Ato ${current.act}`}
+                    aria-label={current.label ?? `Ato ${current.act}`}
                 >
-                    <div className="act-note-title">No Ato {current.act} (contém spoilers)</div>
+                    <div className="act-note-title">
+                        {current.label ?? `No Ato ${current.act}`} (contém spoilers)
+                    </div>
                     {current.text.map((paragraph, i) => (
                         <p key={i}>{paragraph}</p>
                     ))}
                 </div>
             ) : (
-                <div className="act-notes-hint">Toque em um ato para ler. Contém spoilers.</div>
+                <div className="act-notes-hint">
+                    {onlyLabels ? "Toque no botão para ler. Contém spoilers." : "Toque em um ato para ler. Contém spoilers."}
+                </div>
             )}
         </div>
     );

@@ -129,8 +129,8 @@ export default function App(): JSX.Element {
   onNext={goNext}
   onOpenMap={openMap}
   onOpenArea={(id) => {
-    // ativa a lista de secundárias e seleciona a área clicada
-    setShowSecondary(true);
+    // mostra a lista certa (secundárias ou principais) e seleciona a área clicada
+    setShowSecondary(secondaryAreas.some((a) => a.id === id));
     setSelectedId(id);
   }}
 />

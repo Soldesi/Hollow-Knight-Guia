@@ -205,6 +205,13 @@ export const SILKSONG_CRESTS: Record<string, Ability[]> = {
     ]),
   ],
 
+  "capela-da-bruxa": [
+    brasao("brasao-amaldicoado", "Brasão Amaldiçoado", 2, [
+      "Brasão imposto pela Flor Retorcida: enquanto estiver com ele, Hornet não pode usar ferramentas nem Habilidades de Seda.",
+      "Recebido na Capela da Bruxa, ao concluir o desejo «Rito do Renascimento», de Grisradix. Yarnaby remove a maldição no desejo «Operação Infestação», e o brasão vira o Brasão da Bruxa.",
+    ]),
+  ],
+
   necrosseo: [
     brasao("brasao-do-viajante", "Brasão do Viajante", 1, [
       "Ataques rápidos, curtos e precisos, com pequena chance de dano crítico triplo.",
@@ -239,6 +246,20 @@ export const SILKSONG_CRESTS: Record<string, Ability[]> = {
       "Os golpes viram ondas de energia à distância, e as Habilidades de Seda causam 40% a mais de dano. Ideal para jogar focado em habilidades.",
       "Encaixes: 3 brancos (máximo: + 2 azuis).",
       "No Ato 3, com o Impulso de Seda: na cabana dos Xamãs Caracóis, suba à passagem escondida acima da sala do conselho e quebre as paredes.",
+    ]),
+  ],
+
+  // Mar da Mágoa
+  "forte-dos-saqueadores": [
+    brasao("brasao-da-marinheira", "Brasão da Marinheira", 2, [
+      "Permite perfurar os inimigos e fazer cortes extras ao se soltar deles. O Vincular faz três curas rápidas de uma Máscara cada; na versão evoluída, cada cura também dá uma carga que fortalece um corte.",
+      "Faça o Vincular no corpo encontrado no topo do Forte dos Saqueadores. Para evoluí-lo, derrote o Capitão Sangrezul na Rocha Incubadora e faça o Vincular nele depois da batalha.",
+    ]),
+  ],
+  "rocha-incubadora": [
+    brasao("brasao-da-marinheira-evoluido", "Brasão da Marinheira Evoluído", 2, [
+      "Versão evoluída do Brasão da Marinheira: mantém a perfuração e os cortes extras ao se soltar dos inimigos, e cada uma das três curas rápidas do Vincular também dá uma carga que fortalece um corte.",
+      "Derrote o Capitão Sangrezul no topo da Rocha Incubadora e faça o Vincular nele depois da batalha.",
     ]),
   ],
 

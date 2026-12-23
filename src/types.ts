@@ -37,6 +37,7 @@ export type WishCategory =
   | "entrega"
   | "aprendizado"
   | "testemunha"
+  | "ritual"
   | "aco";
 
 /** Um dos itens pedidos por um desejo com vários componentes. */
@@ -85,5 +86,9 @@ export type Area = {
   abilities?: Ability[];   // novas habilidades / magias da área
   crests?: Ability[];      // brasões obtidos na área — Silksong
   secondary?: boolean;
+  /** Ilha da Baía de Fiarlongo (expansão Sea of Sorrow): aparece no modal "Ilhas" da área `parent`. */
+  island?: boolean;
+  /** Texto curto de como chegar ao local (mostrado no card do modal de Ilhas). */
+  access?: string;
   parent?: string;
 };

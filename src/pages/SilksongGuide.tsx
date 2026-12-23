@@ -4,15 +4,22 @@ import { Link } from "react-router-dom";
 import AreaList from "../components/AreaList";
 import AreaDetail from "../components/AreaDetail";
 import MapModal from "../components/ModalMap";
+import ActTabs from "../components/ActTabs";
+import { useActChoice } from "../components/actTabsHooks";
 import { SILKSONG_AREAS, SILKSONG_IMAGES } from "../data/silksongAreas";
+import { GENERAL_MAP_ACTS, getActMapSrc } from "../data/silksongMaps";
 import type { Area } from "../types";
 import "../silksong.css";
 
-// Os dados incluem áreas principais e áreas secundárias.
+// Os dados incluem áreas principais, áreas secundárias e as ilhas da Baía de Fiarlongo.
 type AreaWithHierarchy = Area & {
   secondary?: boolean;
+  island?: boolean;
   parent?: string;
 };
+
+/** Qual lista aparece à esquerda. As ilhas só entram pela Baía de Fiarlongo (modal "Ilhas"). */
+type ListMode = "principal" | "secundaria" | "ilhas";
 
 export default function SilksongGuide(): JSX.Element {
   useEffect(() => {
@@ -23,10 +30,13 @@ export default function SilksongGuide(): JSX.Element {
   }, []);
 
   const [query, setQuery] = useState<string>("");
-  const [showSecondary, setShowSecondary] = useState<boolean>(false);
+  const [listMode, setListMode] = useState<ListMode>("principal");
 
   const primaryAreas = useMemo(
-    () => (SILKSONG_AREAS as AreaWithHierarchy[]).filter((area) => area.secondary !== true),
+    () =>
+      (SILKSONG_AREAS as AreaWithHierarchy[]).filter(
+        (area) => area.secondary !== true && area.island !== true,
+      ),
     [],
   );
 
@@ -35,7 +45,13 @@ export default function SilksongGuide(): JSX.Element {
     [],
   );
 
-  const baseAreas = showSecondary ? secondaryAreas : primaryAreas;
+  const islandAreas = useMemo(
+    () => (SILKSONG_AREAS as AreaWithHierarchy[]).filter((area) => area.island === true),
+    [],
+  );
+
+  const baseAreas =
+    listMode === "secundaria" ? secondaryAreas : listMode === "ilhas" ? islandAreas : primaryAreas;
 
   const [selectedId, setSelectedId] = useState<string | null>(
     primaryAreas[0]?.id ?? null,
@@ -110,6 +126,17 @@ export default function SilksongGuide(): JSX.Element {
     setMapOpen(true);
   }
 
+  // MAPA GERAL com abas de Ato (Ato 2 e 3 pedem confirmação de spoiler, como nos mapas das áreas)
+  const [generalMapOpen, setGeneralMapOpen] = useState(false);
+  const generalMapChoice = useActChoice(GENERAL_MAP_ACTS, generalMapOpen, 1);
+  const generalMapBase = SILKSONG_IMAGES.map("mapa-geral");
+  // o mapa do Ato 2 vale para os Atos 1 e 2: a aba aparece como "Ato 1/2"
+  const generalMapLabel = (act: number) => (act === 2 ? "Ato 1/2" : `Ato ${act}`);
+  const generalMapTabs = {
+    ...generalMapChoice,
+    tabs: generalMapChoice.tabs.map((t) => ({ ...t, label: generalMapLabel(t.id) })),
+  };
+
   function closeMap() {
     setMapOpen(false);
     setMapSrc(null);
@@ -118,15 +145,20 @@ export default function SilksongGuide(): JSX.Element {
 
   function toggleSecondary() {
     setQuery("");
-    setShowSecondary((current) => !current);
+    // na lista de ilhas, o botão volta para as áreas principais
+    setListMode((current) => (current === "principal" ? "secundaria" : "principal"));
   }
 
-  function openSecondaryArea(areaId: string) {
-    const exists = secondaryAreas.some((area) => area.id === areaId);
-    if (!exists) return;
+  /** Abre uma área clicada no detalhe (área secundária, ilha ou a área principal das ilhas). */
+  function openArea(areaId: string) {
+    let mode: ListMode | null = null;
+    if (secondaryAreas.some((area) => area.id === areaId)) mode = "secundaria";
+    else if (islandAreas.some((area) => area.id === areaId)) mode = "ilhas";
+    else if (primaryAreas.some((area) => area.id === areaId)) mode = "principal";
+    if (!mode) return;
 
     setQuery("");
-    setShowSecondary(true);
+    setListMode(mode);
     setSelectedId(areaId);
   }
 
@@ -157,8 +189,10 @@ export default function SilksongGuide(): JSX.Element {
         onSelect={onSelect}
         onOpenMap={openMap}
         onToggleSecondary={toggleSecondary}
-        isSecondary={showSecondary}
-        generalMap={SILKSONG_IMAGES.map("mapa-geral")}
+        isSecondary={listMode === "secundaria"}
+        isIslands={listMode === "ilhas"}
+        generalMap={generalMapBase}
+        onOpenGeneralMap={() => setGeneralMapOpen(true)}
       />
 
       <AreaDetail
@@ -166,7 +200,7 @@ export default function SilksongGuide(): JSX.Element {
         onPrev={goPrev}
         onNext={goNext}
         onOpenMap={openMap}
-        onOpenArea={openSecondaryArea}
+        onOpenArea={openArea}
         showActs
       />
 
@@ -175,6 +209,14 @@ export default function SilksongGuide(): JSX.Element {
         src={mapSrc}
         title={mapTitle}
         onClose={closeMap}
+      />
+
+      <MapModal
+        open={generalMapOpen}
+        src={getActMapSrc(generalMapBase, generalMapChoice.act)}
+        title={`Mapa Geral (${generalMapLabel(generalMapChoice.act)})`}
+        onClose={() => setGeneralMapOpen(false)}
+        header={<ActTabs ui={generalMapTabs} />}
       />
     </div>
   );

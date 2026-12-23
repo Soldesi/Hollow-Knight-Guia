@@ -683,3 +683,229 @@ body.silksong-theme .items-map-option.has-spoiler .items-map-option-note {
   color: var(--ss-gold, #d8a84a);
   font-weight: 600;
 }
+/* ---------- Modal "Ilhas" (Baía de Fiarlongo — Sea of Sorrow) ---------- */
+.ilhas-modal-sub {
+  margin: 0 0 14px;
+  color: var(--ss-muted);
+}
+
+.ilhas-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.ilha-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  text-align: left;
+  border-radius: 10px;
+  background: var(--ss-glass-2);
+  border: 1px solid var(--ss-line);
+  color: inherit;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+
+.ilha-card:hover,
+.ilha-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--ss-line-strong);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.ilha-card.active {
+  border-color: var(--ss-gold);
+  box-shadow: 0 0 0 1px var(--ss-gold) inset;
+}
+
+.ilha-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #061122, #0b1b2b);
+  display: block;
+}
+
+.ilha-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ilha-name {
+  color: var(--ss-accent);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ilha-num {
+  color: var(--ss-gold);
+}
+
+.ilha-access {
+  color: var(--ss-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (max-width: 560px) {
+  .ilhas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Modal "Insetos de Linha" (Mansão Rompessal — Mar da Mágoa) ---------- */
+.boss-modal.items-modal.linheiros-modal {
+  width: min(1180px, 96%);
+  max-width: 1180px;
+}
+
+/* Legenda das iscas: um cartão por isca, com ícone e a cor da isca */
+.linheiros-lures {
+  list-style: none;
+  margin: -4px 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.linheiros-lures .linheiro-lure {
+  --lure: var(--ss-gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ss-glass-2);
+  border: 1px solid var(--ss-line);
+  border-left: 3px solid var(--lure);
+}
+.linheiros-lures .linheiro-lure--linhador { --lure: #6fb3d9; }
+.linheiros-lures .linheiro-lure--lava { --lure: #e0703a; }
+.linheiros-lures .linheiro-lure--sangue-vital { --lure: #f0a033; }
+
+.linheiro-lure-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: contain;
+}
+
+.linheiro-lure-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ss-muted);
+}
+
+.linheiro-lure-text strong {
+  font-size: 13.5px;
+}
+
+@media (max-width: 860px) {
+  .linheiros-lures { grid-template-columns: 1fr; }
+}
+
+/* até 5 por linha; menos colunas em telas menores */
+.linheiros-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 4px 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.linheiro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--ss-glass-2);
+  border: 1px solid var(--ss-line);
+}
+
+.linheiro-thumb {
+  width: 84px;
+  height: 84px;
+  align-self: center;
+  object-fit: contain;
+  border-radius: 8px;
+  background: transparent; /* igual aos bosses/NPCs: sem fundo atrás da imagem */
+  display: block;
+}
+
+.linheiro-name {
+  color: var(--ss-accent);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.linheiro-desc {
+  margin: 0;
+  color: var(--ss-muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+  flex: 1; /* empurra Local/Isca para o fim do card, alinhados entre os cards */
+}
+
+/* Local e Isca em destaque */
+.linheiro-tag {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ss-accent);
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: rgba(216, 168, 74, 0.10);
+  border-left: 3px solid var(--ss-gold);
+}
+
+.linheiro-tag-label {
+  display: block;
+  color: var(--ss-gold);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.linheiro-lure-note {
+  color: var(--ss-muted);
+}
+
+/* cor de cada isca (na legenda e no card) */
+.linheiro-lure--linhador { border-left-color: #6fb3d9; }
+.linheiro-lure--lava { border-left-color: #e0703a; }
+.linheiro-lure--sangue-vital { border-left-color: #f0a033; }
+.linheiro-lure--linhador .linheiro-tag-label,
+.linheiros-lures .linheiro-lure--linhador strong { color: #6fb3d9; }
+.linheiro-lure--lava .linheiro-tag-label,
+.linheiros-lures .linheiro-lure--lava strong { color: #e0703a; }
+.linheiro-lure--sangue-vital .linheiro-tag-label,
+.linheiros-lures .linheiro-lure--sangue-vital strong { color: #f0a033; }
+
+@media (max-width: 1000px) {
+  .linheiros-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .linheiros-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .linheiros-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .linheiros-grid { grid-template-columns: 1fr; }
+}

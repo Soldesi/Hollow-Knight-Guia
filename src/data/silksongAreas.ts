@@ -16,11 +16,21 @@ export const SILKSONG_IMAGES = {
   map: (fileName: string) => imagePath("mapas", fileName),
 };
 
+/** Seção das ilhas da Baía de Fiarlongo (card que abre o modal das ilhas).
+ *  Imagem própria em public/imagens/silksong/areas/marabaixo.png. */
+export const ISLANDS_SECTION = {
+  name: "Marabaixo",
+  image: SILKSONG_IMAGES.area("marabaixo"),
+};
+
 type WithImage<T> = T & { image: string };
 
 /** Texto extra de um local que muda conforme o ato (exibido por botão "Ato N"). */
 export type ActNote = {
   act: 2 | 3;
+  /** Texto do botão no lugar de "Ato N" — usado para spoilers que não dependem do ato
+   *  (ex.: o fim da história do Mar da Mágoa). */
+  label?: string;
   text: string[];
 };
 
@@ -557,6 +567,12 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
           "Os Grandes Mosquicórnios são duas criaturas enormes que bloqueiam a passagem nos Degraus Devastados, perto da rota para as Areias de Karak.\n\nEles atravessam a arena por túneis abertos nas paredes, no chão ou no teto, além de cuspirem conchas que ricocheteiam pelo cenário.",
       },
       {
+        name: "Última Juíza",
+        image: SILKSONG_IMAGES.boss("ultima-juiza"),
+        description:
+          "A Última Juíza é a guardiã que protege o Grande Portão, no topo dos Degraus Devastados. Só aceita o combate depois que Hornet toca os cinco Santuários dos Sinos.\n\nEla utiliza um turíbulo pesado como arma, golpeando o chão, lançando-o em arcos e girando-o para bloquear ferramentas.",
+      },
+      {
         name: "Garmond Perdido",
         image: SILKSONG_IMAGES.boss("garmond-perdido"),
         description:
@@ -699,16 +715,24 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
           "Groal, o Magnífico, é uma criatura poderosa que domina Bilefúgio, nas profundezas de Bilebrejo.\n\nGroal cospe projéteis ácidos, suga Hornet em direção à boca e utiliza uma armadilha de espinhos que balança sob a água.",
       }
     ],
-    npcs: [
-    ],
+    npcs: [],
   },
   {
     id: "areias-de-karak",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a Torre de Corais guarda uma memória do Rei Coral Khann, enfrentado no topo da torre depois de uma sequência de salas de combate.",
+          "Em uma área escondida no meio-oeste da região, alcançada com o Impulso de Seda, Hornet pode tocar o Agulino perto de uma estátua e enfrentar o Vigilante da Borda.",
+        ],
+      },
+    ],
     name: "Areias de Karak",
     image: SILKSONG_IMAGES.area("areias-de-karak"),
     description: [
       "As Areias de Karak são um deserto de coral que ocupa a parte oeste de Fiarlongo. A região já foi atravessada por um rio, mas a água desapareceu e deixou para trás formações ressecadas, tempestades de areia e ruínas da antiga Ordem de Karak.",
-      "A Torre de Corais fica nesta região e guarda os restos do Rei Coral Khann. Para chegar até ela, Hornet precisa abrir caminho contra o Mosquicórnio Furioso e obter a ferramenta Cortador de Conchas. As Areias também escondem Voltninho e o encontro com o Vigilante da Borda.",
+      "A entrada da região exige a Garra de Seda. A Torre de Corais fica nas Areias e guarda os restos do antigo rei de Karak; para chegar até ela, Hornet precisa vencer o Mosquicórnio Furioso, e em seu interior encontra a ferramenta Corta-concha. As Areias também escondem Voltninho, o ninho do Voltvyrm.",
     ],
     bosses: [
       {
@@ -724,8 +748,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
           "O Vigilante da Borda é um antigo guerreiro que protege os limites de seu domínio nas Areias de Karak.\n\nEle utiliza uma lâmina enorme em golpes aéreos, sequências de cortes frontais e ataques que começam com recuos para enganar Hornet.",
       }
     ],
-    npcs: [
-    ],
+    npcs: [],
   },
   {
     id: "grande-portao",
@@ -733,15 +756,9 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("grande-portao"),
     description: [
       "O Grande Portão é a entrada monumental da Cidadela. Ele separa os caminhos externos de Fiarlongo dos distritos internos e foi construído para controlar a chegada dos peregrinos.",
-      "A entrada principal é protegida pela Última Juíza. Depois de cumprir as condições necessárias e derrotá-la, Hornet consegue atravessar o portão e avançar para a Cidadela.",
+      "Hornet só chega aqui depois de derrotar a Última Juíza, no topo dos Degraus Devastados. Atravessar o portão marca o início do Ato 2 e a entrada na Cidadela.",
     ],
     bosses: [
-      {
-        name: "Última Juíza",
-        image: SILKSONG_IMAGES.boss("ultima-juiza"),
-        description:
-          "A Última Juíza é a guardiã que protege o Grande Portão, a entrada monumental da Cidadela.\n\nEla utiliza um turíbulo pesado como arma, golpeando o chão, lançando-o em arcos e girando-o para bloquear ferramentas.",
-      },
       {
         name: "Nyleth",
         image: SILKSONG_IMAGES.boss("nyleth"),
@@ -1116,6 +1133,53 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       }
     ],
   },
+  // Expansão Mar da Mágoa (Sea of Sorrow) — área principal das ilhas (as ilhas ficam no fim da lista,
+  // com `island: true` e `parent: "baia-de-fiarlongo"`).
+  {
+    id: "baia-de-fiarlongo",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, se a Baía ainda não tiver sido descoberta, o desejo «O Mar Esquecido», do mural de Campânula, indica o caminho até ela.",
+        ],
+      },
+    ],
+    name: "Baía de Fiarlongo",
+    image: SILKSONG_IMAGES.area("baia-de-fiarlongo"),
+    description: [
+      "A Baía de Fiarlongo é a cidade portuária do Marabaixo, castigada por tempestades, com docas de madeira e fortes armados com canhões. Tem bancos, a loja de Lulena, um mural de desejos e a Barqueira, que leva Hornet às ilhas avistadas pelas lunetas do mar.",
+      "O acesso abre a partir da metade do Ato 2: no extremo leste dos Dutos Pútridos, perto de Pulgatopia, quebre a parede escondida do Lago Pálido e examine os restos na capela à beira-mar.",
+    ],
+    bosses: [
+      {
+        name: "Capitão Sangrezul",
+        image: SILKSONG_IMAGES.boss("capitao-sangrezul"),
+        description:
+          "O Capitão Sangrezul é o líder dos piratas que dominam o mar da Baía de Fiarlongo e o responsável pela emboscada que leva Hornet até a cidade.\n\nO primeiro confronto acontece na própria Baía, quando Hornet retorna depois de recuperar o que lhe foi tomado. O capitão volta a enfrentá-la mais tarde, no fim da expansão.",
+      },
+    ],
+    npcs: [
+      {
+        name: "Lulena",
+        image: SILKSONG_IMAGES.npc("lulena"),
+        description:
+          "Lulena é a comerciante da Baía de Fiarlongo. Ela vende o mapa da Baía e os mapas de cada ilha, além de ferramentas e suprimentos como o Trextante, o Medalhão Memorial, a Chave Simples, Fragmentos e Colares de Rosários.",
+      },
+      {
+        name: "Barqueira",
+        image: SILKSONG_IMAGES.npc("barqueira"),
+        description:
+          "A Barqueira fica atracada no lado direito da cidade e leva Hornet de barco até as ilhas, cobrando Rosários por viagem.\n\nNo começo, só as Ilhas Gêmeas, a Enseada Mariscada e A Concha Salgada estão disponíveis. Novos destinos entram na lista à medida que Hornet avista outras ilhas pelas lunetas ou avança nos desejos da expansão.",
+      },
+      {
+        name: "Brack",
+        image: SILKSONG_IMAGES.npc("brack"),
+        description:
+          "Brack é um dos habitantes da Baía de Fiarlongo, encontrado na cidade portuária durante a passagem de Hornet pela região.",
+      },
+    ],
+  },
   {
     id: "ninho-de-tecela-atla",
     name: "Ninho de Tecelã Atla",
@@ -1218,11 +1282,20 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
   },
   {
     id: "verdania",
+    actNotes: [
+      {
+        act: 3,
+        text: [
+          "No Ato 3, a passagem no Lago dos Corbos se abre. Tocando a Elegia das Profundezas perto do Príncipe Verde, Hornet entra na memória da Verdânia Perdida, o reino em seu auge.",
+          "Na memória, Hornet enfrenta criaturas que representam a fauna e os antigos protetores do reino, como o Cervo-pálido, e por fim os Dançarinos do Trevo, que deixam o Coração Confluído, capaz de substituir um dos Corações Antigos. Depois dessa luta, a memória fica inacessível; colete os orbes antes.",
+        ],
+      },
+    ],
     name: "Verdânia",
     image: SILKSONG_IMAGES.area("verdania"),
     description: [
       "Verdânia é um reino em ruínas, escondido atrás de uma passagem no Lago dos Corbos. O lugar preserva vestígios de uma antiga civilização e guarda uma memória ligada ao Príncipe Verde.",
-      "Ao entrar na memória de Verdânia, Hornet enfrenta criaturas que representam a fauna e os antigos protetores do reino. A região é importante para reunir um dos Corações Antigos necessários ao ritual do terceiro ato.",
+      "Atenção: para liberar a Verdânia completa no Ato 3, Hornet precisa conversar com o Príncipe Verde duas vezes ainda no Ato 2: primeiro a oeste do Spa da Cidadela e depois na sala do Mecanismo Vital onde enfrentou os Dançarinos Mecânicos. Sem essas conversas, ele não vai para Verdânia e a área pode ficar inacessível.",
     ],
     bosses: [
       {
@@ -1437,7 +1510,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     name: "Borda dos Campos",
     image: SILKSONG_IMAGES.area("borda-dos-campos"),
     description: [
-      "A Borda dos Campos é uma sala localizada no extremo leste dos Campos Longínquos, acessível por uma rota que passa pela Marcha dos Caçadores e depende da habilidade Ascensão de Seda.",
+      "A Borda dos Campos é uma sala localizada no extremo leste dos Campos Longínquos, acessível por uma rota que passa pela Marcha dos Caçadores e depende da habilidade Impulso de Seda.",
       "É lá que Hornet encontra o Mestre da Corrida Veloz, que oferece três provas e, depois, um desafio final. Vencer a última corrida concede uma lembrança especial.",
     ],
     bosses: [],
@@ -1496,7 +1569,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       }
     ],
     secondary: true,
-    parent: "camaras-corais",
+    parent: "saloes-harmonicos",
   },
   {
     id: "veio-brilhoso",
@@ -1504,7 +1577,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("veio-brilhoso"),
     description: [
       "O Veio Brilhoso é uma caverna cristalina escondida nas profundezas do Monte Plumídio. Suas paredes e passagens são compostas por cristais de gelo, formando um ambiente brilhante e congelante.",
-      "Para encontrar essa região, Hornet precisa utilizar a habilidade Ascensão de Seda em uma rocha flutuante sobre a água, próxima ao grande abismo do Monte Plumídio. Dentro da caverna, é necessário superar um desafio de plataformas, utilizando os inimigos como apoio para alcançar o topo e obter um Fragmento de Máscara."
+      "Para encontrar essa região, Hornet precisa utilizar a habilidade Impulso de Seda em uma rocha flutuante sobre a água, próxima ao grande abismo do Monte Plumídio. Dentro da caverna, é necessário superar um desafio de plataformas, utilizando os inimigos como apoio para alcançar o topo e obter um Fragmento de Máscara."
     ],
     bosses: [],
     npcs: [],
@@ -1517,7 +1590,8 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
       {
         act: 3,
         text: [
-          "No Ato 3, depois de obter a ferramenta que fica diante do trono, Hornet pode usar a Elegia das Profundezas no local para acessar uma memória ligada à torre.",
+          "No Ato 3, depois de obter o Corta-concha, Hornet pode usar a Elegia das Profundezas diante do trono para entrar em uma memória da torre.",
+          "Na memória, o percurso inclui quatro salas seguidas de combate; no topo, Hornet enfrenta o Rei Coral Khann e, ao vencê-lo, recebe o Coração Encrustado, um dos Corações Antigos.",
         ],
       },
     ],
@@ -1525,7 +1599,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("torre-de-corais"),
     description: [
       "A Torre de Corais fica na parte oeste das Areias de Karak. Em seu interior, Hornet encontra o corpo ressecado do Rei Khann sentado em um trono, cercado pelos restos de seus guardas.",
-      "O percurso inclui quatro salas seguidas de combate antes do confronto final. Diante do trono há uma ferramenta especial, que recompensa quem chega até o fim.",
+      "Para entrar na torre, Hornet precisa vencer o Mosquicórnio Furioso. Lá dentro, em um santuário, fica o Corta-concha, uma ferramenta que ricocheteia ao ser lançada em ângulo.",
     ],
     bosses: [
       {
@@ -1651,7 +1725,7 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     image: SILKSONG_IMAGES.area("aldeia-distante"),
     description: [
       "A Aldeia Distante é uma região secreta na superfície de Pharloom, acima do Berço: uma antiga vila abandonada, com construções em ruínas e vestígios de uma população atraída para as profundezas do reino pelos Tecelões. O local é silencioso e misterioso, e revela um pouco mais sobre o passado de Pharloom.",
-      "Para chegar, Hornet precisa estar no Ato 3 e alcançar o Berço. Perto de onde se obtêm as Unhas Pálidas, ela usa a Ascensão de Seda em uma passagem secreta no alto, que leva às Cavernas da Fronteira. Lá, um longo desafio de plataformas, com escaladas, saltos com a agulha e Clawline, leva até a superfície, onde fica a Aldeia Distante."
+      "Para chegar, Hornet precisa estar no Ato 3 e alcançar o Berço. Perto de onde se obtêm as Unhas Pálidas, ela usa o Impulso de Seda em uma passagem secreta no alto, que leva às Cavernas da Fronteira. Lá, um longo desafio de plataformas, com escaladas, saltos com a agulha e Clawline, leva até a superfície, onde fica a Aldeia Distante."
     ],
     bosses: [],
     npcs: [
@@ -1665,6 +1739,265 @@ const SILKSONG_AREAS_BASE: AreaWithImages[] = [
     ],
     secondary: true,
     parent: "o-berco",
+  },
+
+  // =====================================================================
+  // ILHAS — Baía de Fiarlongo (expansão Mar da Mágoa)
+  // Não entram na lista de áreas principais nem na de secundárias: abrem pelo
+  // modal "Ilhas" da Baía de Fiarlongo. A ordem abaixo é a ordem do modal.
+  // =====================================================================
+  {
+    id: "ilhas-gemeas",
+    name: "Ilhas Gêmeas",
+    image: SILKSONG_IMAGES.area("ilhas-gemeas"),
+    access: "Barqueira da Baía (25 Rosários), disponível desde o início.",
+    description: [
+      "As Ilhas Gêmeas são uma das três ilhas disponíveis logo na primeira viagem de barco a partir da Baía de Fiarlongo. É uma ilha curta, formada por um trecho de plataformas que sobe até o topo.",
+      "No alto da ilha há uma luneta. Ao usá-la, Hornet avista o Recife Baixocorte, que passa a aparecer na lista de destinos da Barqueira — sem passar por aqui, não é possível chegar ao recife.",
+    ],
+    bosses: [],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "enseada-mariscada",
+    name: "Enseada Mariscada",
+    image: SILKSONG_IMAGES.area("enseada-mariscada"),
+    access: "Barqueira da Baía (30 Rosários), disponível desde o início.",
+    description: [
+      "A Enseada Mariscada é um trecho de litoral alto, guardado por enormes mariscos. Algumas dessas criaturas sopram correntes de ar que Hornet usa para alcançar as plataformas mais altas.",
+      "No topo da enseada fica uma luneta coberta de gosma. Depois de limpá-la com alguns golpes, ela revela Gamorga, a ilha tomada pela tempestade.",
+    ],
+    bosses: [],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "a-concha-salgada",
+    name: "A Concha Salgada",
+    image: SILKSONG_IMAGES.area("a-concha-salgada"),
+    access: "Barqueira da Baía (15 Rosários), disponível desde o início.",
+    description: [
+      "A Concha Salgada é uma taverna construída sobre um navio, ponto de encontro de marinheiros e viajantes do mar. O local tem um banco, jogos de azar e moradores que oferecem desejos e informações sobre outras ilhas.",
+      "Conversar com os frequentadores da taverna libera novos destinos, como Os Pilares e a Jangada dos Linheiros. Uma luneta no local também ajuda a revelar outras ilhas.",
+    ],
+    bosses: [
+      {
+        name: "Abersham, o Insaciável",
+        image: SILKSONG_IMAGES.boss("abersham-o-insaciavel"),
+        description:
+          "Abersham, o Insaciável, é uma criatura voraz que ameaça a taverna da Concha Salgada.\n\nO primeiro confronto acontece aqui e termina com Abersham sendo afugentado, não derrotado. A caçada continua mais tarde nos Pilares, ligada a um desejo de Grande Caçada.",
+      },
+    ],
+    npcs: [
+      {
+        name: "Lheiro",
+        image: SILKSONG_IMAGES.npc("lheiro"),
+        description:
+          "Lheiro fica no cesto da gávea, no alto da taverna. Ele oferece o desejo Insetos à Deriva e, depois que Gamorga é avistada, libera a viagem até a Jangada dos Linheiros.",
+      },
+      {
+        name: "Gri e Gammel",
+        image: SILKSONG_IMAGES.npc("gri-e-gammel"),
+        description:
+          "Gri e Gammel são uma dupla de frequentadores da taverna. Gammel comanda um jogo de dados em que Hornet pode apostar Rosários.",
+      },
+      {
+        name: "Tuosa",
+        image: SILKSONG_IMAGES.npc("tuosa"),
+        description:
+          "Tuosa é uma frequentadora da taverna ligada à caçada de Abersham. Depois que a criatura é afugentada da Concha Salgada, conversar com ela libera a viagem até os Pilares.\n\nAo final da Grande Caçada, Hornet entrega a ela a Pluma de Gaivoso e recebe a recompensa.",
+      },
+    ],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "recife-baixocorte",
+    name: "Recife Baixocorte",
+    image: SILKSONG_IMAGES.area("recife-baixocorte"),
+    access: "Avistado pela luneta das Ilhas Gêmeas; Barqueira (30 Rosários).",
+    description: [
+      "O Recife Baixocorte é um recife cheio de ninhos espinhosos, esporos de sal e criaturas protegidas por cascas. Seus caminhos estreitos exigem cuidado com os espinhos espalhados pelo terreno.",
+      "No recife há quatro sinos que precisam ser tocados na ordem certa. A sequência é indicada por um enigma escrito em um livro encontrado na própria ilha. Ao tocar os quatro sinos corretamente, uma luneta escondida é revelada e aponta para o Forte dos Saqueadores.",
+    ],
+    bosses: [],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "os-pilares",
+    name: "Os Pilares",
+    image: SILKSONG_IMAGES.area("os-pilares"),
+    access: "Liberado ao conversar na taverna da Concha Salgada, após avançar na história da expansão.",
+    description: [
+      "Os Pilares são enormes colunas de pedra que se erguem do mar. A ilha é um longo desafio de escalada, que leva até uma arena no topo das colunas.",
+      "O destino é liberado ao conversar com Tuosa, na taverna da Concha Salgada, depois do primeiro confronto com Abersham. A ilha faz parte do desejo de Grande Caçada «Abersham, o Insaciável».",
+    ],
+    bosses: [
+      {
+        name: "Abersham, o Insaciável",
+        image: SILKSONG_IMAGES.boss("abersham-o-insaciavel"),
+        description:
+          "No topo dos Pilares acontece o segundo e último confronto contra Abersham, o Insaciável, que fugiu da Concha Salgada.\n\nA luta faz parte do desejo de Grande Caçada «Abersham, o Insaciável». Ao vencê-la, Hornet obtém a Pluma de Gaivoso, que deve ser levada de volta à taverna.",
+      },
+    ],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "gamorga-amaldicoada-pela-tempestade",
+    name: "Gamorga Amaldiçoada pela Tempestade",
+    image: SILKSONG_IMAGES.area("gamorga-amaldicoada-pela-tempestade"),
+    access: "Avistada pela luneta da Enseada Mariscada; exige o Globo do Relâmpago para atravessar a tempestade.",
+    description: [
+      "Gamorga é uma ilha cercada por uma tempestade permanente, com uma antiga instalação de pesquisa, laboratórios e uma arena inundada. Ela é avistada pela luneta da Enseada Mariscada, mas o barco só atravessa a tempestade com o Globo do Relâmpago.",
+      "Gire as três rodas de energia para abrir a porta do laboratório; a Chave do Pesquisador, no laboratório superior, abre o inferior. Ao concluir a ilha, Hornet ganha um submarino para chegar às partes mais fundas do mar.",
+    ],
+    bosses: [
+      {
+        name: "Plasmalax",
+        image: SILKSONG_IMAGES.boss("plasmalax"),
+        description:
+          "Plasmalax é a criatura que habita a arena inundada abaixo do laboratório de Gamorga, fruto das pesquisas realizadas na ilha.\n\nDerrotá-la libera o submarino, que permite a Hornet explorar as partes mais profundas do mar.",
+      },
+    ],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "jangada-dos-linheiros",
+    name: "Jangada dos Linheiros",
+    image: SILKSONG_IMAGES.area("jangada-dos-linheiros"),
+    access: "Liberada por um personagem no alto da taverna da Concha Salgada, depois de avistar Gamorga.",
+    description: [
+      "A Jangada dos Linheiros é um pequeno posto flutuante em alto-mar. O local é basicamente uma sequência de combates, sem grandes trechos de exploração.",
+      "Ao vencer os desafios, Hornet obtém o Globo do Relâmpago, item que permite ao barco atravessar a tempestade de Gamorga. Depois que o item é coletado, a jangada deixa de aparecer no mapa.",
+    ],
+    bosses: [],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "forte-dos-saqueadores",
+    name: "Forte dos Saqueadores",
+    image: SILKSONG_IMAGES.area("forte-dos-saqueadores"),
+    access: "Avistado pela luneta escondida do Recife Baixocorte; Barqueira (60 Rosários).",
+    description: [
+      "O Forte dos Saqueadores é uma grande fortaleza pirata de vários andares, com trechos sob fogo de canhões, sequências de combate e argolas para a Garra-Linha. Tem dois bancos, e o mapa fica em um pano rasgado, depois da longa subida vertical.",
+      "No alto, uma porta trancada com Chave Simples esconde a luneta que revela a Mansão Rompessal. O forte também guarda o Brasão da Marinheira e é de onde partem os passos finais da história.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Maego",
+        image: SILKSONG_IMAGES.npc("maego"),
+        description:
+          "Maego fica no alto do Forte dos Saqueadores e conduz a história principal da expansão. Ele entrega o desejo ligado ao Mar da Mágoa e orienta Hornet nas etapas seguintes.\n\nÉ preciso voltar a falar com Maego para liberar as Profundezas Submersas e, depois de recuperar a Rumopedra, a viagem para a Rocha Incubadora.",
+      },
+    ],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "mansao-rompessal",
+    name: "Mansão Rompessal",
+    image: SILKSONG_IMAGES.area("mansao-rompessal"),
+    access: "Avistada pela luneta do Forte dos Saqueadores (porta com Chave Simples); Barqueira (45 Rosários).",
+    description: [
+      "A Mansão Rompessal é a residência da família Zyke, isolada longe da Baía de Fiarlongo. A construção costeira tem um coreto, plataformas e uma passagem submersa.",
+      "É na mansão que Hornet recebe o Linhador e libera a pesca de Insetos de Linha pelo mar, com recompensas para quem registra muitas espécies. Um quarto trancado no andar de cima guarda uma isca especial.",
+    ],
+    bosses: [],
+    npcs: [
+      {
+        name: "Raspão Servissal",
+        image: SILKSONG_IMAGES.npc("raspao-servissal"),
+        description:
+          "Raspão Servissal é o criado da mansão da família Zyke. Ele entrega a Hornet o Linhador e propõe o desejo «Ritual do Linheiro», com recompensas para quem registra muitas espécies de Insetos de Linha.",
+      },
+    ],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "profundezas-submersas",
+    name: "Profundezas Submersas",
+    image: SILKSONG_IMAGES.area("profundezas-submersas"),
+    access: "De submarino, depois de avançar no desejo recebido no Forte dos Saqueadores.",
+    description: [
+      "As Profundezas Submersas são uma região no fundo do mar, com florestas de algas, fossas iluminadas por criaturas bioluminescentes, águas geladas, cachoeiras submarinas, águas-vivas gigantes e navios naufragados. A área tem três bancos.",
+      "Hornet chega até aqui de submarino, em busca da Rumopedra, peça necessária para alcançar a última ilha. Uma piscina escondida na parte inferior esquerda guarda um segredo que só pode ser descoberto com a isca certa.",
+    ],
+    bosses: [
+      {
+        name: "Garrasco",
+        image: SILKSONG_IMAGES.boss("garrasco"),
+        description:
+          "Garrasco é a criatura que guarda a Rumopedra no fim das Profundezas Submersas.\n\nÉ preciso derrotá-lo para recuperar a peça e levá-la de volta ao Forte dos Saqueadores.",
+      },
+      {
+        name: "Plasmídia",
+        image: SILKSONG_IMAGES.boss("plasmidia"),
+        spoiler: "Chefe secreto: só revele se quiser descobrir o segredo das Profundezas.",
+        description:
+          "Plasmídia é um chefe secreto escondido em uma piscina na parte inferior esquerda das Profundezas Submersas. Para atraí-la, Hornet precisa da Isca de Sangue Vital, obtida na Mansão Rompessal.\n\nAo vencê-la, Hornet recebe a Pérola Profunda.",
+      },
+    ],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "dauntilus",
+    actNotes: [
+      {
+        act: 2,
+        label: "Fim da travessia",
+        text: [
+          "Ao destruir o motor, o Dauntilus começa a afundar e Hornet precisa fugir depressa, quebrando bloqueios, até a janela de vidro no fundo do navio. Ao quebrá-la, Hornet escapa enquanto o navio se choca contra a Rocha Incubadora.",
+        ],
+      },
+    ],
+    name: "Dauntilus",
+    image: SILKSONG_IMAGES.area("dauntilus"),
+    access: "No caminho para a Rocha Incubadora, depois de entregar a Rumopedra no Forte dos Saqueadores.",
+    description: [
+      "O Dauntilus é a nau capitânia do Capitão Sangrezul, o maior navio da frota que cerca a Rocha Incubadora. A caminho da última ilha, Hornet precisa saltar pelos navios da frota, sob fogo de canhoneiros, até invadir o Dauntilus.",
+      "Logo na entrada, à direita, há um banco. Seguindo para a esquerda e para baixo, salte os jatos de vapor até a sala do pirata azul: o Mapa do Dauntilus fica no painel com desenhos, na plataforma acima. O objetivo é a sala de máquinas, mais à esquerda.",
+    ],
+    bosses: [],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
+  },
+  {
+    id: "rocha-incubadora",
+    name: "Rocha Incubadora",
+    image: SILKSONG_IMAGES.area("rocha-incubadora"),
+    access: "Liberada ao entregar a Rumopedra no Forte dos Saqueadores; chega-se a ela atravessando o Dauntilus.",
+    description: [
+      "A Rocha Incubadora é a última ilha do Marabaixo, cercada pela frota pirata do Capitão Sangrezul. Para alcançá-la, Hornet precisa atravessar o Dauntilus, a nau capitânia da frota.",
+      "A viagem é um ponto sem volta: depois de partir, não é possível retornar até concluir o confronto no topo da ilha. Prepare as ferramentas e o Brasão antes de embarcar.",
+    ],
+    bosses: [
+      {
+        name: "Capitão Sangrezul",
+        image: SILKSONG_IMAGES.boss("capitao-sangrezul"),
+        spoiler: "Chefe final da expansão: só leia quando chegar à Rocha Incubadora.",
+        description:
+          "Na Rocha Incubadora, Hornet enfrenta o Capitão Sangrezul pela segunda e última vez, no confronto final da expansão.\n\nVencer o capitão fortalece o Brasão da Marinheira.",
+      },
+    ],
+    npcs: [],
+    island: true,
+    parent: "baia-de-fiarlongo",
   },
 ];
 
@@ -1712,12 +2045,24 @@ const AREA_MAP_FILES: Record<string, string> = {
   "ninho-de-tecela-karn": "ninho-de-tecela-karn-mapa",
   "ninho-de-tecela-murglin": "ninho-de-tecela-murglin-mapa",
   "ninho-de-tecela-absolom": "ninho-de-tecela-absolom-mapa",
-  "capela-da-bruxa": "capela-da-bruxa-mapa",
   "cantoclave": "cantoclave-mapa",
   "orgao-exaustor": "orgao-exaustor-mapa",
   "voltninho": "veio-brilhoso-mapa",
   "torre-de-corais": "torre-de-corais-mapa",
   "aldeia-distante": "aldeia-distante-mapa",
+
+  // Expansão Mar da Mágoa (Sea of Sorrow) — Baía de Fiarlongo e ilhas
+  "baia-de-fiarlongo": "baia-de-fiarlongo-mapa",
+  "ilhas-gemeas": "ilhas-gemeas-mapa",
+  "enseada-mariscada": "enseada-mariscada-mapa",
+  "a-concha-salgada": "a-concha-salgada-mapa",
+  "recife-baixocorte": "recife-baixocorte-mapa",
+  "os-pilares": "os-pilares-mapa",
+  "gamorga-amaldicoada-pela-tempestade": "gamorga-amaldicoada-pela-tempestade-mapa",
+  "forte-dos-saqueadores": "forte-dos-saqueadores-mapa",
+  "mansao-rompessal": "mansao-rompessal-mapa",
+  "profundezas-submersas": "profundezas-submersas-mapa",
+  "dauntilus": "dauntilus-mapa",
 };
 
 export const SILKSONG_AREAS: AreaWithImages[] = SILKSONG_AREAS_BASE.map((area) => {

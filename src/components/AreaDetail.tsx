@@ -13,13 +13,16 @@ import {
   type ItemsMapVersion,
 } from "../data/silksongMaps";
 import { AREAS } from "../data/areas";
-import { SILKSONG_AREAS } from "../data/silksongAreas";
+import { ISLANDS_SECTION, SILKSONG_AREAS } from "../data/silksongAreas";
 import BossModal from "./BossModal";
 import NPCModal from "./NPCModal";
 import { placeholderSrc } from "../utils/placeholder";
 import ItemsModal from "./ItensModal";
 import DesejosModal from "./DesejosModal";
 import AbilityModal from "./AbilityModal";
+import IlhasModal from "./IlhasModal";
+import LinheirosModal from "./LinheirosModal";
+import { REELBUGS_AREA_ID } from "../data/silksongReelbugs";
 import MapModal from "./ModalMap";
 import ActTabs from "./ActTabs";
 import ItemsMapChoice from "./ItemsMapChoice";
@@ -82,6 +85,12 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   // ITENS-MAPA (Silksong): pop-up que escolhe entre o mapa dos Atos 1/2 e o do Ato 3
   const [itemsMapChoiceOpen, setItemsMapChoiceOpen] = useState(false);
 
+  // ILHAS (Baía de Fiarlongo — Sea of Sorrow)
+  const [islandsOpen, setIslandsOpen] = useState(false);
+
+  // LINHEIROS (Mansão Rompessal — Mar da Mágoa)
+  const [reelbugsOpen, setReelbugsOpen] = useState(false);
+
   const areaId = area?.id ?? "";
   const actOf = useCallback(
     (entry: { name?: string; title?: string; act?: Act }) => getEntryAct(areaId, entry),
@@ -104,9 +113,11 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     setAbilityOpen(false);
     setAbilityStart(0);
     setCrestOpen(false);
+    setReelbugsOpen(false);
     setCrestStart(0);
     setActMapOpen(false);
     setItemsMapChoiceOpen(false);
+    setIslandsOpen(false);
   }, [area?.id]);
 
   if (!area) {
@@ -131,6 +142,13 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   // Encontra áreas secundárias cujo parent === area.id (nos dados do jogo certo: Silksong ou Hollow Knight)
   const gameAreas: Area[] = showActs ? SILKSONG_AREAS : AREAS;
   const secondaryAreas = gameAreas.filter((a) => a.secondary === true && a.parent === area.id);
+  // Numa área secundária: a área principal dela, para voltar (como nas ilhas)
+  const secondaryParent = area.secondary ? gameAreas.find((a) => a.id === area.parent) : undefined;
+
+  // Ilhas: na área principal (Baía de Fiarlongo) e também dentro de cada ilha, para trocar de ilha
+  const islandsParentId = area.island ? area.parent : area.id;
+  const islandsParent = area.island ? gameAreas.find((a) => a.id === area.parent) : area;
+  const islands = gameAreas.filter((a) => a.island === true && a.parent === islandsParentId);
 
   // Ícone do botão de mapa: o Silksong tem o seu próprio
   const mapIcon = showActs ? SILKSONG_MAP_ICON : "/Hollow-Knight-Guia/imagens/Mapas/Icone-mapa.jpg";
@@ -249,7 +267,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
   function openItemsMap() {
     // uma versão só e sem spoiler: abre direto; senão, pergunta qual versão mostrar
     const [only] = itemsMapVersions;
-    if (itemsMapVersions.length === 1 && !itemsMapWarning(only, baseAct ?? 1)) {
+    if (itemsMapVersions.length === 1 && !itemsMapWarning(only, baseAct ?? 1, area?.id)) {
       showItemsMap(only);
       return;
     }
@@ -281,7 +299,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
           />
 
           {/* Container que agrupa Áreas secundárias e Habilidades lado a lado */}
-          {(secondaryAreas.length > 0 || abilities.length > 0 || crests.length > 0) && (
+          {(secondaryAreas.length > 0 || secondaryParent || islands.length > 0 || abilities.length > 0 || crests.length > 0) && (
             <div
               className="secondary-row"
               style={{
@@ -331,6 +349,89 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
                           </div>
                         </button>
                       ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Área secundária: card para voltar à área principal */}
+                {secondaryParent && (
+                  <div className="secondary-box">
+                    <div className="secondary-title">
+                      <strong>Área principal</strong>
+                    </div>
+
+                    <div className="secondary-list">
+                      <button
+                        className="secondary-card compact"
+                        onClick={() => onOpenArea?.(secondaryParent.id)}
+                        title={`Voltar para ${secondaryParent.name}`}
+                      >
+                        <img
+                          src={secondaryParent.image}
+                          alt=""
+                          className="secondary-thumb"
+                          onError={(e) =>
+                            (e.currentTarget as HTMLImageElement).src = placeholderSrc(secondaryParent.name, 120, 120)
+                          }
+                        />
+                        <div className="secondary-meta">
+                          <div className="secondary-name">{secondaryParent.name}</div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Ilhas (Baía de Fiarlongo): um card que abre o modal com todas as ilhas */}
+                {islands.length > 0 && (
+                  <div className="secondary-box">
+                    <div className="secondary-title">
+                      <strong>{ISLANDS_SECTION.name}</strong>
+                    </div>
+
+                    <div className="secondary-list">
+                      <button
+                        className="secondary-card compact ability-card"
+                        onClick={() => setIslandsOpen(true)}
+                        title="Ver todas as ilhas"
+                      >
+                        {/* mesmo estilo dos cards de Habilidades */}
+                        <img
+                          src={ISLANDS_SECTION.image}
+                          alt=""
+                          className="secondary-thumb ability-thumb"
+                          onError={(e) => {
+                            const img = e.currentTarget as HTMLImageElement;
+                            img.onerror = null;
+                            img.src = placeholderSrc(ISLANDS_SECTION.name, 120, 120);
+                          }}
+                        />
+                        <div className="secondary-meta">
+                          <div className="secondary-name">
+                            {area.island ? "Outras ilhas" : "Ver todas as ilhas"}
+                          </div>
+                        </div>
+                      </button>
+
+                      {area.island && islandsParent && (
+                        <button
+                          className="secondary-card compact"
+                          onClick={() => onOpenArea?.(islandsParent.id)}
+                          title={`Voltar para ${islandsParent.name}`}
+                        >
+                          <img
+                            src={islandsParent.image}
+                            alt=""
+                            className="secondary-thumb"
+                            onError={(e) =>
+                              (e.currentTarget as HTMLImageElement).src = placeholderSrc(islandsParent.name, 120, 120)
+                            }
+                          />
+                          <div className="secondary-meta">
+                            <div className="secondary-name">{islandsParent.name}</div>
+                          </div>
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
@@ -432,6 +533,16 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
               </button>
             )}
 
+            {showActs && area.id === REELBUGS_AREA_ID && (
+              <button
+                onClick={() => setReelbugsOpen(true)}
+                className="btn-base wishes-btn reelbugs-btn"
+                title="Abrir a lista dos 60 Insetos de Linha"
+              >
+                Peixes
+              </button>
+            )}
+
             {area.map && (
               <button
                 onClick={openAreaMap}
@@ -479,8 +590,22 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
         open={itemsMapChoiceOpen}
         versions={itemsMapVersions}
         baseAct={baseAct ?? 1}
+        areaId={area.id}
         onChoose={showItemsMap}
         onClose={() => setItemsMapChoiceOpen(false)}
+      />
+
+      <LinheirosModal open={reelbugsOpen} onClose={() => setReelbugsOpen(false)} />
+
+      <IlhasModal
+        open={islandsOpen}
+        islands={islands}
+        currentId={area.id}
+        onClose={() => setIslandsOpen(false)}
+        onSelect={(id) => {
+          setIslandsOpen(false);
+          onOpenArea?.(id);
+        }}
       />
 
       <DesejosModal open={wishesOpen} wishes={wishes} onClose={() => setWishesOpen(false)} getAct={getAct} baseAct={baseAct} />

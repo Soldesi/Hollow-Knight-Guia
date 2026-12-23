@@ -46,8 +46,6 @@ export const AREA_ACT: Record<string, Act> = {
   "a-bruma": 1,
   bilebrejo: 1, // o Fantasma (Phantom) é uma entrada alternativa para a Cidadela, ainda no Ato 1
   "degraus-devastados": 1,
-  "areias-de-karak": 1,
-  "grande-portao": 1,
   // Áreas secundárias
   "capela-arruinada": 1, // parent: gruta-musgosa
   "ninho-de-tecela-cindril": 1, // parent: campos-longinquos
@@ -58,6 +56,8 @@ export const AREA_ACT: Record<string, Act> = {
   // ATO 2 — Cidadela e áreas ligadas a ela
   // =====================================================================
   // Áreas principais
+  "grande-portao": 2, // primeira área do Ato 2: a porta só abre depois da Última Juíza (Degraus Devastados)
+  "areias-de-karak": 2, // a entrada exige a Garra de Seda (Clawline), obtida no Ato 2
   "camaras-corais": 2, // Salões Harmônicos
   "obras-inferiores": 2, // Claustroforjas
   "camaras-sussurrantes": 2,
@@ -69,29 +69,34 @@ export const AREA_ACT: Record<string, Act> = {
   "monte-fay": 2,
   "canais-pestilentos": 2,
   "bosque-dos-lumes": 2, // exige o Manto de Plumídio (pulo duplo), obtido no Ato 2
+  verdania: 2, // a parte inicial aparece no Ato 2; a memória completa (Verdânia Perdida) é Ato 3 (ver ENTRY_ACT)
   "o-berco": 2,
   // ids usados em silksongAreas.ts (os nomes acima "camaras-corais"/"obras-inferiores" não batem com eles)
   claustroforjas: 2,
   "saloes-supremos": 2,
-  "veio-brilhoso": 2, // parent: monte-fay
   // Áreas secundárias
   cantoclave: 2, // parent: camaras-corais
   pulgatopia: 2, // parent: canais-pestilentos (o Festival das Pulgas é Ato 3, ver ENTRY_ACT)
   "ninho-de-tecela-karn": 2, // parent: covil-dos-vermes (exige a Garra de Seda, obtida no Ato 2)
   "ninho-de-tecela-murglin": 2, // parent: bilebrejo (reparo da Ferramenta Arruinada)
+  "capela-da-bruxa": 2, // parent: cascomadeira (desejo Rito do Renascimento, só no Ato 2)
+  "torre-de-corais": 2, // parent: areias-de-karak (Corta-concha e Mosquicórnio Furioso; o Rei Coral Khann é Ato 3)
+  voltninho: 2, // parent: areias-de-karak (Voltvyrm é chefe opcional do Ato 2)
+  // Expansão Sea of Sorrow — a Baía é liberada a partir da metade do Ato 2;
+  // as ilhas (parent: baia-de-fiarlongo) herdam esse ato.
+  "baia-de-fiarlongo": 2,
 
   // =====================================================================
   // ATO 3 — Abismo e final do jogo
   // =====================================================================
   // Áreas principais
   "o-abismo": 3,
-  verdania: 3,
   "memoria-vermelha": 3,
   // Áreas secundárias
   "ninho-de-tecela-absolom": 3, // parent: o-abismo
-  "borda-dos-campos": 3, // parent: campos-longinquos (exige Ascensão de Seda)
-  "torre-de-corais": 3, // parent: areias-de-karak (Rei Coral Khann)
-  voltninho: 3, // parent: areias-de-karak (Voltvyrm)
+  "borda-dos-campos": 3, // parent: campos-longinquos (exige o Impulso de Seda)
+  "veio-brilhoso": 3, // parent: monte-fay (exige o Impulso de Seda)
+  "aldeia-distante": 3, // parent: o-berco (exige o Impulso de Seda, depois do Berço)
 };
 
 /** Exceções: entradas que aparecem em um ato diferente do padrão da área. */
@@ -101,7 +106,6 @@ export const ENTRY_ACT: Record<string, Act> = {
   "campos-longinquos|Besta-alada Selvagem": 2, // 2ª luta, via Wish (a 1ª é no Ato 1)
   "pantano-cinzento|Shakra": 2, // duelo só no Ato 2, após a Wish Trail's End
   "caminho-dos-pecadores|Chef Desacreditada Lugoli": 2,
-  "areias-de-karak|Mosquicórnio Furioso": 2,
   "bilebrejo|Groal, o Magnífico": 2,
 
   // ===== Ato 3 =====
@@ -125,8 +129,11 @@ export const ENTRY_ACT: Record<string, Act> = {
   // Areias de Karak e subáreas
   "areias-de-karak|Vigilante da Borda": 3,
   "torre-de-corais|Rei Coral Khann": 3,
-  "voltninho|Voltvyrm": 3,
-  "voltninho|Nuu": 3,
+  "voltninho|Nuu": 3, // só aparece depois do Voltvyrm; na dúvida, fica no ato mais tardio
+  // Verdânia (memória da Verdânia Perdida)
+  "verdania|Cervo-pálido": 3,
+  "verdania|Dançarinos do Trevo": 3,
+  "verdania|Príncipe Verde": 3,
   // Grande Portão
   "grande-portao|Nyleth": 3,
   "grande-portao|Seth": 3,
@@ -161,10 +168,26 @@ const PARENT_AREA: Record<string, string> = {
   "borda-dos-campos": "campos-longinquos",
   cantoclave: "camaras-corais",
   "torre-de-corais": "areias-de-karak",
+  "capela-da-bruxa": "cascomadeira",
+  "veio-brilhoso": "monte-fay",
+  "aldeia-distante": "o-berco",
   "orgao-exaustor": "bilebrejo",
   voltninho: "areias-de-karak",
   necrosseo: "vale-dos-ossos",
   pulgatopia: "canais-pestilentos",
+  // Ilhas da Baía de Fiarlongo
+  "ilhas-gemeas": "baia-de-fiarlongo",
+  "enseada-mariscada": "baia-de-fiarlongo",
+  "a-concha-salgada": "baia-de-fiarlongo",
+  "recife-baixocorte": "baia-de-fiarlongo",
+  "os-pilares": "baia-de-fiarlongo",
+  "gamorga-amaldicoada-pela-tempestade": "baia-de-fiarlongo",
+  "jangada-dos-linheiros": "baia-de-fiarlongo",
+  "forte-dos-saqueadores": "baia-de-fiarlongo",
+  "mansao-rompessal": "baia-de-fiarlongo",
+  "profundezas-submersas": "baia-de-fiarlongo",
+  dauntilus: "baia-de-fiarlongo",
+  "rocha-incubadora": "baia-de-fiarlongo",
 };
 
 /** Ato em que a área é acessada (usado para esconder abas anteriores e avisos de spoiler). */

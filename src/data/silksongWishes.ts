@@ -44,12 +44,14 @@ export const WISH_CATEGORIES: { id: WishCategory; label: string }[] = [
   { id: "entrega", label: "Entrega" },
   { id: "aprendizado", label: "Aprendizado" },
   { id: "testemunha", label: "Testemunha" },
+  { id: "ritual", label: "Ritual" },
   { id: "aco", label: "Aço" },
 ];
 
 const QUADRO_VALE = "Quadro de Desejos do Vale dos Ossos";
 const QUADRO_CAMPANULA = "Quadro de Desejos de Campânula";
 const QUADRO_CANTOCLAVE = "Quadro de Desejos de Cantoclave";
+const QUADRO_BAIA = "Quadro de Desejos da Baía de Fiarlongo";
 const MENSAGEIROS = "Mensageiros Tipp e Pill, em Campânula";
 const ENTREGA_INFO =
   "Pegue a carga com os mensageiros e leve até o destino sem deixá-la quebrar: cada golpe sofrido danifica a carga.";
@@ -438,6 +440,29 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       itemName: "Laca Líquida",
     },
     {
+      id: "suprimentos-da-baia-de-fiarlongo",
+      title: "Suprimentos da Baía de Fiarlongo",
+      category: "entrega",
+      act: 2,
+      giver: MENSAGEIROS,
+      description: `Entregue suprimentos a Brack, na Baía de Fiarlongo. Só aparece depois de descobrir a Baía. ${ENTREGA_INFO}`,
+      reward: "410 Rosários (480 no Ato 3)",
+      itemImage: wishItemImage("carga-dos-mensageiros"),
+      itemName: "Suprimentos dos Mensageiros",
+    },
+    {
+      id: "o-mar-esquecido",
+      title: "O Mar Esquecido",
+      category: "auxilio",
+      act: 3,
+      giver: `${QUADRO_CAMPANULA} (Tipp e Pill)`,
+      description: [
+        "Só aparece no Ato 3, para quem já tem o Impulso de Seda e ainda não entrou na Baía de Fiarlongo.",
+        "Procure a entrada escondida nas cavernas a leste de Pulgatopia e abra a passagem até a Baía de Fiarlongo. Depois, saia da Baía pelo túnel que leva ao Bilebrejo e quebre a parede que dá no acampamento de Shakra. Volte a Campânula e fale de novo com Tipp e Pill.",
+      ],
+      reward: "Sem recompensa direta (libera a entrega «Suprimentos da Baía de Fiarlongo»)",
+    },
+    {
       id: "suprimentos-do-acampamento",
       title: "Suprimentos do Acampamento dos Sobreviventes",
       category: "entrega",
@@ -677,6 +702,110 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       description:
         "Fale com o Mestre da Corrida Veloz e vença-o em três corridas seguidas, cada uma com mais obstáculos e espinhos que a anterior. Depois de concluir o desejo, ele ainda oferece uma quarta corrida, que concede o Memento do Mestre da Corrida.",
       reward: "Colar de Rosários (1ª corrida), Fragmento de Fera (2ª) e Fragmento de Máscara (3ª)",
+    },
+  ],
+
+  /* ------------------- MAR DA MÁGOA (Baía de Fiarlongo e ilhas) ------------------- */
+  "baia-de-fiarlongo": [
+    {
+      id: "forca-do-mar",
+      title: "Força do Mar",
+      category: "principal",
+      act: 2,
+      giver: "Objetivo da história (não aparece no quadro)",
+      description: [
+        "Recupere o Brasão roubado pelos Saqueadores e descubra a base do Capitão Sangrezul, o Forte dos Saqueadores.",
+        "Para achar o forte, resolva as pistas dos quatro sinos do Recife Baixocorte: dois toques acima da Ilha Landward; três badaladas ao lado da Concha Mais Alta; um toque dentro do Ninho Spikecrust; e o último toque na borda onde o sal encontra a costa. Depois, recupere o item roubado dentro do forte.",
+      ],
+      reward: "Brasão da Marinheira",
+    },
+    {
+      id: "coleta-de-ovos",
+      title: "Coleta de Ovos",
+      category: "coleta",
+      act: 2,
+      giver: QUADRO_BAIA,
+      description: "Recolha 6 Ovos de Gaivoso nos penhascos acima da Baía de Fiarlongo e entregue-os no quadro.",
+      reward: "Colar de Rosários Pesado (220 Rosários)",
+      itemImage: wishItemImage("ovo-de-gaivoso"),
+      itemName: "Ovo de Gaivoso",
+    },
+    {
+      id: "recuperar-iscas-artificiais-de-infimos",
+      title: "Recuperar Iscas Artificiais de Ínfimos",
+      category: "coleta",
+      act: 2,
+      giver: QUADRO_BAIA,
+      description:
+        "Encontre as 4 Iscas Artificiais de Ínfimo — uma na Baía de Fiarlongo, uma nas Ilhas Gêmeas, uma na Enseada Mariscada e uma no Recife Baixocorte — e entregue-as no quadro.",
+      reward: "Mochila de Sal (ferramenta azul: +20% de dano nos golpes carregados da Agulha)",
+      itemImage: wishItemImage("isca-artificial-de-infimo"),
+      itemName: "Isca Artificial de Ínfimo",
+    },
+    {
+      id: "misericordia-para-os-saqueados",
+      title: "Misericórdia para os Saqueados",
+      category: "doacao",
+      act: 2,
+      giver: QUADRO_BAIA,
+      description: "Doe 360 Rosários para ajudar os moradores atacados pelos Saqueadores.",
+    },
+  ],
+
+  "a-concha-salgada": [
+    {
+      id: "insetos-a-deriva",
+      title: "Insetos à Deriva",
+      category: "auxilio",
+      act: 2,
+      giver: "Lheiro, no alto da Concha Salgada",
+      description:
+        "Disponível depois de avistar Gamorga. Viaje com a Barqueira até a Jangada dos Linheiros, derrote o grupo de inimigos que assombra a jangada e recolha o Globo do Relâmpago nos destroços.",
+      reward: "Globo do Relâmpago (entregue à Barqueira para viajar até Gamorga)",
+      itemImage: wishItemImage("globo-do-relampago"),
+      itemName: "Globo do Relâmpago",
+    },
+    {
+      id: "abersham-o-insaciavel",
+      title: "Abersham, o Insaciável",
+      category: "grande-cacada",
+      act: 2,
+      giver: `Tuosa, na Concha Salgada (também no ${QUADRO_BAIA})`,
+      description:
+        "Enfrente Abersham na Concha Salgada até ele recuar. Depois, encontre-o de novo no alto dos Pilares, derrote-o e leve a Pluma de Gaivoso de volta à taverna.",
+      reward: "Colar de Rosários Pálido (340 Rosários)",
+      itemImage: wishItemImage("pluma-de-gaivoso"),
+      itemName: "Pluma de Gaivoso",
+    },
+  ],
+
+  "forte-dos-saqueadores": [
+    {
+      id: "mar-da-magoa",
+      title: "Mar da Mágoa",
+      category: "auxilio",
+      act: 2,
+      giver: `Maego, no alto do Forte dos Saqueadores (também no ${QUADRO_BAIA})`,
+      spoiler: "Desejo final da expansão: revela o fim da história do Mar da Mágoa.",
+      description: [
+        "Disponível depois de derrotar o Capitão Sangrezul na Baía de Fiarlongo.",
+        "Fale com Maego para descobrir onde está a Rumopedra, perdida nas Profundezas Submersas. Siga as pistas até o navio abandonado, derrote Garrasco — reanimado pelas Laolas — e leve a Rumopedra de volta a Maego.",
+        "Depois dos acontecimentos no Forte, siga para a Rocha Incubadora: enfrente a tripulação dos Sangrezul, destrua o Dauntilus e derrote o Capitão Sangrezul pela última vez, no topo da ilha.",
+      ],
+      reward: "Brasão da Marinheira evoluído",
+    },
+  ],
+
+  "mansao-rompessal": [
+    {
+      id: "ritual-do-linheiro",
+      title: "Ritual do Linheiro",
+      category: "ritual",
+      act: 2,
+      giver: "Raspão Servissal",
+      description:
+        "Receba de Raspão Servissal o Linhador, junto com a Isca e Rede do Linhador, capture 12 espécies diferentes de Insetos de Linha nas águas de Fiarlongo e volte à Mansão Rompessal. Depois de concluir, dá para continuar pescando e ganhar recompensas extras.",
+      reward: "Medalhão Memorial",
     },
   ],
 };

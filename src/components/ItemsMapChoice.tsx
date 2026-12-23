@@ -11,11 +11,13 @@ type Props = {
   versions: ItemsMapVersion[];
   /** Ato em que a área é acessada: versões de atos até ele não mostram aviso. */
   baseAct: Act;
+  /** Id da área (algumas áreas têm o mapa "ato1-2" só com itens do Ato 1, sem aviso). */
+  areaId?: string;
   onChoose: (version: ItemsMapVersion) => void;
   onClose: () => void;
 };
 
-export default function ItemsMapChoice({ open, versions, baseAct, onChoose, onClose }: Props): JSX.Element | null {
+export default function ItemsMapChoice({ open, versions, baseAct, areaId, onChoose, onClose }: Props): JSX.Element | null {
   // Esc fecha só este pop-up (e não o modal de Itens que está por baixo)
   useEffect(() => {
     if (!open) return;
@@ -46,7 +48,7 @@ export default function ItemsMapChoice({ open, versions, baseAct, onChoose, onCl
 
         <div className="items-map-options">
           {versions.map((v) => {
-            const warning = itemsMapWarning(v, baseAct);
+            const warning = itemsMapWarning(v, baseAct, areaId);
             return (
               <button
                 key={v}

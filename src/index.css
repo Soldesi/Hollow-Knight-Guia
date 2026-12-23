@@ -316,6 +316,7 @@ body {
   max-width: 100%;
   gap: 8px;
 }
+
 .npc-image-wrap.npc-image-wrap--multi img {
   width: 140px;
   min-width: 0;
@@ -547,9 +548,11 @@ body {
 /* --- Secondary areas block --- */
 .secondaries-row {
   display: flex;
-  gap: 8px;            /* ajuste para 6/8/12 conforme preferir */
+  gap: 8px;
+  /* ajuste para 6/8/12 conforme preferir */
   align-items: flex-start;
-  flex-wrap: wrap;     /* Áreas secundárias / Habilidades / Brasões: a caixa que não couber desce para a linha de baixo */
+  flex-wrap: wrap;
+  /* Áreas secundárias / Habilidades / Brasões: a caixa que não couber desce para a linha de baixo */
   row-gap: 14px;
 }
 
@@ -558,7 +561,8 @@ body {
 
 /* título dentro da caixa */
 .secondary-title {
-  margin-bottom: 6px; /* espaço entre título e lista */
+  margin-bottom: 6px;
+  /* espaço entre título e lista */
   font-size: 20px;
   font-weight: 700;
   color: var(--muted);
@@ -822,18 +826,25 @@ body {
   text-overflow: ellipsis;
 }
 
+/* coluna da imagem com a mesma largura máxima da imagem: imagens estreitas
+   (ex.: Brasão Amaldiçoado) ficam centralizadas, sem abrir espaço até o texto */
 .ability-modal-image-wrap {
-  flex: 0 0 48%;
-  min-width: 260px;
-  margin-right: -20px;
+  width: 180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
 }
 
 .ability-modal-image-wrap img {
-  width: 220px;
+  /* largura máx. igual à da coluna acima; imagens altas (ex.: Brasão Amaldiçoado) são limitadas pela altura */
+  width: auto;
+  max-width: 180px;
+  max-height: 180px;
   height: auto;
   border-radius: 10px;
   object-fit: cover;
 }
+
 /* apenas para as habilidades — mantém areas secundarias intactas */
 .ability-card .ability-thumb {
   width: 200px;
@@ -854,6 +865,7 @@ body {
   .ability-card {
     width: 48%;
   }
+
   .ability-thumb {
     width: 64px;
     height: 64px;
@@ -870,11 +882,14 @@ body {
 
 /* mobile touch sizes (opcional: deixa o alvo maior no scroller horizontal) */
 @media (max-width: 1100px) and (max-height: 900px) {
+
   .secondary-list,
-  .ability-list { /* caso você queira nomear um container separado */ 
+  .ability-list {
+    /* caso você queira nomear um container separado */
     gap: 12px;
   }
 }
+
 /* hint */
 .hint {
   margin-top: auto;
@@ -891,7 +906,8 @@ body {
 
 /* controle de tamanho da thumb (se já tiver, este valor respeita) */
 :root {
-  --modal-item-thumb-size: 76px; /* ajuste aqui se quiser: 64 / 72 / 80 */
+  --modal-item-thumb-size: 76px;
+  /* ajuste aqui se quiser: 64 / 72 / 80 */
 }
 
 /* força dimensões do painel modal para responsividade */
@@ -913,7 +929,8 @@ body {
 .items-modal .modal-content {
   max-height: calc(100vh - 220px);
   overflow-y: auto;
-  padding-right: 8px; /* evita que o texto fique abaixo da scrollbar */
+  padding-right: 8px;
+  /* evita que o texto fique abaixo da scrollbar */
   -webkit-overflow-scrolling: touch;
 }
 
@@ -929,17 +946,19 @@ body {
 /* item-card: MOBILE = coluna (imagem em cima) */
 .items-modal .item-card,
 .modal-panel.items-modal .item-card {
-  flex-shrink: 0; /* na lista em coluna o card nunca encolhe (evita texto vazando por cima do próximo) */
+  flex-shrink: 0;
+  /* na lista em coluna o card nunca encolhe (evita texto vazando por cima do próximo) */
   min-height: 0;
   max-width: none;
-  margin-bottom: 0 !important; /* o espaçamento vem do gap da lista */
+  margin-bottom: 0 !important;
+  /* o espaçamento vem do gap da lista */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   padding: 10px;
   border-radius: 10px;
-  background: rgba(255,255,255,0.01);
+  background: rgba(255, 255, 255, 0.01);
   box-sizing: border-box;
   width: 100%;
 }
@@ -985,7 +1004,7 @@ body {
 
 
 
- /* =============================
+/* =============================
    Modal: impedir que o fundo role
    ============================= */
 
@@ -995,7 +1014,8 @@ body {
 .boss-modal-overlay,
 .boss-modal .boss-modal-body,
 .items-modal .modal-content {
-  overscroll-behavior: contain; /* evita passar o scroll para o ancestor */
+  overscroll-behavior: contain;
+  /* evita passar o scroll para o ancestor */
 }
 
 /* alternativa mais agressiva (opcional) */
@@ -1004,7 +1024,8 @@ body {
 .boss-modal-overlay,
 .boss-modal .boss-modal-body,
 .items-modal .modal-content {
-  -webkit-overflow-scrolling: touch; /* suaviza o scroll no iOS */
+  -webkit-overflow-scrolling: touch;
+  /* suaviza o scroll no iOS */
 }
 
 /* garante que a área de rolagem do modal não dispare o scroll do body
@@ -1018,8 +1039,10 @@ body {
 .boss-modal-overlay {
   touch-action: auto;
 }
+
 /* ----------- A partir de 700px: volta a versão em linha (imagem <-> texto) ----------- */
 @media (min-width: 700px) {
+
   /* grid continua 1 coluna (lista), mas cada card vira linha */
   .items-modal .items-grid,
   .modal-panel.items-modal .items-grid {
@@ -1047,11 +1070,14 @@ body {
   }
 
   /* evita que o texto fique colado na imagem */
-  .items-modal .item-info { padding-right: 8px; }
+  .items-modal .item-info {
+    padding-right: 8px;
+  }
 }
 
 /* ----------- Larguras maiores: expande o modal um pouco mais ----------- */
 @media (min-width: 1000px) {
+
   .modal-panel.items-modal,
   .boss-modal.items-modal {
     width: min(1000px, 90%);
@@ -1061,17 +1087,26 @@ body {
 
 /* ----------- Mobile very small: reduz thumb e padding para caber ----------- */
 @media (max-width: 420px) {
-  :root { --modal-item-thumb-size: 64px; }
-  .modal-panel.items-modal .modal-content { max-height: calc(100vh - 180px); }
-  .items-modal .item-card { padding: 8px; }
+  :root {
+    --modal-item-thumb-size: 64px;
+  }
+
+  .modal-panel.items-modal .modal-content {
+    max-height: calc(100vh - 180px);
+  }
+
+  .items-modal .item-card {
+    padding: 8px;
+  }
 }
 
 /* scrollbar visual (opcional — segue padrão do seu CSS) */
 .modal-panel.items-modal .modal-content::-webkit-scrollbar {
   width: 8px;
 }
+
 .modal-panel.items-modal .modal-content::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.06));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.06));
   border-radius: 999px;
 }
 
@@ -1079,40 +1114,63 @@ body {
 /* RESPONSIVE: reduzir colunas conforme largura */
 @media (max-width: 1200px) {
   .items-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 colunas */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* 4 colunas */
   }
-  .modal-panel { width: min(1050px, 96%); }
+
+  .modal-panel {
+    width: min(1050px, 96%);
+  }
 }
 
 @media (max-width: 1000px) {
   .items-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 colunas */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* 3 colunas */
   }
-  .modal-panel { width: min(900px, 96%); }
+
+  .modal-panel {
+    width: min(900px, 96%);
+  }
 }
 
 @media (max-width: 700px) {
   .items-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colunas */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 2 colunas */
   }
-  .item-thumb, .item-placeholder { width: 120px; height: 120px; }
+
+  .item-thumb,
+  .item-placeholder {
+    width: 120px;
+    height: 120px;
+  }
 }
 
 @media (max-width: 420px) {
   .items-grid {
-    grid-template-columns: repeat(1, minmax(0, 1fr)); /* 2 colunas */
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    /* 2 colunas */
   }
-  .item-thumb, .item-placeholder { width: 220px; height: 120px; }
+
+  .item-thumb,
+  .item-placeholder {
+    width: 220px;
+    height: 120px;
+  }
 }
 
 @media (max-width: 1100px) {
+
   /* quando a listagem de itens vira layout mobile/empilhado */
   .items-modal .item-info {
     text-align: center;
   }
+
   .items-modal .item-info h3 {
     text-align: center;
-    margin: 0 0 6px 0; /* pequeno espaçamento igual ao dos NPCs */
+    margin: 0 0 6px 0;
+    /* pequeno espaçamento igual ao dos NPCs */
     width: 100%;
     display: block;
   }
@@ -1121,7 +1179,8 @@ body {
 /* reforço para telas bem pequenas */
 @media (max-width: 480px) {
   .items-modal .item-info h3 {
-    font-size: 16px; /* opcional: ajuste de tamanho se quiser */
+    font-size: 16px;
+    /* opcional: ajuste de tamanho se quiser */
     text-align: center;
   }
 }
@@ -1404,9 +1463,23 @@ body {
   }
 
   /* garante ordem desejada */
-  .detail-img { order: 1; width: 100%; max-height: 420px; object-fit: cover; }
-  .detail-body { order: 2; }
-  .secondary-row, .secondary-container { order: 3; width: 100%; margin-top: 0; }
+  .detail-img {
+    order: 1;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+  }
+
+  .detail-body {
+    order: 2;
+  }
+
+  .secondary-row,
+  .secondary-container {
+    order: 3;
+    width: 100%;
+    margin-top: 0;
+  }
 
   /* UX mobile: transforma a lista secundária em scroller horizontal */
   .secondary-list {
@@ -1427,8 +1500,11 @@ body {
   }
 
   /* se precisar reduzir o top gap no mobile */
-  .secondary-box { margin-top: 6px !important; }
+  .secondary-box {
+    margin-top: 6px !important;
+  }
 }
+
 /* end of file */
 /* ícone do botão "Mapa da Área" */
 .area-map-icon {

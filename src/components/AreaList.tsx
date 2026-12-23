@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { Area } from "../types";
 import { placeholderSrc } from "../utils/placeholder";
 import { SILKSONG_MAP_ICON } from "../data/silksongMaps";
+import { ISLANDS_SECTION } from "../data/silksongAreas";
 
 type AreaWithHierarchy = Area & {
   secondary?: boolean;
@@ -18,10 +19,14 @@ type Props = {
   onOpenMap?: (src: string | null, title?: string) => void;
   onToggleSecondary?: () => void;
   isSecondary?: boolean;
+  /** Lista das ilhas da Baía de Fiarlongo (Silksong): mostra as áreas recebidas sem filtrar. */
+  isIslands?: boolean;
   /** Imagem do mapa geral. Use null para esconder o botão (ex.: Silksong). */
   generalMap?: string | null;
   /** Ícone do botão "Mapa Geral". Se omitido: o do Silksong nas páginas do Silksong, senão o do Hollow Knight. */
   mapIcon?: string;
+  /** Se informado, o botão "Mapa Geral" chama esta função em vez de onOpenMap (ex.: Silksong, com abas de Ato). */
+  onOpenGeneralMap?: () => void;
 };
 
 function normalizeStr(s: string) {
@@ -40,8 +45,10 @@ export default function AreaList({
   onOpenMap,
   onToggleSecondary,
   isSecondary = false,
+  isIslands = false,
   generalMap = "/Hollow-Knight-Guia/imagens/Mapas/Mapa-geral.jpg",
   mapIcon,
+  onOpenGeneralMap,
 }: Props) {
   // detecta a página do Silksong pelas imagens das áreas / do mapa geral
   const isSilksong =
@@ -55,10 +62,11 @@ export default function AreaList({
   // O botão alterna entre as regiões principais e as áreas secundárias.
   // Não depende de o componente pai já ter filtrado o array.
   const visibleAreas = useMemo(() => {
+    if (isIslands) return areas;
     return (areas as AreaWithHierarchy[]).filter((area) =>
       isSecondary ? area.secondary === true : area.secondary !== true,
     );
-  }, [areas, isSecondary]);
+  }, [areas, isSecondary, isIslands]);
 
   const filteredAndOrdered = useMemo(() => {
     if (!normalizedQuery) return visibleAreas;
@@ -81,12 +89,14 @@ export default function AreaList({
   return (
     <aside className="side" aria-label="Lista de áreas">
       <div className="side-header">
-        <div className="title-left">Áreas</div>
+        <div className="title-left">{isIslands ? ISLANDS_SECTION.name : "Áreas"}</div>
         {generalMap && (
           <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
             <button
               className="map-btn"
-              onClick={() => onOpenMap?.(generalMap, "Mapa Geral")}
+              onClick={() =>
+                onOpenGeneralMap ? onOpenGeneralMap() : onOpenMap?.(generalMap, "Mapa Geral")
+              }
               title="Abrir mapa geral"
             >
               Mapa Geral
@@ -146,11 +156,11 @@ export default function AreaList({
         {onToggleSecondary && (
           <button
             onClick={onToggleSecondary}
-            className={`secondary-toggle ${isSecondary ? "active" : ""}`}
-            aria-pressed={isSecondary}
-            title={isSecondary ? "Mostrar áreas principais" : "Mostrar áreas secundárias"}
+            className={`secondary-toggle ${isSecondary || isIslands ? "active" : ""}`}
+            aria-pressed={isSecondary || isIslands}
+            title={isSecondary || isIslands ? "Mostrar áreas principais" : "Mostrar áreas secundárias"}
           >
-            {isSecondary ? "Mostrar áreas principais" : "Áreas secundárias"}
+            {isSecondary || isIslands ? "Mostrar áreas principais" : "Áreas secundárias"}
           </button>
         )}
         <div className="areas-tip">Dica: clique em uma área para ver detalhes à direita.</div>

@@ -460,7 +460,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Coração de Skarr",
       3,
       "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
-      "Derrote a Skarrcantora Carmelita em sua memória, na área secreta acima dos Campos Longínquos. A entrada exige a Elegia das Profundezas e a Ascensão de Seda.",
+      "Derrote a Skarrcantora Carmelita em sua memória, na área secreta acima dos Campos Longínquos. A entrada exige a Elegia das Profundezas e o Impulso de Seda.",
     ),
     ferramenta(
       "memento-do-mestre-da-corrida",
@@ -708,6 +708,12 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Aplica veneno de ação rápida às ferramentas equipadas.",
       "Recompensa por concluir o desejo «Rito do Pólipo»: leve seis Corações de Pólipo a Grisradix, na pequena sala no centro de Cascomadeira.",
     ),
+    reliquia(
+      "efigie",
+      3,
+      2,
+      "Em Cascomadeira, logo depois de sair da Capela da Bruxa: siga para o leste a partir da entrada da capela.",
+    ),
   ],
 
   "degraus-devastados": [
@@ -901,7 +907,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "areias-de-karak",
       "Areias de Karak",
       1,
-      1,
+      2,
       "No desafio de saltos da sala do centro-sul das Areias de Karak.",
     ),
     medalhao(11, 2, "No desafio de plataformas perto do Vigilante da Borda."),
@@ -909,7 +915,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ferramenta(
       "chave-simples",
       "Chave Simples",
-      1,
+      2,
       "Abre uma fechadura simples e se quebra após o uso.",
       "Encontrada no cadáver ao lado de um banco, na extremidade leste das Areias de Karak.",
     ),
@@ -918,7 +924,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Memento Cinza",
       3,
       "Lembrança gravada em pedra desgastada pela areia e pelo tempo.",
-      "Alcance a área escondida no meio-oeste das Areias de Karak, toque o Agulino perto da estátua e derrote o Vigilante da Borda. Exige a Ascensão de Seda.",
+      "Alcance a área escondida no meio-oeste das Areias de Karak, toque o Agulino perto da estátua e derrote o Vigilante da Borda. Exige o Impulso de Seda.",
     ),
     iguaria(
       "crostanha",
@@ -928,7 +934,14 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
   ],
 
   "grande-portao": [
-    carretel("grande-portao", 1, "Atravesse as plataformas até o topo do mecanismo móvel do Grande Portão."),
+    carretel("grande-portao", 2, "Atravesse as plataformas até o topo do mecanismo móvel do Grande Portão."),
+    ferramenta(
+      "coracao-de-polen",
+      "Coração de Pólen",
+      3,
+      "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
+      "Recompensa por derrotar Nyleth em seu santuário escondido. Com o Impulso de Seda, quebre a parede no poço do elevador do Grande Portão e vença o Guardião do Santuário Seth para abrir o caminho até a arena.",
+    ),
   ],
 
   /* ------------------------------ ATO 2 ------------------------------ */
@@ -1396,7 +1409,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ferramenta(
       "distintivo-de-alfinete",
       "Emblema de Pino",
-      2,
+      3,
       "Reduz o tempo de carregamento do Ataque de Foco.",
       "Recompensa ligada à Alfinistra: derrote-a ao norte do Rochedo e conclua o desejo «Resolução Fatal».",
     ),
@@ -1540,15 +1553,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
   ],
 
-  "capela-da-bruxa": [
-    reliquia(
-      "efigie",
-      3,
-      1,
-      "Na entrada da Capela da Bruxa. Depois de sair dela, siga para o leste.",
-    ),
-  ],
-
   "borda-dos-campos": [
     mascara(
       "borda-dos-campos",
@@ -1559,11 +1563,11 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
 
   "torre-de-corais": [
     ferramenta(
-      "cortador-de-concha",
+      "corta-concha",
       "Corta-concha",
-      3,
+      2,
       "Lançada em ângulo, ricocheteia para atingir as presas.",
-      "No santuário da Torre de Corais, ao norte das Areias de Karak.",
+      "Em um santuário no interior da Torre de Corais, nas Areias de Karak. O caminho até a torre passa pelo Mosquicórnio Furioso.",
     ),
 
     ferramenta(
@@ -1579,7 +1583,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ferramenta(
       "filamento-volt",
       "Filamento Voltaico",
-      3,
+      2,
       "Carrega as Habilidades de Seda com eletricidade.",
       "Recompensa por derrotar o Voltvyrm no Voltninho.",
     ),
@@ -1616,13 +1620,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
   ],
   "verdania": [
-    ferramenta(
-      "coracao-de-polen",
-      "Coração de Pólen",
-      3,
-      "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
-      "Recompensa por derrotar Nyleth na região secreta de Verdânia, acessada por uma parede quebrável no poço do elevador do Grande Portão.",
-    ),
     ferramenta(
       "coracao-confluido",
       "Coração Confluído",
@@ -1662,4 +1659,202 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
     ),
   ],
 
+  /* ------------------- MAR DA MÁGOA (Baía de Fiarlongo e ilhas) ------------------- */
+  // Nomes conforme a localização PT-BR oficial (Hollow Knight Wiki, "Names in Other Languages").
+  "baia-de-fiarlongo": [
+    ferramenta(
+      "trextante",
+      "Trextante",
+      2,
+      "Ferramenta amarela: emite sinais e aponta a direção de objetos valiosos próximos, como depósitos de Rosários, baús, paredes quebráveis e passagens ocultas.",
+      "Vendido por Lulena, na Baía de Fiarlongo, por 350 Rosários.",
+    ),
+    medalhao(21, 2, "Vendido por Lulena, na Baía de Fiarlongo. Compre na primeira visita: ele pode deixar de ficar disponível."),
+    ferramenta(
+      "chave-simples",
+      "Chave Simples",
+      2,
+      "Abre portas trancadas comuns e quebra depois de um único uso.",
+      "Vendida por Lulena, na Baía de Fiarlongo.",
+    ),
+    ferramenta(
+      "isca-artificial-de-infimo",
+      "Isca Artificial de Ínfimo",
+      2,
+      "Pequeno dispositivo feito para atrair e capturar Ínfimos.",
+      "Uma das quatro iscas fica na própria Baía de Fiarlongo. Entregue as quatro no quadro de desejos («Recuperar Iscas Artificiais de Ínfimos»).",
+    ),
+    ferramenta(
+      "mochila-de-sal",
+      "Mochila de Sal",
+      2,
+      "Ferramenta azul: aumenta em 20% o dano dos golpes carregados da Agulha e acrescenta dano de sal.",
+      "Recompensa do desejo «Recuperar Iscas Artificiais de Ínfimos», ao entregar as quatro iscas no quadro da Baía.",
+    ),
+    ferramenta(
+      "bandeira-dos-saqueadores",
+      "Bandeira dos Saqueadores",
+      2,
+      "Grande bandeira com um símbolo de Hornet, presente dos moradores da Baía. Pode ser instalada do lado de fora do Lar de Hornet.",
+      "Entregue por Brack depois de ajudar os moradores da Baía de Fiarlongo.",
+    ),
+    ferramenta(
+      "conchas-brilhantes",
+      "Conchas Brilhantes",
+      2,
+      "Conchas polidas presas por um cordão, usadas como decoração dentro do submarino.",
+      "Depois de libertar a Barqueira, jogue o minijogo de quicar pedras e faça pelo menos 50 pontos em uma rodada.",
+    ),
+  ],
+
+  "ilhas-gemeas": [
+    ferramenta(
+      "isca-artificial-de-infimo",
+      "Isca Artificial de Ínfimo",
+      2,
+      "Pequeno dispositivo feito para atrair e capturar Ínfimos.",
+      "Uma das quatro iscas fica nas Ilhas Gêmeas. Entregue as quatro no quadro de desejos da Baía de Fiarlongo.",
+    ),
+  ],
+
+  "enseada-mariscada": [
+    ferramenta(
+      "isca-artificial-de-infimo",
+      "Isca Artificial de Ínfimo",
+      2,
+      "Pequeno dispositivo feito para atrair e capturar Ínfimos.",
+      "Uma das quatro iscas fica na Enseada Mariscada. Entregue as quatro no quadro de desejos da Baía de Fiarlongo.",
+    ),
+  ],
+
+  "recife-baixocorte": [
+    ferramenta(
+      "isca-artificial-de-infimo",
+      "Isca Artificial de Ínfimo",
+      2,
+      "Pequeno dispositivo feito para atrair e capturar Ínfimos.",
+      "Uma das quatro iscas fica no Recife Baixocorte. Entregue as quatro no quadro de desejos da Baía de Fiarlongo.",
+    ),
+    ferramenta(
+      "chave-da-prisao",
+      "Chave da Prisão",
+      2,
+      "Chave de ferro enferrujada que abre a cela do Forte dos Saqueadores, onde a Barqueira está presa.",
+      "Depois de derrotar o Capitão Sangrezul na Rocha Incubadora, volte ao Recife Baixocorte e vença a sequência de inimigos junto ao naufrágio.",
+    ),
+  ],
+
+  "jangada-dos-linheiros": [
+    ferramenta(
+      "globo-do-relampago",
+      "Globo do Relâmpago",
+      2,
+      "Dispositivo de ferro que atrai e descarrega relâmpagos, deixando o barco atravessar tempestades com segurança.",
+      "Vença a sequência de inimigos da Jangada dos Linheiros. Entregue-o à Barqueira para liberar a viagem até Gamorga.",
+    ),
+  ],
+
+  "gamorga-amaldicoada-pela-tempestade": [
+    ferramenta(
+      "chave-do-pesquisador",
+      "Chave do Pesquisador",
+      2,
+      "Chave pesada de ferro que abre o alçapão do laboratório inferior de Gamorga.",
+      "Encontrada no laboratório superior, no topo de Gamorga.",
+    ),
+  ],
+
+  "forte-dos-saqueadores": [
+    ferramenta(
+      "bombasal",
+      "Bombasal",
+      2,
+      "Ferramenta vermelha: bolsa de sal e pó volátil que, arremessada, explode ao atingir inimigos ou superfícies e solta uma nuvem corrosiva de sal.",
+      "Encontrada no Forte dos Saqueadores.",
+    ),
+    medalhao(22, 2, "Sobre uma mesa no Forte dos Saqueadores, perto do cais do submarino."),
+    reliquia("pergaminho", 5, 2, "Encontrado no Forte dos Saqueadores. Pode ser vendido ao Catador de Relíquias por 90 Rosários."),
+  ],
+
+  "mansao-rompessal": [
+    ferramenta(
+      "linhador",
+      "Linhador",
+      2,
+      "Ferramenta vermelha: carretilha que usa Seda para lançar a linha e capturar Insetos de Linha em corpos d'água.",
+      "Entregue por Raspão Servissal, na Mansão Rompessal, ao iniciar o desejo «Ritual do Linheiro».",
+    ),
+    {
+      id: "isca-e-rede-do-linhador",
+      title: "Isca e Rede do Linhador",
+      image: itemImage("isca-do-linhador"),
+      images: [itemImage("isca-do-linhador"), itemImage("rede-do-linhador")],
+      act: 2,
+      description:
+        "Isca básica para atrair criaturas aquáticas e rede que guarda até 99 Insetos de Linha capturados. Vêm junto com o Linhador, entregues por Raspão Servissal no início do «Ritual do Linheiro».",
+    },
+    medalhao(23, 2, "Recompensa de Raspão Servissal ao concluir o desejo «Ritual do Linheiro» (12 espécies de Insetos de Linha)."),
+    ferramenta(
+      "isca-de-lava",
+      "Isca de Lava",
+      2,
+      "Isca reforçada para capturar criaturas que vivem em poças de lava.",
+      "Entregue por Raspão Servissal depois de registrar 24 espécies diferentes de Insetos de Linha.",
+    ),
+    ferramenta(
+      "chave-do-quarto",
+      "Chave do Quarto",
+      2,
+      "Chave antiga e trabalhada que abre o quarto principal da Mansão Rompessal.",
+      "Entregue por Raspão Servissal depois de registrar 36 espécies diferentes de Insetos de Linha.",
+    ),
+    ferramenta(
+      "isca-de-sangue-vital",
+      "Isca de Sangue Vital",
+      2,
+      "Pingente com uma gema parecida com Sangue Vital cristalizado, que atrai criaturas infundidas com Plasmium.",
+      "No quarto principal da Mansão Rompessal, aberto com a Chave do Quarto.",
+    ),
+    ferramenta(
+      "memento-do-linheiro",
+      "Memento do Linheiro",
+      2,
+      "Emblema de ferro com gancho, em homenagem a um grande pescador de Insetos de Linha.",
+      "Recompensa de Raspão Servissal ao entregar todas as 60 espécies de Insetos de Linha.",
+    ),
+  ],
+
+  "profundezas-submersas": [
+    ferramenta(
+      "rumopedra",
+      "Rumopedra",
+      2,
+      "Antigo dispositivo magnético que aponta para um local específico do Marabaixo.",
+      "Deixada por Garrasco ao ser derrotado nas Profundezas Submersas. Leve-a de volta ao Forte dos Saqueadores.",
+    ),
+    ferramenta(
+      "aglomerado-de-perolas",
+      "Aglomerado de Pérolas",
+      2,
+      "Pérolas endurecidas que podem ser quebradas em 480 Rosários.",
+      "Em um ponto brilhante, atrás de paredes quebráveis, perto do banco do submarino.",
+    ),
+    {
+      // mesmo nome dos outros cilindros, mas com imagem própria (esta versão vem coberta de algas)
+      ...reliquia(
+        "cilindro",
+        6,
+        2,
+        "Em um lago na parte de baixo das Profundezas Submersas, perto de um banco. Use o Linhador para pescá-lo.",
+      ),
+      image: itemImage("cilindro-dos-salmos-com-algas"),
+    },
+    ferramenta(
+      "perola-profunda",
+      "Pérola Profunda",
+      2,
+      "Ferramenta azul: protege a primeira Máscara de Hornet contra um golpe e recarrega depois de 7 acertos em inimigos ou ao descansar em um banco.",
+      "Recompensa por derrotar Plasmídia. Use a Isca de Sangue Vital no ponto de pesca escondido na parte inferior esquerda das Profundezas.",
+    ),
+  ],
 };
