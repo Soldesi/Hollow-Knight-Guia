@@ -8,6 +8,7 @@
 //   <area>-mapa-ato3.png     -> mapa do Ato 3
 
 import type { Act } from "../types";
+import { getAreaAct } from "./silksongActs";
 
 /** Ícone do botão "Mapa da Área" no Silksong. Para trocar, coloque seu arquivo em
  *  public/imagens/silksong/ e mude o nome abaixo (ex.: "icone-mapa.png"). */
@@ -80,6 +81,16 @@ export const ITEMS_MAP_ACT1_ONLY: string[] = [
   "ninho-de-tecela-cindril",
 ];
 
+/**
+ * Legenda da versão do mapa de itens para uma área.
+ * Áreas que só abrem a partir do Ato 2 (ver AREA_ACT em silksongActs.ts) mostram "Ato 2"
+ * em vez de "Ato 1 / 2" no mapa "ato1-2".
+ */
+export function itemsMapLabel(version: ItemsMapVersion, areaId?: string): string {
+  if (version === "ato1-2" && areaId && getAreaAct(areaId) === 2) return "Ato 2";
+  return ITEMS_MAP_VERSIONS[version].label;
+}
+
 /** Texto do aviso de spoiler da versão (vazio quando não revela nada novo). */
 export function itemsMapWarning(version: ItemsMapVersion, baseAct: Act, areaId?: string): string {
   const act: Act =
@@ -97,7 +108,6 @@ export function itemsMapWarning(version: ItemsMapVersion, baseAct: Act, areaId?:
  */
 export const AREA_ITEMS_MAPS: Record<string, ItemsMapVersion[]> = {
   // Lista inicial com TODAS as áreas que têm mapa: remova a versão (ou a linha) que não existir.
-  "gruta-musgosa": ["ato1-2"], // gruta-musgosa-itens-ato1-2.png / -ato3.png
   "vale-dos-ossos": ["ato1-2"], // vale-dos-ossos-itens-ato1-2.png / -ato3.png
   "medula": ["ato1-2"], // medula-itens-ato1-2.png / -ato3.png
   "trilha-de-skarr": ["ato1-2"], // trilha-de-skarr-itens-ato1-2.png / -ato3.png
@@ -105,11 +115,11 @@ export const AREA_ITEMS_MAPS: Record<string, ItemsMapVersion[]> = {
   "campos-longinquos": ["ato1-2", "ato3"], // campos-longinquos-itens-ato1-2.png / -ato3.png
   "pantano-cinzento": ["ato1-2", "ato3"], // pantano-cinzento-itens-ato1-2.png / -ato3.png
   "campanula": ["ato1-2", "ato3"], // campanula-itens-ato1-2.png / -ato3.png
-  "cascomadeira": ["ato1-2", "ato3"], // cascomadeira-itens-ato1-2.png / -ato3.png
-  "degraus-devastados": ["ato1-2", "ato3"], // degraus-devastados-itens-ato1-2.png / -ato3.png
-  "covil-dos-vermes": ["ato1-2", "ato3"], // covil-dos-vermes-itens-ato1-2.png / -ato3.png
-  "caminho-dos-pecadores": ["ato1-2", "ato3"], // caminho-dos-pecadores-itens-ato1-2.png / -ato3.png
-  "bilebrejo": ["ato1-2", "ato3"], // bilebrejo-itens-ato1-2.png / -ato3.png
+  "cascomadeira": ["ato1-2"], // cascomadeira-itens-ato1-2.png / -ato3.png
+  "degraus-devastados": ["ato1-2"], // degraus-devastados-itens-ato1-2.png / -ato3.png
+  "covil-dos-vermes": ["ato1-2",], // covil-dos-vermes-itens-ato1-2.png / -ato3.png
+  "caminho-dos-pecadores": ["ato1-2"], // caminho-dos-pecadores-itens-ato1-2.png / -ato3.png
+  "bilebrejo": ["ato1-2"], // bilebrejo-itens-ato1-2.png / -ato3.png
   "areias-de-karak": ["ato1-2", "ato3"], // areias-de-karak-itens-ato1-2.png / -ato3.png
   "grande-portao": ["ato1-2", "ato3"], // grande-portao-itens-ato1-2.png / -ato3.png
   "saloes-harmonicos": ["ato1-2"], // saloes-harmonicos-itens-ato1-2.png / -ato3.png
@@ -127,22 +137,17 @@ export const AREA_ITEMS_MAPS: Record<string, ItemsMapVersion[]> = {
   "o-berco": ["ato1-2", "ato3"], // o-berco-itens-ato1-2.png / -ato3.png
   "o-abismo": ["ato3"], // o-abismo-itens-ato1-2.png / -ato3.png
   "verdania": ["ato3"], // verdania-itens-ato3.png
-  "necrosseo": ["ato1-2", "ato3"], // necrosseo-itens-ato1-2.png / -ato3.png
   "ninho-de-tecela-atla": ["ato1-2"], // ninho-de-tecela-atla-itens-ato1-2.png / -ato3.png
   "ninho-de-tecela-cindril": ["ato1-2"], // ninho-de-tecela-cindril-itens-ato1-2.png / -ato3.png
   "ninho-de-tecela-murglin": ["ato1-2"], // ninho-de-tecela-murglin-itens-ato1-2.png / -ato3.png
   "ninho-de-tecela-absolom": ["ato3"], // ninho-de-tecela-absolom-itens-ato1-2.png / -ato3.png
-  "cantoclave": ["ato1-2", "ato3"], // cantoclave-itens-ato1-2.png / -ato3.png
-  "orgao-exaustor": ["ato1-2", "ato3"], // orgao-exaustor-itens-ato1-2.png / -ato3.png
-  "voltninho": ["ato1-2", "ato3"], // veio-brilhoso-itens-ato1-2.png / -ato3.png
-  "aldeia-distante": ["ato1-2", "ato3"], // aldeia-distante-itens-ato1-2.png / -ato3.png
+  "cantoclave": ["ato1-2"], // cantoclave-itens-ato1-2.png / -ato3.png
 
   // Ilhas da Baía de Fiarlongo (Mar da Mágoa): só existem a partir do Ato 2,
   // então têm apenas a versão "ato1-2" (abre direto, sem aviso de spoiler).
   // Jangada dos Linheiros e Rocha Incubadora não têm mapa próprio.
   "ilhas-gemeas": ["ato1-2"], // ilhas-gemeas-itens-ato1-2.png
   "enseada-mariscada": ["ato1-2"], // enseada-mariscada-itens-ato1-2.png
-  "a-concha-salgada": ["ato1-2"], // a-concha-salgada-itens-ato1-2.png
   "recife-baixocorte": ["ato1-2"], // recife-baixocorte-itens-ato1-2.png
   "gamorga-amaldicoada-pela-tempestade": ["ato1-2"], // gamorga-amaldicoada-pela-tempestade-itens-ato1-2.png
   "forte-dos-saqueadores": ["ato1-2"], // forte-dos-saqueadores-itens-ato1-2.png

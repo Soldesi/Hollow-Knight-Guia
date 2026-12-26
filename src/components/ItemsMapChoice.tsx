@@ -4,7 +4,7 @@
 import { useEffect, type JSX } from "react";
 import { createPortal } from "react-dom";
 import type { Act } from "../data/silksongActs";
-import { ITEMS_MAP_VERSIONS, itemsMapWarning, type ItemsMapVersion } from "../data/silksongMaps";
+import { itemsMapLabel, itemsMapWarning, type ItemsMapVersion } from "../data/silksongMaps";
 
 type Props = {
   open: boolean;
@@ -56,7 +56,7 @@ export default function ItemsMapChoice({ open, versions, baseAct, areaId, onChoo
                 className={`items-map-option ${warning ? "has-spoiler" : ""}`}
                 onClick={() => onChoose(v)}
               >
-                <span className="items-map-option-title">{ITEMS_MAP_VERSIONS[v].label}</span>
+                <span className="items-map-option-title">{itemsMapLabel(v, areaId)}</span>
                 <span className="items-map-option-note">
                   {warning ? <>⚠ {warning}</> : "Sem spoilers para esta área."}
                 </span>

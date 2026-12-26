@@ -5,7 +5,7 @@ import { getAreaAct, getEntryAct, type Act } from "../data/silksongActs";
 import {
   AREA_ITEMS_MAPS,
   AREA_MAP_ACTS,
-  ITEMS_MAP_VERSIONS,
+  itemsMapLabel,
   SILKSONG_MAP_ICON,
   getActMapSrc,
   getItemsMapSrc,
@@ -260,7 +260,7 @@ export default function AreaDetail({ area, onPrev, onNext, onOpenMap, onOpenArea
     if (!area?.map) return;
     onOpenMap?.(
       getItemsMapSrc(area.map, version),
-      `${area.name} — mapa dos itens (${ITEMS_MAP_VERSIONS[version].label})`,
+      `${area.name} — mapa dos itens (${itemsMapLabel(version, area.id)})`,
     );
   }
 

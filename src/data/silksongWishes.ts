@@ -244,7 +244,6 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       giver: "Mestre Alfineteiro Plinney",
       description: "Traga Óleo Pálido da Cidadela para o Mestre Alfineteiro.",
       reward: "Melhoria da Agulha",
-      itemImage: wishItemImage("oleo-palido"),
       itemName: "Óleo Pálido",
     },
     {
@@ -713,6 +712,7 @@ export const SILKSONG_WISHES: Record<string, Wish[]> = {
       category: "principal",
       act: 2,
       giver: "Objetivo da história (não aparece no quadro)",
+      image: wishImage("forca-do-mar"),
       description: [
         "Recupere o Brasão roubado pelos Saqueadores e descubra a base do Capitão Sangrezul, o Forte dos Saqueadores.",
         "Para achar o forte, resolva as pistas dos quatro sinos do Recife Baixocorte: dois toques acima da Ilha Landward; três badaladas ao lado da Concha Mais Alta; um toque dentro do Ninho Spikecrust; e o último toque na borda onde o sal encontra a costa. Depois, recupere o item roubado dentro do forte.",

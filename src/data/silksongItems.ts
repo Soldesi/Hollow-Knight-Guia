@@ -462,13 +462,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Um dos Corações Antigos necessários para o desejo dos Xamãs Caracóis.",
       "Derrote a Skarrcantora Carmelita em sua memória, na área secreta acima dos Campos Longínquos. A entrada exige a Elegia das Profundezas e o Impulso de Seda.",
     ),
-    ferramenta(
-      "memento-do-mestre-da-corrida",
-      "Memento do Mestre da Corrida",
-      3,
-      "Troféu concedido ao inseto mais veloz de Fiarlongo.",
-      "Vença as três corridas iniciais do Mestre da Corrida Veloz e, após obter a Flor Eterna e descansar em outro banco, retorne para vencer a quarta corrida, liberada no Ato 3.",
-    ),
   ],
 
   "pantano-cinzento": [
@@ -547,13 +540,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Recompensa de Creige, no Quase Lar, depois de concluir e entregar o desejo «Limpeza de Corbiscos».",
     ),
     ferramenta(
-      "convocacao-dos-corbos",
-      "Convocação dos Corbos",
-      3,
-      "Convite necessário para acessar a reunião da Corte dos Corbos no Lago dos Corbos.",
-      "No Ato 3, depois de avançar o desejo «Aguardando o Fim», pode chegar enquanto Hornet descansa em um banco. Leve-a até a grande construção junto ao Lago dos Corbos para abrir o caminho até a Corte.",
-    ),
-    ferramenta(
       "memento-de-corbo",
       "Memento de Corbo",
       3,
@@ -600,13 +586,6 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       1,
       "Estende a duração do Vincular e aumenta o efeito de cura.",
       "Vendido por Frey, em Campânula, por 880 Rosários, após concluir o desejo «Meu Entregador Desaparecido».",
-    ),
-    ferramenta(
-      "alfinete-longo",
-      "Pinolongo",
-      1,
-      "Alfinete pesado, feito para perfurar cascas duras.",
-      "Em uma pequena sala que aparece no mapa de Campânula, mas só é alcançada por Cascomadeira, atrás de um ninho de vespas.",
     ),
     mascara(
       "campanula-besta-alada",
@@ -686,6 +665,13 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Componente do desejo «Seda e Alma».",
       "Entregue pelo Eremita do Sino, que vive escondido abaixo da estação da Via Campanária de Campânula, atrás de uma parede que pode ser quebrada.",
     ),
+    ferramenta(
+      "convocacao-dos-corbos",
+      "Convocação dos Corbos",
+      3,
+      "Convite necessário para acessar a reunião da Corte dos Corbos no Lago dos Corbos.",
+      "No Ato 3, depois de avançar o desejo «Aguardando o Fim», descanse no banco de Campânula: ela aparece no chão, ao lado do banco. Se não aparecer, saia da área e volte. Leve-a até a grande construção junto ao Lago dos Corbos, no Pântano Cinzento, para abrir o caminho até a Corte.",
+    ),
   ],
 
   cascomadeira: [
@@ -700,6 +686,13 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "cascomadeira",
       1,
       "No ponto mais à direita da região. Atravesse as plataformas sobre as flores e corte as vinhas. Exige Garra Aderente, Manto do Errante e Passo Veloz.",
+    ),
+    ferramenta(
+      "alfinete-longo",
+      "Pinolongo",
+      1,
+      "Alfinete pesado, feito para perfurar cascas duras.",
+      "Em uma pequena sala que aparece no mapa de Campânula, mas só é alcançada por Cascomadeira, atrás de um ninho de vespas.",
     ),
     ferramenta(
       "bolsa-de-polipo",
@@ -729,20 +722,20 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       2,
       "Saindo da junção com o Vale dos Ossos e Cascomadeira, siga para a esquerda e suba pelas plataformas, enfrentando inimigos no caminho. Exige Garra de Seda, Manto de Plumídio e Passo Veloz.",
     ),
-    carretel("degraus-devastados", 1, "Vendido por Grindle, nos Degraus Devastados, por 680 Rosários."),
+    carretel("degraus-devastados", 2, "Vendido por Grindle, nos Degraus Devastados, por 680 Rosários. Exige o Manto de Plumídio."),
     ferramenta(
       "picareta-ladra",
       "Catassaque",
-      1,
+      2,
       "Rouba Rosários e Fragmentos de Carapaça dos inimigos e causa dano extra.",
-      "Vendida por Grindle, nos Degraus Devastados, por 740 Rosários.",
+      "Vendida por Grindle, nos Degraus Devastados, por 740 Rosários. Exige o Manto de Plumídio.",
     ),
     ferramenta(
       "marca-do-ladrao",
       "Marca do Ladrão",
-      1,
+      2,
       "Os inimigos soltam mais Rosários, mas Hornet perde alguns ao sofrer dano.",
-      "Vendida por Grindle, nos Degraus Devastados, por 350 Rosários.",
+      "Vendida por Grindle, nos Degraus Devastados, por 350 Rosários. Exige o Manto de Plumídio.",
     ),
     ferramenta(
       "dados-de-magnetita",
@@ -751,7 +744,7 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "Dados magnéticos que dizem trazer sorte.",
       "Recompensa de Lumble A Sortuda, nos Degraus Devastados. No Ato 3, Grindle também os vende por 300 Rosários.",
     ),
-    reliquia("cilindro", 2, 1, "Vendido por Grindle, nos Degraus Devastados, por 240 Rosários."),
+    reliquia("cilindro", 2, 2, "Vendido por Grindle, nos Degraus Devastados, por 240 Rosários. Exige o Manto de Plumídio."),
     medalhao(
       10,
       1,
@@ -1558,6 +1551,13 @@ export const SILKSONG_ITEMS: Record<string, SilksongItem[]> = {
       "borda-dos-campos",
       3,
       "Recompensa por concluir o desejo «Mais Rápido de Fiarlongo»: vença o Mestre da Corrida Veloz nas três corridas. Ferramentas de velocidade, como as Tornozeleiras Sedavelozes, ficam bloqueadas durante as provas.",
+    ),
+    ferramenta(
+      "memento-do-mestre-da-corrida",
+      "Memento do Mestre da Corrida",
+      3,
+      "Troféu concedido ao inseto mais veloz de Fiarlongo.",
+      "Vença as três corridas iniciais do Mestre da Corrida Veloz e, após obter a Flor Eterna e descansar em outro banco, retorne para vencer a quarta corrida, liberada no Ato 3.",
     ),
   ],
 
